@@ -2,7 +2,7 @@
 
 **Versão:** 0.1 — rascunho de produto
 **Fase:** P1 em preparação; P0 e validação de campo continuam abertas
-**Estado:** matriz de referência para discutir e testar; não é catálogo oficial de serviços angolanos nem perfil aprovado por instituição.
+**Estado:** matriz de referência para discutir e testar; não é catálogo oficial de serviços angolanos nem perfil aprovado por instituição. A CubaMedi foi indicada pelo proponente como possível destino de uma demonstração futura; a matriz não descreve nem presume os seus serviços ou processos.
 
 ## 1. Como ler esta matriz
 
