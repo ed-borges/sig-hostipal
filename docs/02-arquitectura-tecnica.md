@@ -1,7 +1,8 @@
 # Arquitectura técnica proposta
 
-**Estado:** desenho v0.1 para revisão na Fase 0/1.
-**Stack escolhida pelo projecto:** Java + Spring Boot (backend) e Angular (frontend). As versões exactas ainda não foram fixadas.
+**Estado:** desenho v0.1 para revisão na Fase 0/1; primeira fatia experimental de código iniciada.
+**Stack:** Java + Spring Boot (backend), Angular (frontend) e PostgreSQL (proposta de persistência).
+**Baseline provisório de desenvolvimento (2026-12-07):** Java 21/Spring Boot 4.2.0 e Angular 22.3.2/Node 22.22.3/TypeScript 6.0.3. Spring Boot 4.2.0 declara Java 17–27 e Maven 3.6.3+; Angular 22.3.2 publica os intervalos de Node `^22.22.3 || ^24.15.0 || >=26.0.0`, e o compilador Angular 22.3.2 exige TypeScript `>=6.0 <6.1`. A compilação/testes Angular passaram localmente; backend ainda aguarda validação em CI/JDK. Baseline não aprovado para produção nem substitui revisão de licenças, segurança, operação e versões suportadas na instalação. Fontes de compatibilidade consultadas: [requisitos do Spring Boot 4.2.0](https://github.com/spring-projects/spring-boot/blob/v4.2.0/documentation/spring-boot-docs/src/docs/antora/modules/ROOT/pages/system-requirements.adoc), [metadados Angular Core 22.3.2](https://registry.npmjs.org/@angular/core/22.3.2) e [metadados Angular Compiler CLI 22.3.2](https://registry.npmjs.org/@angular/compiler-cli/22.3.2).
 
 ## 1. Decisão arquitectural central
 
@@ -152,7 +153,7 @@ Separar desenvolvimento local de configuração de produção. Não guardar no G
 
 ## 6. Escolha de versões e dependências
 
-No arranque de P2, fixar uma matriz testada: versão LTS suportada de Java, versão suportada do Spring Boot compatível, Angular ainda suportado, versão PostgreSQL suportada, versão do fornecedor OIDC e versões de ferramentas de construção. Java 21 é uma referência possível, não uma decisão final; comparar com LTS mais recente no momento da implementação e com compatibilidade do ecossistema. Usar lockfiles/versões exactas, SBOM, análise de vulnerabilidades e processo de actualização. Verificar licenças das bibliotecas e componentes visuais.
+Para a primeira fatia não-clínica foram fixados Java 21/Spring Boot 4.2.0, Angular 22.3.2/Node 22.22.3/TypeScript 6.0.3; as restrições publicadas são compatíveis. A compilação do frontend e os seus testes passam localmente; o backend ainda precisa de build/teste em CI. Antes de considerar P2 concluída ou escolher produção, validar o baseline em CI, rever licenças e ciclo de suporte, e seleccionar versões PostgreSQL/OIDC compatíveis com os ambientes das unidades. Manter lockfiles/versões exactas, SBOM, análise de vulnerabilidades e processo de actualização.
 
 ## 7. Crescimento e limites da proposta
 

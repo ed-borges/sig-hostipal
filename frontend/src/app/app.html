@@ -1,0 +1,613 @@
+<div class="app-shell">
+  <aside class="sidebar" [class.sidebar-open]="mobileMenuOpen()" aria-label="Navegação principal">
+    <div class="brand-lockup">
+      <div class="brand-mark" aria-hidden="true"><span>+</span></div>
+      <div class="brand-copy">
+        <strong>SIG-Hospitalar</strong>
+        <span>gestão de saúde</span>
+      </div>
+      <button
+        class="icon-button sidebar-close"
+        type="button"
+        aria-label="Fechar navegação"
+        (click)="toggleMobileMenu()"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg>
+      </button>
+    </div>
+
+    <button class="unit-switcher" type="button" aria-label="Unidade de demonstração">
+      <span class="unit-avatar" aria-hidden="true">UD</span>
+      <span class="unit-copy">
+        <span class="unit-caption">UNIDADE SINTÉTICA</span>
+        <strong>Centro de Saúde Demo</strong>
+      </span>
+      <svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 10 4 4 4-4" /></svg>
+    </button>
+
+    <nav class="sidebar-nav">
+      <p class="nav-caption">ESPAÇO DE TRABALHO</p>
+      @for (item of navItems; track item.label) {
+        <button
+          class="nav-item"
+          [class.active]="activeNav() === item.label"
+          [class.nav-item-limited]="!item.enabled"
+          [attr.aria-current]="activeNav() === item.label ? 'page' : null"
+          [attr.aria-label]="item.enabled ? item.label : item.label + ', ainda em desenho'"
+          type="button"
+          (click)="selectNav(item.label, item.enabled)"
+        >
+          <span class="nav-icon" aria-hidden="true">
+            @switch (item.icon) {
+              @case ('overview') {
+                <svg viewBox="0 0 24 24">
+                  <rect x="3.5" y="3.5" width="7" height="7" rx="1.5" />
+                  <rect x="13.5" y="3.5" width="7" height="7" rx="1.5" />
+                  <rect x="3.5" y="13.5" width="7" height="7" rx="1.5" />
+                  <rect x="13.5" y="13.5" width="7" height="7" rx="1.5" />
+                </svg>
+              }
+              @case ('reception') {
+                <svg viewBox="0 0 24 24">
+                  <path
+                    d="M4 19.5h16M6 19V9.5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2V19M9 7.5V5.8a3 3 0 0 1 6 0v1.7M9.5 12h5M9.5 15.5h5"
+                  />
+                </svg>
+              }
+              @case ('calendar') {
+                <svg viewBox="0 0 24 24">
+                  <rect x="3.5" y="5" width="17" height="15.5" rx="2" />
+                  <path d="M7.5 3.5v3M16.5 3.5v3M3.5 9h17M8 12.5h2M14 12.5h2M8 16h2" />
+                </svg>
+              }
+              @case ('patient') {
+                <svg viewBox="0 0 24 24">
+                  <circle cx="9" cy="8" r="3.3" />
+                  <path
+                    d="M3.5 19c.7-3 2.5-4.5 5.5-4.5s4.8 1.5 5.5 4.5M17 8h4M19 6v4M16.5 15.5c2.2.5 3.5 1.7 4 3.5"
+                  />
+                </svg>
+              }
+              @case ('consultation') {
+                <svg viewBox="0 0 24 24">
+                  <path d="M4 4.5h16v12H9l-5 3v-15Z" />
+                  <path d="M8 9h8M8 12.5h5" />
+                </svg>
+              }
+            }
+          </span>
+          <span>{{ item.label }}</span>
+          @if (!item.enabled) {
+            <span class="nav-soon">breve</span>
+          }
+        </button>
+      }
+
+      <p class="nav-caption nav-caption-spaced">MÓDULOS</p>
+      @for (item of moduleItems; track item.label) {
+        <button
+          class="nav-item nav-item-limited"
+          type="button"
+          (click)="showUnavailableModule(item.label)"
+        >
+          <span class="nav-icon" aria-hidden="true">
+            @switch (item.icon) {
+              @case ('lab') {
+                <svg viewBox="0 0 24 24">
+                  <path
+                    d="M9 3.5h6M10 3.5v6l-5.5 9a1.5 1.5 0 0 0 1.3 2.2h12.4a1.5 1.5 0 0 0 1.3-2.2L14 9.5v-6M8 15h8"
+                  />
+                </svg>
+              }
+              @case ('pharmacy') {
+                <svg viewBox="0 0 24 24"><path d="M7 4h10v16H7zM4 8h3M17 8h3M12 8v8M8 12h8" /></svg>
+              }
+              @case ('cash') {
+                <svg viewBox="0 0 24 24">
+                  <rect x="3.5" y="5" width="17" height="14" rx="2" />
+                  <path d="M7 9h.01M17 9h.01M8 14h8M12 11.5v5" />
+                </svg>
+              }
+            }
+          </span>
+          <span>{{ item.label }}</span>
+          <span class="nav-soon">breve</span>
+        </button>
+      }
+    </nav>
+
+    <div class="sidebar-bottom">
+      <div class="sidebar-note">
+        <span class="note-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <path d="M12 3.5 20 7v5.2c0 4.2-3.1 7.2-8 8.8-4.9-1.6-8-4.6-8-8.8V7l8-3.5Z" />
+            <path d="m9 12 2 2 4-4" />
+          </svg>
+        </span>
+        <div>
+          <strong>Ambiente de demonstração</strong>
+          <span>Nenhum dado real é utilizado.</span>
+        </div>
+      </div>
+      <div class="user-card">
+        <span class="user-avatar" aria-hidden="true">UD</span>
+        <span class="user-copy"
+          ><strong>Utilizador Demo</strong><span>Equipa de recepção</span></span
+        >
+        <button
+          class="user-menu"
+          type="button"
+          aria-label="Opções do utilizador"
+          (click)="showToast('A gestão de utilizadores ainda não está activa.')"
+        >
+          ···
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  @if (mobileMenuOpen()) {
+    <button
+      class="sidebar-scrim"
+      type="button"
+      aria-label="Fechar navegação"
+      (click)="toggleMobileMenu()"
+    ></button>
+  }
+
+  <main class="main-area" id="main-content">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button
+          class="icon-button mobile-menu-button"
+          type="button"
+          aria-label="Abrir navegação"
+          (click)="toggleMobileMenu()"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" /></svg>
+        </button>
+        <span class="breadcrumb-root">SIG-Hospitalar</span>
+        <svg class="breadcrumb-chevron" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="m9 5 7 7-7 7" />
+        </svg>
+        <span class="breadcrumb-current">{{ activeNav() }}</span>
+      </div>
+      <div class="topbar-right">
+        <span class="prototype-pill"><span class="status-dot"></span> Protótipo</span>
+        <button
+          class="icon-button notification-button"
+          type="button"
+          aria-label="Notificações da demonstração"
+          (click)="showToast('Não há notificações neste protótipo.')"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4" />
+          </svg>
+          <span class="notification-dot"></span>
+        </button>
+        <span class="topbar-avatar" aria-label="Utilizador Demo">UD</span>
+      </div>
+    </header>
+
+    <div class="page-content">
+      <div class="demo-banner" role="note">
+        <span class="demo-banner-icon" aria-hidden="true">i</span>
+        <p>
+          <strong>Demonstração com dados fictícios.</strong> Interacções ficam apenas na memória
+          desta página; não são guardadas nem enviadas.
+        </p>
+        <span class="demo-banner-tag">SEM DADOS CLÍNICOS</span>
+      </div>
+
+      <section class="page-heading" aria-labelledby="page-title">
+        <div>
+          <p class="eyebrow">{{ todayLabel }}</p>
+          <h1 id="page-title">Olá, equipa <span class="wave" aria-hidden="true">✦</span></h1>
+          <p class="page-subtitle">Aqui está o resumo operacional da unidade de demonstração.</p>
+        </div>
+        <button class="button-primary" type="button" (click)="openArrivalDialog()">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+          Simular chegada
+        </button>
+      </section>
+
+      <section class="stats-grid" aria-label="Resumo da demonstração">
+        <article class="stat-card">
+          <div class="stat-topline">
+            <span class="stat-icon stat-icon-blue" aria-hidden="true"
+              ><svg viewBox="0 0 24 24">
+                <path
+                  d="M4 19.5h16M6 19V9.5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2V19M9 7.5V5.8a3 3 0 0 1 6 0v1.7"
+                /></svg></span
+            ><span class="stat-label">Atendimentos hoje</span
+            ><span class="stat-menu" aria-hidden="true">···</span>
+          </div>
+          <div class="stat-value">
+            {{ totalCount() }}<span class="stat-unit">registos demo</span>
+          </div>
+          <div class="stat-footnote">
+            <span class="trend-neutral">↗</span> Apenas dados de exemplo
+          </div>
+        </article>
+        <article class="stat-card">
+          <div class="stat-topline">
+            <span class="stat-icon stat-icon-amber" aria-hidden="true"
+              ><svg viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="8.5" />
+                <path d="M12 7v5l3 2" /></svg></span
+            ><span class="stat-label">À espera</span
+            ><span class="stat-menu" aria-hidden="true">···</span>
+          </div>
+          <div class="stat-value">
+            {{ waitingCount() }}<span class="stat-unit">na fila demo</span>
+          </div>
+          <div class="stat-footnote">
+            <span class="footnote-dot amber-dot"></span> Estado simulado
+          </div>
+        </article>
+        <article class="stat-card">
+          <div class="stat-topline">
+            <span class="stat-icon stat-icon-violet" aria-hidden="true"
+              ><svg viewBox="0 0 24 24">
+                <circle cx="9" cy="8" r="3" />
+                <path
+                  d="M3.5 19c.7-3 2.5-4.5 5.5-4.5 1.7 0 3 .5 4 1.5M16 11.5l2 2 4-4"
+                /></svg></span
+            ><span class="stat-label">Em atendimento</span
+            ><span class="stat-menu" aria-hidden="true">···</span>
+          </div>
+          <div class="stat-value">
+            {{ inProgressCount() }}<span class="stat-unit">em curso demo</span>
+          </div>
+          <div class="stat-footnote">
+            <span class="footnote-dot violet-dot"></span> Sem registos clínicos
+          </div>
+        </article>
+        <article class="stat-card">
+          <div class="stat-topline">
+            <span class="stat-icon stat-icon-green" aria-hidden="true"
+              ><svg viewBox="0 0 24 24">
+                <path d="m5 12.5 4.2 4.2L19.5 6.8" />
+                <circle cx="12" cy="12" r="9" /></svg></span
+            ><span class="stat-label">Concluídos</span
+            ><span class="stat-menu" aria-hidden="true">···</span>
+          </div>
+          <div class="stat-value">
+            {{ completedCount() }}<span class="stat-unit">na simulação</span>
+          </div>
+          <div class="stat-footnote">
+            <span class="footnote-dot green-dot"></span> Fluxo não validado
+          </div>
+        </article>
+      </section>
+
+      <section class="content-grid" aria-label="Operação de demonstração">
+        <article class="panel queue-panel" id="queue" aria-labelledby="queue-title">
+          <div class="panel-heading queue-heading">
+            <div>
+              <p class="eyebrow">RECEPÇÃO</p>
+              <h2 id="queue-title">Fila de atendimento</h2>
+            </div>
+            <button class="button-secondary" type="button" (click)="openArrivalDialog()">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+              Nova chegada
+            </button>
+          </div>
+
+          <div class="queue-toolbar">
+            <div class="filter-tabs" role="group" aria-label="Filtrar fila">
+              <button
+                type="button"
+                [class.filter-active]="activeFilter() === 'all'"
+                (click)="setFilter('all')"
+              >
+                Todos <span>{{ totalCount() }}</span>
+              </button>
+              <button
+                type="button"
+                [class.filter-active]="activeFilter() === 'waiting'"
+                (click)="setFilter('waiting')"
+              >
+                À espera <span>{{ waitingCount() }}</span>
+              </button>
+              <button
+                type="button"
+                [class.filter-active]="activeFilter() === 'in-progress'"
+                (click)="setFilter('in-progress')"
+              >
+                Em atendimento <span>{{ inProgressCount() }}</span>
+              </button>
+              <button
+                type="button"
+                [class.filter-active]="activeFilter() === 'completed'"
+                (click)="setFilter('completed')"
+              >
+                Concluídos <span>{{ completedCount() }}</span>
+              </button>
+            </div>
+            <label class="queue-search">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="10.8" cy="10.8" r="6.5" />
+                <path d="m16 16 4.5 4.5" />
+              </svg>
+              <span class="visually-hidden">Pesquisar registos de demonstração</span>
+              <input
+                type="search"
+                [value]="searchTerm()"
+                (input)="updateSearch($event)"
+                placeholder="Pesquisar código"
+                autocomplete="off"
+              />
+            </label>
+          </div>
+
+          <div class="queue-list" role="list" aria-label="Registos fictícios na fila">
+            <div class="queue-column-head" aria-hidden="true">
+              <span>REGISTO DEMO</span><span>SERVIÇO</span><span>CHEGADA</span><span>ESTADO</span
+              ><span>ACÇÃO</span>
+            </div>
+            @for (visit of filteredVisits(); track trackVisit($index, visit)) {
+              <div class="queue-row" role="listitem">
+                <div class="record-cell">
+                  <span
+                    class="record-avatar"
+                    [class.record-avatar-alt]="$index % 2 === 1"
+                    aria-hidden="true"
+                    >{{ visit.code.slice(-2) }}</span
+                  >
+                  <span class="record-copy"
+                    ><strong>{{ visit.code }}</strong
+                    ><span>{{ visit.source }}</span></span
+                  >
+                </div>
+                <span class="service-cell">{{ visit.service }}</span>
+                <span class="arrival-cell"
+                  ><svg viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="12" cy="12" r="8.5" />
+                    <path d="M12 7v5l3 2" /></svg
+                  >{{ visit.arrivalTime }}</span
+                >
+                <span
+                  class="status-pill"
+                  [class.status-waiting]="visit.status === 'waiting'"
+                  [class.status-progress]="visit.status === 'in-progress'"
+                  [class.status-completed]="visit.status === 'completed'"
+                  ><span class="status-dot"></span>{{ statusLabel(visit.status) }}</span
+                >
+                <span class="row-action">
+                  @if (visit.status === 'waiting') {
+                    <button
+                      class="text-action"
+                      type="button"
+                      [attr.aria-label]="'Chamar ' + visit.code"
+                      (click)="callVisit(visit)"
+                    >
+                      Chamar <span aria-hidden="true">→</span>
+                    </button>
+                  } @else if (visit.status === 'in-progress') {
+                    <button
+                      class="text-action text-action-done"
+                      type="button"
+                      [attr.aria-label]="'Concluir ' + visit.code"
+                      (click)="completeVisit(visit)"
+                    >
+                      Concluir <span aria-hidden="true">✓</span>
+                    </button>
+                  } @else {
+                    <span class="completed-label">Finalizado</span>
+                  }
+                </span>
+              </div>
+            } @empty {
+              <div class="empty-state">
+                <span class="empty-state-icon" aria-hidden="true"
+                  ><svg viewBox="0 0 24 24">
+                    <circle cx="10.8" cy="10.8" r="6.5" />
+                    <path d="m16 16 4.5 4.5" /></svg
+                ></span>
+                <strong>Nenhum registo encontrado</strong>
+                <span>Altere a pesquisa ou o filtro para continuar.</span>
+              </div>
+            }
+          </div>
+
+          <div class="queue-footer">
+            <span>Apenas identificadores fictícios · sem informação clínica</span>
+            <span>{{ filteredVisits().length }} registo(s) visível(is)</span>
+          </div>
+        </article>
+
+        <div class="right-column">
+          <article class="safety-card" aria-labelledby="safety-title">
+            <div class="safety-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path d="M12 3.5 20 7v5.2c0 4.2-3.1 7.2-8 8.8-4.9-1.6-8-4.6-8-8.8V7l8-3.5Z" />
+                <path d="M12 8v5M12 16.5h.01" />
+              </svg>
+            </div>
+            <div class="safety-copy">
+              <span class="safety-label">REGRA DE SEGURANÇA</span>
+              <h2 id="safety-title">Urgência não espera por pagamento</h2>
+              <p>
+                Este princípio é visível no desenho. A triagem não está activa: depende de protocolo
+                aprovado.
+              </p>
+            </div>
+            <span class="safety-check" aria-label="Princípio documentado">✓</span>
+          </article>
+
+          <article class="panel flow-panel" aria-labelledby="flow-title">
+            <div class="panel-heading compact-heading">
+              <div>
+                <p class="eyebrow">APENAS EXEMPLO</p>
+                <h2 id="flow-title">Estado da demonstração</h2>
+              </div>
+              <button
+                class="icon-button more-button"
+                type="button"
+                aria-label="Sobre os dados de exemplo"
+                (click)="showToast('Todos os valores e registos desta área são sintéticos.')"
+              >
+                <span aria-hidden="true">···</span>
+              </button>
+            </div>
+            <div class="flow-total">
+              <strong>{{ totalCount() }}</strong
+              ><span>registos fictícios nesta sessão</span>
+            </div>
+            <div class="flow-bars" aria-label="Distribuição dos estados fictícios">
+              <div class="flow-bar-row">
+                <span>À espera</span>
+                <div class="flow-track">
+                  <span
+                    class="flow-fill fill-amber"
+                    [style.width.%]="totalCount() ? (waitingCount() / totalCount()) * 100 : 0"
+                  ></span>
+                </div>
+                <strong>{{ waitingCount() }}</strong>
+              </div>
+              <div class="flow-bar-row">
+                <span>Em atendimento</span>
+                <div class="flow-track">
+                  <span
+                    class="flow-fill fill-violet"
+                    [style.width.%]="totalCount() ? (inProgressCount() / totalCount()) * 100 : 0"
+                  ></span>
+                </div>
+                <strong>{{ inProgressCount() }}</strong>
+              </div>
+              <div class="flow-bar-row">
+                <span>Concluídos</span>
+                <div class="flow-track">
+                  <span
+                    class="flow-fill fill-green"
+                    [style.width.%]="totalCount() ? (completedCount() / totalCount()) * 100 : 0"
+                  ></span>
+                </div>
+                <strong>{{ completedCount() }}</strong>
+              </div>
+            </div>
+            <p class="flow-footnote">
+              <span class="footnote-dot blue-dot"></span> Os números são reiniciados ao actualizar a
+              página.
+            </p>
+          </article>
+
+          <article class="panel activity-panel" aria-labelledby="activity-title">
+            <div class="panel-heading compact-heading">
+              <div>
+                <p class="eyebrow">INTERACÇÕES LOCAIS</p>
+                <h2 id="activity-title">Actividade recente</h2>
+              </div>
+              <span class="activity-live"><span class="status-dot"></span> demonstração</span>
+            </div>
+            <div class="activity-list">
+              @for (item of activity(); track item.id) {
+                <div class="activity-item">
+                  <span
+                    class="activity-icon"
+                    [class.activity-icon-arrival]="item.kind === 'arrival'"
+                    [class.activity-icon-call]="item.kind === 'called'"
+                    [class.activity-icon-done]="item.kind === 'completed'"
+                    aria-hidden="true"
+                  >
+                    @if (item.kind === 'arrival') {
+                      <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" /></svg>
+                    } @else if (item.kind === 'called') {
+                      <svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" /></svg>
+                    } @else {
+                      <svg viewBox="0 0 24 24"><path d="m5 12 4 4L19 6" /></svg>
+                    }
+                  </span>
+                  <span class="activity-copy"
+                    ><strong>{{ item.message }}</strong
+                    ><span>{{ item.code }}</span></span
+                  >
+                  <time>{{ item.time }}</time>
+                </div>
+              }
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <footer class="page-footer">
+        <span
+          ><strong>SIG-Hospitalar</strong> · protótipo de produto · fase de descoberta e
+          desenho</span
+        >
+        <span>Sem ligação a sistemas, armazenamento ou dados reais</span>
+      </footer>
+    </div>
+  </main>
+</div>
+
+@if (isArrivalDialogOpen()) {
+  <div class="modal-backdrop" role="presentation" (click)="closeArrivalDialog()">
+    <section
+      class="arrival-dialog"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="arrival-title"
+      (click)="$event.stopPropagation()"
+    >
+      <button
+        class="icon-button dialog-close"
+        type="button"
+        aria-label="Fechar"
+        (click)="closeArrivalDialog()"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg>
+      </button>
+      <span class="dialog-icon" aria-hidden="true"
+        ><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" /></svg
+      ></span>
+      <p class="eyebrow">ACÇÃO DE DEMONSTRAÇÃO</p>
+      <h2 id="arrival-title">Simular uma chegada</h2>
+      <p class="dialog-description">
+        Será criado um código fictício apenas na memória desta página. Não introduza nomes,
+        contactos ou dados de pacientes.
+      </p>
+      <div class="arrival-options">
+        <button class="arrival-option" type="button" (click)="simulateArrival('Marcação')">
+          <span class="option-icon option-blue" aria-hidden="true"
+            ><svg viewBox="0 0 24 24">
+              <rect x="4" y="5" width="16" height="15" rx="2" />
+              <path d="M8 3.5v3M16 3.5v3M4 9h16M8 13h3" /></svg
+          ></span>
+          <span
+            ><strong>Chegada agendada</strong><small>Usar origem fictícia “Marcação”</small></span
+          >
+          <span class="option-arrow" aria-hidden="true">→</span>
+        </button>
+        <button class="arrival-option" type="button" (click)="simulateArrival('Espontâneo')">
+          <span class="option-icon option-green" aria-hidden="true"
+            ><svg viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="8.5" />
+              <path d="M12 7v5l3 2" /></svg
+          ></span>
+          <span
+            ><strong>Chegada espontânea</strong
+            ><small>Usar origem fictícia “Espontâneo”</small></span
+          >
+          <span class="option-arrow" aria-hidden="true">→</span>
+        </button>
+      </div>
+      <div class="dialog-safety">
+        <span aria-hidden="true">i</span>
+        <p>
+          A urgência não é simulada nesta acção. O protótipo não define triagem, prioridade clínica
+          ou regras de pagamento.
+        </p>
+      </div>
+    </section>
+  </div>
+}
+
+@if (toastMessage()) {
+  <div class="toast" role="status" aria-live="polite">
+    <span class="toast-check" aria-hidden="true">✓</span>
+    <span>{{ toastMessage() }}</span>
+    <button type="button" aria-label="Fechar mensagem" (click)="dismissToast()">×</button>
+  </div>
+}

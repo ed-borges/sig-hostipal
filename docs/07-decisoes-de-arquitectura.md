@@ -26,10 +26,10 @@ As decisões abaixo são **propostas v0.1**, não compromissos imutáveis. Cada 
 
 ## ADR-004 — Stack Java/Spring Boot + Angular + PostgreSQL
 
-- **Estado:** Stack escolhida pelo proponente; versões por fixar.
-- **Decisão:** Backend Java com Spring Boot, frontend Angular e base de dados PostgreSQL. Seleccionar versões ainda suportadas no início da implementação, fixar versões e dependências, executar actualizações de segurança e documentar compatibilidade.
-- **Baseline a avaliar:** Java LTS suportado pela versão seleccionada do Spring Boot; Angular numa versão suportada; PostgreSQL numa versão suportada pelo fornecedor da instalação. Java 21 pode ser a base inicial, mas deve ser comparado com a LTS mais recente disponível e com o ciclo de suporte antes do bloqueio de versões.
-- **Consequência:** A compatibilidade e licenças de todas as bibliotecas, extensões e componentes devem ser verificadas; dependências não devem ser escolhidas apenas por popularidade.
+- **Estado:** Baseline provisório para fundação experimental; revisão de CI, segurança, licenças, implantação e aprovação de produção pendentes.
+- **Decisão:** Backend Java com Spring Boot, frontend Angular e PostgreSQL proposto. Para a primeira fatia não-clínica, fixar Java 21/Spring Boot 4.2.0 e Angular 22.3.2/Node 22.22.3/TypeScript 6.0.3 nos manifestos. Spring Boot 4.2.0 publica suporte a Java 17–27 e Maven 3.6.3+; Angular 22.3.2 publica os intervalos de Node `^22.22.3 || ^24.15.0 || >=26.0.0` e o compilador requer TypeScript `>=6.0 <6.1`.
+- **Fora desta decisão inicial:** versão PostgreSQL, fornecedor OIDC, topologia de produção e ambiente de implantação; escolher após verificar suporte, licenças, contratos e capacidade local.
+- **Consequência:** A compatibilidade e licenças de todas as bibliotecas, extensões e componentes ainda devem ser verificadas. O backend não foi compilado neste ambiente; CI deve validar o baseline antes de o considerar estabelecido. Esta decisão não aprova fluxos clínicos nem uso de dados reais.
 
 ## ADR-005 — PostgreSQL transaccional e propriedade de dados por módulo
 
