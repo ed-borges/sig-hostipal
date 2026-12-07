@@ -88,7 +88,7 @@ São entidades lógicas, não uma exigência de criar uma tabela por linha. A no
 2. Sistema apresenta protocolo e versão aprovados pela instituição; profissional escolhe prioridade e regista observações.
 3. Se houver alteração clínica, cria-se reavaliação com autoria/hora e nova prioridade, sem substituir a anterior.
 4. Estado urgente pode encaminhar directamente para assistência médica e gerar tarefas administrativas em paralelo ou posteriores.
-5. O sistema nunca exige pagamento, validação do seguro ou consulta de dívidas para permitir triagem/assistência.
+5. O sistema nunca exige pagamento, validação do seguro ou consulta de dívidas para permitir triagem/assistência. A base legal específica indicada pelo proponente (Lei de Bases n.º 2/26, art. 3.º) está pendente de verificação oficial e parecer jurídico; ver [respostas propostas P0](10-respostas-propostas-p0.md).
 6. Protocolo, categorias, cores, tempos e escalonamentos não são fixados por software até validação clínica local.
 
 ### 4.4 Consulta e processo clínico

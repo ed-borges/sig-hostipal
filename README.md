@@ -2,7 +2,7 @@
 
 Sistema Integrado de Gestão Hospitalar pensado para a realidade operacional de Angola: desde uma clínica pequena até uma instituição com várias unidades, especialidades e serviços.
 
-> **Estado:** fase de descoberta e desenho (documentação inicial v0.1). Ainda não existe aplicação funcional. O objectivo desta etapa é validar necessidades, fluxos, regras clínicas, legais e operacionais antes de iniciar o desenvolvimento.
+> **Estado:** fase de descoberta e desenho (documentação inicial v0.2; validação de campo pendente). Ainda não existe aplicação funcional. O objectivo desta etapa é validar necessidades, fluxos, regras clínicas, legais e operacionais antes de iniciar o desenvolvimento.
 
 ## Direcção técnica proposta
 
@@ -25,6 +25,8 @@ As versões exactas das tecnologias, a topologia de produção e as opções leg
 7. [Plano de fases, validação e aceitação](docs/06-plano-de-fases-e-aceitacao.md)
 8. [Registo de decisões de arquitectura](docs/07-decisoes-de-arquitectura.md)
 9. [Plano de descoberta no terreno e workshops](docs/08-plano-de-descoberta-e-workshops.md)
+10. [Matriz de descoberta e validação](docs/09-matriz-de-descoberta-e-validacao.md)
+11. [Respostas propostas à matriz P0](docs/10-respostas-propostas-p0.md)
 
 ## Princípio de produto
 
