@@ -5,7 +5,8 @@ Fundação técnica inicial em Java 21 e Spring Boot 4.2.0. A build/verificaçã
 ## Estado desta fatia
 
 - A API só expõe estado técnico não sensível em `GET /api/v1/platform/health` e no health check do Actuator.
-- O Spring Security permite apenas esses dois `GET`; todas as outras rotas permanecem negadas.
+- O Spring Security permite apenas esses dois `GET`; todas as outras rotas permanecem negadas. Testes de integração verificam métodos não permitidos, rotas de negócio e endpoints Actuator não expostos.
+- Esta é uma baseline fechada, não uma implementação de identidade, autorização por função/objecto ou auditoria de negócio.
 - Ainda não há autenticação OIDC, base de dados, migrações, endpoints clínicos, financeiros ou dados de pacientes.
 - Não ligar este serviço a uma rede institucional ou a dados reais.
 
