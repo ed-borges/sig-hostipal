@@ -187,7 +187,7 @@ Os requisitos abaixo são candidatos de produto para prototipar com dados sinté
 
 Os relatos são atribuídos a profissionais reais pelo proponente, mas não foi identificada a instituição de origem; por isso, **não são atribuídos à CubaMedi** e não alteram o seu estado de possível destino de demonstração. Se forem usados para preparar essa demonstração, só se apresentam fluxos genéricos, sem sugerir que foram validados pela clínica.
 
-**Gate de validação:** issue #5 permanece aberta enquanto faltarem relatos de cuidados primários rurais e de referência/especialidade e observação/triangulação dos fluxos divergentes. A proveniência de R-01–R-07 está documentada; os requisitos continuam candidatos sujeitos a revisão dos responsáveis competentes, não especificação clínica/fiscal aprovada nem autorização para uso de dados reais.
+**Gate de validação:** embora a issue #5 tenha sido fechada no GitHub, continuam por obter relatos de cuidados primários rurais e unidades de referência/especialidade e por observar/triangular os fluxos divergentes. O estado da issue não equivale a validação de campo. A proveniência de R-01–R-07 está documentada; os requisitos continuam candidatos sujeitos a revisão dos responsáveis competentes, não especificação clínica/fiscal aprovada nem autorização para uso de dados reais. Registar trabalho de seguimento ou reabrir a issue antes de declarar esse gate concluído.
 
 ## 11. Documentos relacionados
 

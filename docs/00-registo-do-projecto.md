@@ -1,7 +1,7 @@
 # Registo do projecto
 
 **Produto:** SIG-Hospitalar
-**Versão documental:** 0.8 (sete entrevistas anonimizadas documentadas; lacunas de cobertura registadas)
+**Versão documental:** 0.9 (primeira fatia de desenvolvimento não-clínico iniciada)
 **Actualizado em:** 2026-12-07
 **Estado global:** Fase 0 — definição de perfis e validação sectorial em curso; não há instituição-piloto seleccionada.
 **Repositório:** `ed-borges/sig-hostipal`
@@ -12,20 +12,20 @@ Manter uma fonte única e auditável sobre a fase actual, decisões, entregávei
 
 ## 2. Estado actual
 
-O produto será concebido para se adaptar a diferentes realidades de unidades sanitárias em Angola, sem ficar preso a uma clínica/hospital específico. A CubaMedi foi indicada pelo proponente como uma clínica a quem pretende apresentar o sistema quando houver uma versão demonstrável. É um possível destino de demonstração, não uma parceira, instituição-piloto ou fonte de requisitos confirmada. A documentação propõe perfis de referência, uma matriz de capacidades e configuração por instituição, instalação e serviço. Foram recebidas respostas propostas para 40 itens da matriz P0 e registadas sete entrevistas profissionais anonimizadas (uma por função), presenciais e semiestruturadas, com consentimento verbal para uso anónimo no desenho; não foram recolhidos dados de pacientes. A amostra fornece evidência inicial de três tipos de contexto, mas tem n=1 por função, não cobre cuidados primários rurais nem unidades de referência/especialidade e não constitui validação institucional ou nacional. **Não foi iniciado código, não há uma instituição-piloto e protocolos/regras locais ainda exigem aprovação competente.** Referências legais/técnicas indicadas pelo proponente ainda precisam de confirmação independente.
+O produto será concebido para se adaptar a diferentes realidades de unidades sanitárias em Angola, sem ficar preso a uma clínica/hospital específico. A CubaMedi foi indicada pelo proponente como uma clínica a quem pretende apresentar o sistema quando houver uma versão demonstrável. É um possível destino de demonstração, não uma parceira, instituição-piloto ou fonte de requisitos confirmada. A documentação propõe perfis de referência, uma matriz de capacidades e configuração por instituição, instalação e serviço. Foram recebidas respostas propostas para 40 itens da matriz P0 e registadas sete entrevistas profissionais anonimizadas (uma por função), presenciais e semiestruturadas, com consentimento verbal para uso anónimo no desenho; não foram recolhidos dados de pacientes. A amostra fornece evidência inicial de três tipos de contexto, mas tem n=1 por função, não cobre cuidados primários rurais nem unidades de referência/especialidade e não constitui validação institucional ou nacional. **Foi iniciada uma fatia experimental e não-clínica:** protótipo Angular de recepção/fila com dados sintéticos e API Spring Boot limitada a health checks, sem persistência, autenticação institucional ou rotas de negócio. Não há uma instituição-piloto; protocolos/regras locais ainda exigem aprovação competente. Referências legais/técnicas indicadas pelo proponente ainda precisam de confirmação independente.
 
 | Área | Estado | Observação |
 |---|---|---|
 | Perfis institucionais | Proposta | Arquétipos para cuidados primários, ambulatório, hospital geral e referência/especialidade; não são classificação oficial nem configuração validada. |
 | Descoberta sectorial | Parcial | Sete entrevistas anonimizadas em sete unidades e três contextos gerais, uma por função; faltam cuidados primários rurais, referência/especialidade e observação/triangulação. |
 | Requisitos e priorização | Rascunho | Sete entrevistas e a primeira classificação comum/opcional/condicional/integração registadas; requisitos continuam candidatos, sem aprovação como padrão nacional ou escopo final do MVP. |
-| Arquitectura | Proposta v0.1 | Monólito modular, Angular, Spring Boot e PostgreSQL; configuração multi-perfil e isolamento institucional por validar. |
+| Arquitectura | Proposta v0.1; baseline executável provisório | Monólito modular proposto; skeleton Java 21/Spring Boot 4.2.0 e Angular 22.3.2/Node 22.22.3. Versões ainda precisam de build CI, revisão de suporte/licenças e ADR antes de produção; PostgreSQL e isolamento por validar. |
 | Revisão clínica | Por fazer | Protocolos, modelos, resultados críticos, prescrição e cuidados precisam de aprovação clínica competente. |
 | Revisão jurídica e privacidade | Por fazer | Confirmar legislação, APD, fiscalidade, contratos e transferências com assessoria local. |
-| Protótipo de UX | Por fazer | Testar tarefas com profissionais representativos dos diferentes perfis e condições de conectividade. |
+| Protótipo de UX | Inicial, não validado | Painel sintético de recepção/fila em Angular; sem feedback de utilizadores, persistência ou fluxos clínicos. Testar tarefas com profissionais representativos e condições de conectividade. |
 | Instituição-piloto | Não seleccionada | Escolher uma instituição voluntária mais tarde, para validar implantação/produção controlada; não é requisito para definir os arquétipos. |
 | Demonstração | CubaMedi indicada pelo proponente | Apresentação futura planeada; sem confirmação de contacto, autorização, parceria, acesso a profissionais ou validação. Usar dados sintéticos. |
-| Desenvolvimento | Não iniciado | Só começa após os gates de validação e aprovação do âmbito inicial. |
+| Desenvolvimento | Em curso — fundação e protótipo não-clínicos | Continua limitado a health check técnico e interface com dados sintéticos; não autoriza uso real nem substitui gates P0/P1 antes de fluxos clínicos. |
 
 ## 3. Registo das fases
 
@@ -34,8 +34,8 @@ A sequência é faseada. A descoberta e o desenho do produto podem usar múltipl
 | ID | Fase | Estado em 2026-12-07 | Condição principal de saída |
 |---|---|---|---|
 | P0 | Descoberta, governação e validação do problema | **Em curso — sete entrevistas documentadas; cobertura e revisão institucional incompletas** | Variações, fluxos comuns, evidências, lacunas e responsáveis documentados; escopo de referência revisto. Não exige escolher já um hospital. |
-| P1 | Desenho de produto, arquitectura e protótipo | **Matriz e sete relatos de campo documentados; MVP e protótipo por aprovar/testar** | Perfis/configurações e fluxos prototipados e testados com representantes; regras clínicas e legais pendentes explicitamente bloqueadas. |
-| P2 | Fundação técnica e segurança | Pendente | Ambiente, identidade, organização, configuração versionada, auditoria, backups e isolamento testados. |
+| P1 | Desenho de produto, arquitectura e protótipo | **Protótipo sintético de recepção/fila iniciado; feedback e escopo MVP pendentes** | Perfis/configurações e fluxos prototipados e testados com representantes; regras clínicas e legais pendentes explicitamente bloqueadas. |
+| P2 | Fundação técnica e segurança | **Em início — health check público mínimo; CI/backend ainda por validar** | Ambiente, identidade, organização, configuração versionada, auditoria, backups e isolamento testados. |
 | P3 | Atendimento ambulatório essencial | Pendente | Núcleo configurável funciona em testes dos perfis de referência; aceitação clínica/operacional definida antes de uso real. |
 | P4 | Diagnóstico, farmácia e caixa | Pendente | Módulos independentes activam-se conforme a unidade e passam validação clínica, farmacêutica e fiscal. |
 | P5 | Piloto controlado numa instituição voluntária | Pendente | Unidade real escolhida, configurada, formada e autorizada; operação, segurança e recuperação exercitadas. |
@@ -56,6 +56,7 @@ Os perfis de referência apoiam protótipos e testes sintéticos; não substitue
 | 2026-12-07 | Criada a primeira matriz de capacidades por perfil com núcleo comum, módulos opcionais e gates de activação. | Rascunho sintético; rever com profissionais de diferentes contextos antes de aprovar o escopo do MVP. |
 | 2026-12-07 | CubaMedi indicada pelo proponente como clínica a quem pretende apresentar o sistema quando houver versão demonstrável. | Preparar demonstração segura com perfil ambulatório e dados fictícios; não tratar como parceria, piloto ou validação. |
 | 2026-12-07 | O proponente confirmou que a nota que classificava datas/contextos/participantes como simulados estava errada; os sete relatos e a proveniência da Secção 1 correspondem a entrevistas reais anonimizadas. | Registos organizados em `docs/09` e `docs/14`; uma pessoa por função, consentimento verbal para uso anónimo no desenho e sem dados de pacientes. Confiança baixa por função; não atribuir à CubaMedi nem tratar como aprovação institucional/nacional. |
+| 2026-12-07 | Iniciada uma fatia experimental de desenvolvimento: UI Angular de recepção/fila com interacções em memória e API Spring Boot com saúde técnica e negação das restantes rotas. | Apenas dados sintéticos; sem OIDC, PostgreSQL, migrações, armazenamento, integração ou fluxos clínicos. Build/testes frontend locais passaram; backend aguarda execução em CI/JDK 21. A Fase 0 e a validação do protótipo continuam abertas. |
 
 ## 5. Pressupostos e referências por validar
 
@@ -73,7 +74,7 @@ Os perfis de referência apoiam protótipos e testes sintéticos; não substitue
 
 O [guia de descoberta e workshops](08-plano-de-descoberta-e-workshops.md), a [matriz P0](09-matriz-de-descoberta-e-validacao.md), as [respostas propostas](10-respostas-propostas-p0.md), o [plano de perfis/configuração](11-perfis-e-configuracao-angola.md), a [matriz de capacidades](12-matriz-de-capacidades-por-perfil.md), os [relatos funcionais de profissionais](14-perfis-funcionais-e-fluxos-propostos.md) e o [plano de demonstração para a CubaMedi](13-plano-de-demonstracao-cubamedi.md) orientam a descoberta, o desenho e uma futura apresentação segura.
 
-- Triangular a contradição entre R-01 e R-03 por observação directa (#8) e obter feedback adicional de cuidados primários rurais e unidades de referência/especialidade; manter essas lacunas como propostas até validação.
+- Testar o protótipo sintético com profissionais autorizados para observar a divergência R-01/R-03 e obter feedback adicional de cuidados primários rurais e unidades de referência/especialidade; manter essas lacunas como propostas até validação.
 - Rever a [matriz de capacidades](12-matriz-de-capacidades-por-perfil.md) com representantes, marcando o que é núcleo, opcional, condicional ou integração; não escolher uma instituição inexistente como se fosse piloto.
 - Procurar participação consultiva de profissionais de cuidados primários, clínicas/ambulatório, hospitais gerais e unidades de referência/especialidade, quando houver acesso/autorização.
 - Obter/verificar fontes oficiais e parecer jurídico para requisitos de saúde, protecção de dados, APD, fiscalidade e interoperabilidade.

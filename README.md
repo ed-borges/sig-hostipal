@@ -2,7 +2,7 @@
 
 Sistema Integrado de Gestão Hospitalar pensado para a realidade operacional de Angola: desde uma clínica pequena até uma instituição com várias unidades, especialidades e serviços.
 
-> **Estado:** descoberta e desenho (produto configurável para diferentes perfis; não há hospital-piloto seleccionado). Ainda não existe aplicação funcional. Foram registadas sete entrevistas presenciais semiestruturadas, uma por função, com consentimento verbal para uso anónimo no desenho e sem dados de pacientes; a confiança é baixa por função e continuam lacunas de cobertura. A CubaMedi foi indicada como possível destino de uma demonstração futura, não como parceira ou piloto. Os arquétipos são hipóteses de desenho, não classificação oficial nem afirmação de conformidade.
+> **Estado:** descoberta, desenho e primeira fatia de desenvolvimento. Há um protótipo Angular de recepção/fila com dados sintéticos e uma API Spring Boot limitada a saúde técnica; não há aplicação clínica funcional, dados reais nem hospital-piloto. Foram registadas sete entrevistas presenciais semiestruturadas, uma por função, com consentimento verbal para uso anónimo no desenho e sem dados de pacientes; a confiança é baixa por função e continuam lacunas de cobertura. A CubaMedi foi indicada como possível destino de uma demonstração futura, não como parceira ou piloto. Os arquétipos são hipóteses de desenho, não classificação oficial nem afirmação de conformidade.
 
 ## Direcção técnica proposta
 
@@ -12,7 +12,7 @@ Sistema Integrado de Gestão Hospitalar pensado para a realidade operacional de 
 - **Identidade:** OpenID Connect (proposta inicial: Keycloak instalado junto da instituição; validar na fase de arquitectura).
 - **Operação:** aplicação disponível na rede local da unidade, sem depender da Internet pública para o atendimento diário. Sincronização entre locais desconectados é uma fase posterior e não é presumida como simples replicação de base de dados.
 
-As versões exactas das tecnologias, a topologia de produção e as opções legais/de interoperabilidade só devem ser fixadas após validar requisitos, capacidade da equipa e ambiente de cada instituição.
+Baseline provisório de desenvolvimento (não aprovado para produção): Java 21/Spring Boot 4.2.0 e Angular 22.3.2/Node 22.22.3, com dependências fixadas nos manifestos. A compilação backend e compatibilidade operacional ainda precisam de confirmação em CI; topologia de produção e opções legais/de interoperabilidade continuam por validar.
 
 ## Documentação
 
@@ -32,10 +32,16 @@ As versões exactas das tecnologias, a topologia de produção e as opções leg
 14. [Plano de demonstração — CubaMedi](docs/13-plano-de-demonstracao-cubamedi.md)
 15. [Perfis funcionais e fluxos propostos](docs/14-perfis-funcionais-e-fluxos-propostos.md)
 
+## Código — primeira fatia
+
+- `frontend/`: protótipo Angular de painel/fila, com códigos fictícios e estado apenas em memória. Veja [instruções de execução](frontend/README.md).
+- `backend/`: esqueleto Spring Boot; só permite endpoints de saúde técnica e nega as restantes rotas. Veja [instruções do backend](backend/README.md).
+- Não existe ainda autenticação OIDC, persistência, migração de dados, fluxo clínico, módulo financeiro ou integração externa. Não usar em atendimento real.
+
 ## Princípio de produto
 
 O sistema deve apoiar o trabalho dos profissionais — não substituir o julgamento clínico. Um atendimento de urgência não pode ficar bloqueado por facturação. Dados clínicos devem ser acedidos segundo necessidade de tratamento, função e instituição; cada acesso ou alteração relevante deve ser rastreável.
 
 ## Próximo passo
 
-Usar os [sete relatos anonimizados de profissionais](docs/14-perfis-funcionais-e-fluxos-propostos.md) para priorizar o MVP e testar protótipos com dados fictícios. A proveniência comunicada foi registada, mas a amostra é pequena e não cobre cuidados primários rurais nem unidades de referência/especialidade; manter hipóteses e lacunas explícitas e a **Fase 0 — descoberta e validação** aberta. Uma instituição voluntária continua necessária mais tarde para o piloto real.
+Validar o protótipo sintético com representantes quando houver acesso autorizado; em paralelo, completar a cobertura de cuidados primários rurais e unidades de referência/especialidade e observar a divergência sobre fila/cadastro. A amostra actual é pequena; manter requisitos como candidatos e a **Fase 0 — descoberta e validação** aberta. Uma instituição voluntária continua necessária mais tarde para qualquer piloto real.
