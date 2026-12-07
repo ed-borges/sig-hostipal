@@ -19,7 +19,7 @@ Obter evidência sobre o trabalho real, regras locais, problemas, excepções, r
 
 ## 3. Amostra recomendada
 
-A amostra deve representar variação operacional, não pretender validade estatística. Como ponto inicial, procurar acesso a:
+Não existe instituição-piloto seleccionada; esta amostra serve para compreender variação de produto, não para escolher um único estabelecimento nem alegar validade estatística/nacional. Como ponto inicial, procurar acesso consultivo a contextos diferentes, se houver autorização:
 
 - uma unidade pequena/clínica com equipa administrativa reduzida;
 - uma unidade de maior volume ou hospital com vários serviços;
@@ -218,12 +218,13 @@ Estado: hipótese | observado | confirmado | rejeitado | pendente
 - Mapa AS-IS de cada percurso prioritário, com variações e responsáveis.
 - Lista de problemas comprovados, hipóteses rejeitadas e pontos sem acesso/evidência.
 - Catálogo inicial de tarefas por perfil e matriz de responsabilidade.
-- Inventário técnico por unidade: conectividade, dispositivos, suporte, volumes e restrições.
+- Matriz de variação por perfil de unidade e serviços, incluindo quais módulos existem/não existem em cada contexto conhecido.
+- Inventário técnico de contextos consultados: conectividade, dispositivos, suporte, volumes e restrições, sem generalizar para todas as unidades.
 - Dicionário de dados e formulários autorizados/anonimizados.
 - Requisitos com evidência, prioridade, risco, critério de sucesso e dono.
 - Lista de decisões clínicas, legais, fiscais e de interoperabilidade, com responsável e prazo.
-- Âmbito de MVP/piloto aprovado e lista explícita do que fica fora.
-- Linha de base dos indicadores e protocolo de recolha sem exposição indevida.
+- Âmbito candidato do produto de referência e itens não confirmados; plano para seleccionar mais tarde uma instituição voluntária para P5.
+- Definição dos indicadores e protocolo de recolha para futura linha de base, sem inventar valores nacionais.
 - Actualização de `docs/00-registo-do-projecto.md`, ADRs e riscos.
 
-**Gate P0:** a equipa não avança para implementação clínica até que os fluxos essenciais, responsáveis e critérios de aceitação estejam validados por quem executa e governa esses processos. Se a descoberta demonstrar que uma necessidade difere desta documentação, actualiza-se o desenho — não se força o processo real a encaixar na arquitectura proposta.
+**Gate P0:** não é necessário escolher já um hospital. A equipa pode avançar com protótipos e configuração de referência, mas não declarar validação nacional nem iniciar implementação clínica/fiscal baseada em hipóteses não aprovadas. Quando não houver acesso a representantes ou documentos de uma dimensão, essa lacuna permanece explícita. Antes de uso real/produção, uma instituição voluntária deve validar a sua configuração e cumprir os gates de P5.

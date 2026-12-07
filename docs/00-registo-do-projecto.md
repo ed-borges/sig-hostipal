@@ -1,75 +1,77 @@
 # Registo do projecto
 
 **Produto:** SIG-Hospitalar
-**Versão documental:** 0.2 (respostas iniciais P0 registadas; validação pendente)
+**Versão documental:** 0.4 (matriz de capacidades por perfil preparada; validação pendente)
 **Actualizado em:** 2026-12-07
-**Estado global:** Fase 0 — descoberta e validação; propostas registadas, evidência de campo pendente.
+**Estado global:** Fase 0 — definição de perfis e validação sectorial em curso; não há instituição-piloto seleccionada.
 **Repositório:** `ed-borges/sig-hostipal`
 
 ## 1. Propósito deste registo
 
-Manter uma fonte única e auditável sobre a fase actual, decisões, entregáveis, riscos, pressupostos e questões em aberto. Um estado só passa a **Aprovado** quando for validado pelos responsáveis designados da unidade-piloto; uma proposta neste documento não significa aprovação clínica, jurídica ou operacional.
+Manter uma fonte única e auditável sobre a fase actual, decisões, entregáveis, riscos, pressupostos e questões em aberto. Não existe instituição específica escolhida para implementação. Os estados só passam a **Aprovado** após validação dos responsáveis funcionais, clínicos, jurídicos e técnicos relevantes; perfis de referência não são validação institucional nem evidência de prática nacional.
 
 ## 2. Estado actual
 
-Foi preparado o primeiro desenho do produto e da arquitectura, com Spring Boot no backend e Angular no frontend. Foram recebidas respostas propostas para 40 itens da matriz P0 e organizadas em [Respostas propostas à matriz P0](10-respostas-propostas-p0.md). **Não foi iniciado código de aplicação e nenhuma destas respostas foi confirmada por entrevista/observação de campo ou aprovação institucional.** As referências legais e técnicas indicadas pelo proponente também requerem verificação independente.
+O produto será concebido para se adaptar a diferentes realidades de unidades sanitárias em Angola, sem ficar preso a uma clínica/hospital específico. A documentação propõe perfis de referência, uma matriz de capacidades e configuração por instituição, instalação e serviço. Foram recebidas respostas propostas para 40 itens da matriz P0; não são entrevistas nem observações de campo. **Não foi iniciado código, não há uma instituição-piloto e nenhum protocolo ou fluxo local foi aprovado.** Referências legais/técnicas indicadas pelo proponente ainda precisam de confirmação independente.
 
 | Área | Estado | Observação |
 |---|---|---|
-| Descoberta no terreno | Pendente | Respostas propostas recebidas; entrevistas/observações e evidências de uma unidade continuam por fazer. |
-| Requisitos e priorização | Rascunho | Propostas iniciais registadas; nenhuma foi confirmada no terreno ou aprovada como âmbito de MVP. |
-| Arquitectura | Proposta v0.1 | Monólito modular, Angular, Spring Boot e PostgreSQL; decisões registadas como propostas. |
-| Revisão clínica | Por fazer | Protocolos de triagem, documentação, assinaturas, resultados críticos e administração de medicamentos carecem de validação. |
-| Revisão jurídica e privacidade | Por fazer | Confirmar legislação, obrigações perante a APD e requisitos fiscais/sanitários com assessoria local. |
-| Protótipo de UX | Por fazer | Validar em tarefas reais, dispositivos e condições de conectividade locais. |
-| Desenvolvimento | Não iniciado | Só começa após a passagem formal da descoberta/desenho e aprovação do primeiro âmbito. |
+| Perfis institucionais | Proposta | Arquétipos para cuidados primários, ambulatório, hospital geral e referência/especialidade; não são classificação oficial nem configuração validada. |
+| Descoberta sectorial | Pendente | Entrevistas/observações com representantes de diferentes tipos de unidade ainda não foram realizadas. |
+| Requisitos e priorização | Rascunho | Propostas iniciais registadas; nenhuma aprovada como requisito nacional ou escopo de MVP. |
+| Arquitectura | Proposta v0.1 | Monólito modular, Angular, Spring Boot e PostgreSQL; configuração multi-perfil e isolamento institucional por validar. |
+| Revisão clínica | Por fazer | Protocolos, modelos, resultados críticos, prescrição e cuidados precisam de aprovação clínica competente. |
+| Revisão jurídica e privacidade | Por fazer | Confirmar legislação, APD, fiscalidade, contratos e transferências com assessoria local. |
+| Protótipo de UX | Por fazer | Testar tarefas com profissionais representativos dos diferentes perfis e condições de conectividade. |
+| Instituição-piloto | Não seleccionada | Escolher uma instituição voluntária mais tarde, para validar implantação/produção controlada; não é requisito para definir os arquétipos. |
+| Desenvolvimento | Não iniciado | Só começa após os gates de validação e aprovação do âmbito inicial. |
 
 ## 3. Registo das fases
 
-A sequência é deliberadamente faseada. Cada fase tem critérios de saída no [plano de fases](06-plano-de-fases-e-aceitacao.md); as durações serão estimadas depois de conhecer equipa, acesso a utilizadores, orçamento e infraestrutura.
+A sequência é faseada. A descoberta e o desenho do produto podem usar múltiplos contextos representativos; a implantação real em produção exige uma unidade que aceite ser piloto e aprove os seus próprios protocolos, dados e operação.
 
 | ID | Fase | Estado em 2026-12-07 | Condição principal de saída |
 |---|---|---|---|
-| P0 | Descoberta, governação e validação do problema | **Em curso — propostas registadas; evidência de campo pendente** | Fluxos observados, responsáveis identificados, riscos e âmbito do piloto aprovados. |
-| P1 | Desenho de produto, protótipo e especificação | Pendente | Protótipo testado; regras clínicas, permissões e contratos de dados validados. |
-| P2 | Fundação técnica e segurança | Pendente | Ambientes, identidade, organização, auditoria, CI/CD, backups e controlos testados. |
-| P3 | Atendimento ambulatório essencial | Pendente | Cadastro, agenda/fila, triagem e consulta funcionam de ponta a ponta em ambiente de teste. |
-| P4 | Diagnóstico, farmácia e caixa | Pendente | Pedidos/resultados, stock/dispensa e facturação reconciliam sem quebrar o fluxo urgente. |
-| P5 | Piloto controlado | Pendente | Utilização acompanhada, reconciliação de dados, recuperação e suporte exercitados. |
-| P6 | Internamento e módulos clínicos avançados | Pendente | Camas, admissões, transferências, cuidados e altas validados pelos serviços. |
-| P7 | Interoperabilidade, indicadores e multiunidade | Pendente | Contratos de integração, privacidade, reconciliação e suporte aprovados. |
-| P8 | Expansão e operação contínua | Pendente | Plano de implantação, formação, continuidade e melhoria contínua aprovado por unidade. |
+| P0 | Descoberta, governação e validação do problema | **Em curso — perfis propostos; validação sectorial pendente** | Variações, fluxos comuns, evidências, lacunas e responsáveis documentados; escopo de referência revisto. Não exige escolher já um hospital. |
+| P1 | Desenho de produto, arquitectura e protótipo | **Matriz de capacidades em rascunho; revisão pendente** | Perfis/configurações e fluxos prototipados e testados com representantes; regras clínicas e legais pendentes explicitamente bloqueadas. |
+| P2 | Fundação técnica e segurança | Pendente | Ambiente, identidade, organização, configuração versionada, auditoria, backups e isolamento testados. |
+| P3 | Atendimento ambulatório essencial | Pendente | Núcleo configurável funciona em testes dos perfis de referência; aceitação clínica/operacional definida antes de uso real. |
+| P4 | Diagnóstico, farmácia e caixa | Pendente | Módulos independentes activam-se conforme a unidade e passam validação clínica, farmacêutica e fiscal. |
+| P5 | Piloto controlado numa instituição voluntária | Pendente | Unidade real escolhida, configurada, formada e autorizada; operação, segurança e recuperação exercitadas. |
+| P6 | Internamento e módulos clínicos avançados | Pendente | Camas, admissões, transferências, cuidados e módulos especializados validados pelos serviços que os usam. |
+| P7 | Interoperabilidade, indicadores e multiunidade | Pendente | Contratos, privacidade, isolamento, reconciliação e suporte aprovados. |
+| P8 | Expansão e operação contínua | Pendente | Implantação por instituição, formação, suporte, continuidade e melhoria contínua aprovados. |
 
-As fases P3–P7 podem ser divididas em entregas menores e demonstráveis. Uma unidade-piloto não deve receber módulos que ainda não tenham sido aceites, treinados e configurados.
+Os perfis de referência apoiam protótipos e testes sintéticos; não substituem uma instituição-piloto antes de entrada em produção.
 
 ## 4. Registo de actualizações
 
 | Data | Actualização | Resultado / seguimento |
 |---|---|---|
-| 2026-12-07 | Criada a primeira estrutura documental de visão, arquitectura, domínios, segurança, operação, fases e decisões. | Fazer descoberta no terreno; confirmar pressupostos e actualizar este registo antes de iniciar a implementação. |
-| 2026-12-07 | Preparada a matriz de descoberta para acompanhar hipóteses, evidências, responsáveis e decisões. | Estado continua P0; nenhuma questão foi validada no terreno. Usar a matriz em entrevistas autorizadas e registar as lacunas. |
-| 2026-12-07 | Incorporadas respostas propostas pelo proponente para 40 itens P0 e criada uma síntese por domínio. | Propostas não equivalem a entrevistas/evidência de campo. Referências legais e técnicas indicadas aguardam confirmação oficial e aprovação competente. |
+| 2026-12-07 | Criada a primeira estrutura documental de visão, arquitectura, domínios, segurança, operação, fases e decisões. | Validar pressupostos e actualizar o registo com evidências autorizadas. |
+| 2026-12-07 | Preparada a matriz de descoberta para acompanhar hipóteses, evidências, responsáveis e decisões. | Nenhuma questão foi validada no terreno; usar a matriz em entrevistas e workshops autorizados. |
+| 2026-12-07 | Incorporadas respostas propostas para 40 itens P0 e criada uma síntese por domínio. | Propostas não equivalem a evidência; referências legais/técnicas aguardam verificação e aprovação competente. |
+| 2026-12-07 | Confirmado que não há uma instituição específica para implementação; iniciada a abordagem de perfis configuráveis para Angola. | Definir arquétipos de referência sem os tratar como taxonomia oficial; manter a selecção do piloto real para P5. |
+| 2026-12-07 | Criada a primeira matriz de capacidades por perfil com núcleo comum, módulos opcionais e gates de activação. | Rascunho sintético; rever com profissionais de diferentes contextos antes de aprovar o escopo do MVP. |
 
 ## 5. Pressupostos e referências por validar
 
-1. A primeira instalação terá uma instituição/unidade principal, podendo incluir vários departamentos e locais.
-2. A aplicação deve funcionar na rede local da instituição sem Internet pública; a sincronização multiunidade ficará fora do primeiro MVP.
-3. O número interno do paciente é único no âmbito da instituição. BI/passaporte não será obrigatório para prestar atendimento, sujeito a confirmação do procedimento e base legal aplicável.
-4. A triagem usa protocolo aprovado pela instituição e é preenchida por profissional habilitado; o software não decide a prioridade sozinho.
-5. A integração com DHIS2, normas nacionais, seguradoras, pagamentos electrónicos e sistemas existentes depende de requisitos, credenciais de teste e aprovação formal.
-6. As referências à Lei n.º 22/11, PDN 2023–2027, Lei de Bases n.º 2/26, Decreto Presidencial n.º 71/25, OMS/IITT e DHIS2 foram indicadas pelo proponente. Texto oficial, publicação, vigência, interpretação, aplicação e requisitos concretos precisam de confirmação independente antes de produção.
-7. Um percurso em papel de contingência é necessário para falha de energia, rede local ou sistema; a unidade definirá quem reconcilia os registos depois.
+1. O produto deve suportar diferentes tipos de instituição/serviço; não há unidade-piloto seleccionada nesta fase.
+2. A primeira implantação real poderá ser dedicada a uma instituição; a capacidade multi-instituição do produto não implica partilha de dados nem registo nacional de pacientes.
+3. O sistema deve considerar operação local sem Internet pública, variabilidade de energia, equipas pequenas, papel e sistemas existentes; condições reais precisam de medição por local.
+4. O identificador interno é único no escopo institucional; BI/passaporte não será assumido como pré-requisito universal, sujeito a confirmação de procedimento e base legal.
+5. Triagem usa protocolo aprovado pela instituição que o adopta; nenhum protocolo único é presumido.
+6. Integração com DHIS2, normas nacionais, seguradoras, pagamentos, fiscalidade e sistemas existentes depende de contratos, especificações e aprovação formal.
+7. As referências à Lei n.º 22/11, PDN 2023–2027, Lei de Bases n.º 2/26, Decreto Presidencial n.º 71/25, OMS/IITT e DHIS2 foram indicadas pelo proponente. Texto oficial, publicação, vigência, interpretação, aplicação e requisitos concretos precisam de confirmação independente antes de produção.
+8. O primeiro piloto em produção será uma instituição voluntária seleccionada mais tarde; sem essa instituição, só se fazem desenho, testes sintéticos e validação consultiva, não go-live.
 
-## 6. Próximas acções de descoberta
+## 6. Próximas acções
 
-O [guia de descoberta e workshops](08-plano-de-descoberta-e-workshops.md) contém o roteiro de entrevistas; a [matriz](09-matriz-de-descoberta-e-validacao.md) e as [respostas propostas P0](10-respostas-propostas-p0.md) acompanham hipóteses, validações e decisões. As respostas actuais não são evidência de campo.
+O [guia de descoberta e workshops](08-plano-de-descoberta-e-workshops.md), a [matriz P0](09-matriz-de-descoberta-e-validacao.md), as [respostas propostas](10-respostas-propostas-p0.md), o [plano de perfis/configuração](11-perfis-e-configuracao-angola.md) e a [matriz de capacidades por perfil](12-matriz-de-capacidades-por-perfil.md) orientam a descoberta e o desenho do produto configurável.
 
-- Escolher formalmente a unidade-piloto e nomear patrocinador, responsáveis clínico, administrativo, privacidade/segurança, operacional e técnico.
-- Obter e verificar publicações oficiais e parecer jurídico para as referências legais/fiscais indicadas; confirmar obrigações perante a APD e AGT conforme o tipo de instituição.
-- Mapear um dia real de atendimento: chegada, identificação, triagem, consulta, pedidos, resultados, prescrição, dispensa, cobrança, seguimento e arquivo.
-- Medir conectividade (Internet e LAN separadamente), energia, dispositivos, impressoras, leitores de código de barras e capacidade de suporte.
-- Identificar variações entre consulta programada, urgência, pediatria, maternidade, internamento e atendimento sem documento de identificação.
-- Observar como são registados lotes, validades, pagamentos parciais, isenções, devoluções, resultados e correcções.
-- Recolher amostras **anonimizadas** de formulários e relatórios; não copiar dados clínicos identificáveis para esta documentação.
-- Validar o modelo de implantação e a capacidade real de cópias de segurança e recuperação.
-- Aprovar, por escrito, o que entra no primeiro piloto e o que fica explicitamente fora.
+- Rever a [matriz de capacidades](12-matriz-de-capacidades-por-perfil.md) com representantes, marcando o que é núcleo, opcional, condicional ou integração; não escolher uma instituição inexistente como se fosse piloto.
+- Procurar participação consultiva de profissionais de cuidados primários, clínicas/ambulatório, hospitais gerais e unidades de referência/especialidade, quando houver acesso/autorização.
+- Obter/verificar fontes oficiais e parecer jurídico para requisitos de saúde, protecção de dados, APD, fiscalidade e interoperabilidade.
+- Validar protocolos, modelos, permissões, agendas, catálogos, equipamentos e condições de conectividade com profissionais competentes.
+- Criar testes sintéticos para cada perfil; deixar explícito que não substituem observação nem aceitação de uma unidade real.
+- Escolher uma instituição-piloto voluntária em P5 antes de migração de dados reais ou produção.

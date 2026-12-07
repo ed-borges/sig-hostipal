@@ -13,9 +13,9 @@
 
 ## 2. Fases
 
-### P0 — Descoberta, governação e validação do problema (**actual; em curso documental**)
+### P0 — Descoberta, governação e validação do problema (**actual; perfis configuráveis, sem local-piloto seleccionado**)
 
-**Objectivo:** compreender como o atendimento realmente funciona em diferentes unidades e quem decide regras, dados, segurança e operação.
+**Objectivo:** compreender variações entre unidades sanitárias e definir um núcleo configurável sem o prender a uma instituição específica; identificar quem valida regras, dados, segurança e operação. A ausência de um local-piloto não bloqueia desenho e protótipos, mas limita o que se pode afirmar como validado.
 
 **Actividades**
 - Nomear patrocinador, dono do produto, responsáveis clínico, administrativo, privacidade, segurança e tecnologia.
@@ -25,35 +25,35 @@
 - Recolher requisitos legais, retenção, acesso, consentimento/fundamento, fiscalidade, relatórios nacionais e integração.
 - Medir tarefas/tempos e documentar excepções, volume e horários de pico.
 
-**Entregáveis:** mapa de processos AS-IS/TO-BE; personas/tarefas; matriz de requisitos priorizada; mapa de dados; riscos; inventário de sistemas; decisões confirmadas/por resolver; escolha de unidade-piloto; linha de base dos indicadores.
+**Entregáveis:** mapa de processos AS-IS/TO-BE por perfil; personas/tarefas; matriz de requisitos priorizada; mapa de dados; riscos; inventário de sistemas; perfis de referência e dimensões configuráveis; decisões confirmadas/por resolver; plano de validação; definições dos indicadores que serão medidos numa futura instalação. A escolha de uma instituição-piloto fica para P5.
 
-**Saída / gate:** representantes dos serviços confirmam os fluxos; direcção aprova âmbito inicial; assessoria identifica temas legais pendentes; TI confirma viabilidade mínima de implantação. Se esta condição falhar, não iniciar a implementação clínica.
+**Saída / gate:** representantes dos serviços/contextos confirmam os fluxos quando houver acesso; direcção do produto aprova o âmbito configurável; assessoria identifica/resolve ou bloqueia temas legais; TI avalia viabilidade por perfil. Não é necessário escolher um hospital agora. Se faltar evidência de campo, marcar a baseline como documental/hipótese e não aprovar regras clínicas/fiscais para produção. O gate permite avançar com protótipos; não autoriza go-live nem tratamento de dados reais.
 
 ### P1 — Desenho de produto, arquitectura e protótipo
 
 **Objectivo:** validar interfaces, linguagem, estados e regras antes de codificar fluxos críticos.
 
-**Actividades:** protótipos navegáveis de cadastro/duplicados, fila/triagem, consulta, resultados, dispensa, caixa e internamento; testes de tarefas por perfil; especificar estados/transições; matriz de permissões; modelo lógico; contratos REST/OpenAPI iniciais; modelo de ameaça; estratégia de migração/contingência; protótipo de impressão e códigos de barras.
+**Actividades:** protótipos navegáveis de cadastro/duplicados, fila/triagem, consulta, resultados, dispensa, caixa e internamento; testar tarefas por função e por perfil de configuração, sem presumir uma instituição-piloto; especificar estados/transições; matriz de permissões; modelo lógico; contratos REST/OpenAPI iniciais; modelo de ameaça; estratégia de migração/contingência; protótipo de impressão e códigos de barras.
 
-**Entregáveis:** protótipo testado; requisitos de aceitação; arquitectura aprovada; decisões ADR actualizadas; plano de testes clínicos/operacionais; estratégia de implantação e custo de infraestrutura.
+**Entregáveis:** protótipo testado com representantes sempre que houver acesso; matriz de variação/configuração; requisitos de aceitação; arquitectura e ADRs revistos; plano de testes clínicos/operacionais; estratégia de implantação e custo por perfil.
 
-**Saída / gate:** tarefas críticas são compreendidas por utilizadores; equipa clínica aprova estados e linguagem; segurança/privacidade aprova desenho preliminar; versão e componentes foram verificados quanto a suporte/licenças.
+**Saída / gate:** tarefas críticas são compreendidas por representantes utilizadores; equipa clínica aprova estados e linguagem; segurança/privacidade aprova desenho preliminar; versão e componentes foram verificados quanto a suporte/licenças. Se não houver representantes disponíveis, o protótipo permanece hipótese e essa lacuna deve bloquear aprovação clínica e produção.
 
 ### P2 — Fundação técnica, dados e segurança
 
 **Objectivo:** criar uma plataforma mínima de desenvolvimento e operação segura, antes de acrescentar funcionalidades clínicas.
 
-**Âmbito sugerido:** repositório organizado; Java/Spring Boot; Angular; PostgreSQL e migrações; pipeline CI; qualidade de código; ambientes; identidade OIDC local; instituição/unidades; utilizadores/funções/permissões; sessão; auditoria base; configuração/segredos; logs sem PHI; cópias de segurança e restauro; health checks; métricas; documentação de operação.
+**Âmbito sugerido:** repositório organizado; Java/Spring Boot; Angular; PostgreSQL e migrações; pipeline CI; qualidade de código; ambientes; identidade OIDC local; instituição/unidades; perfis-base/configuração institucional versionada por escopo; utilizadores/funções/permissões; sessão; auditoria; segredos; logs sem PHI; cópias/restauro; health checks; métricas; documentação de operação.
 
-**Aceitação:** teste de autorização negativa por função; restauração de base demonstrada; nenhuma chave em Git; migrações repetíveis; auditoria verificável; imagem/containers fixados e digitalizados; sistema inicia e autentica sem Internet pública; procedimento de criação/desactivação de utilizador testado.
+**Aceitação:** teste de autorização negativa por função e isolamento institucional; configuração pode ser comparada, aprovada, promovida e revertida; alteração local não enfraquece invariantes; restauração demonstrada; nenhuma chave em Git; migrações repetíveis; auditoria verificável; imagem/containers fixados e digitalizados; sistema inicia/autentica sem Internet pública; criação/desactivação de utilizador testada.
 
 ### P3 — Atendimento ambulatório essencial
 
-**Objectivo:** tornar possível uma consulta ambulatória rastreável, desde o cadastro à nota clínica, sem bloquear atendimento urgente.
+**Objectivo:** tornar possível uma consulta ambulatória rastreável, configurável para diferentes tipos de instituição, desde o cadastro à nota clínica, sem bloquear atendimento urgente.
 
-**Âmbito sugerido:** cadastro/pesquisa de paciente; alerta de duplicados; agenda básica; chegada/fila; triagem e reavaliação; encontro clínico; história autorizada; diagnóstico; nota assinada/adenda; encaminhamento; prescrição e pedido de exames em estado de requisição; seguimento; audit trail.
+**Âmbito sugerido:** cadastro/pesquisa de paciente; alerta de duplicados; agenda básica; chegada/fila; triagem e reavaliação; encontro clínico; história autorizada; diagnóstico; nota assinada/adenda; encaminhamento; prescrição e pedido de exames em estado de requisição; seguimento; audit trail. Módulos e relações organizacionais devem poder variar por configuração, sem forks de código.
 
-**Testes de aceitação principais:** dois recepcionistas não criam silenciosamente dois processos quando pesquisam o mesmo identificador; permissões limitam notas; triagem guarda versão de protocolo, autor e hora; nota assinada não é sobrescrita; prescrição pertence ao paciente/encontro correcto; urgência nunca aguarda pagamento; conflito de agenda é rejeitado mesmo com duas reservas concorrentes.
+**Testes de aceitação principais:** dois recepcionistas não criam silenciosamente dois processos quando pesquisam o mesmo identificador; permissões limitam notas; triagem guarda versão de protocolo, autor e hora; nota assinada não é sobrescrita; prescrição pertence ao paciente/encontro correcto; urgência nunca aguarda pagamento; conflito de agenda é rejeitado mesmo com duas reservas concorrentes; os mesmos invariantes de segurança passam em perfis sintéticos de unidade pequena, ambulatório e hospital com vários serviços.
 
 ### P4 — Laboratório/imagiologia, farmácia/stock e caixa
 
@@ -63,9 +63,9 @@
 
 **Testes de aceitação:** resultado em rascunho não aparece como validado; resultado crítico fica numa lista de seguimento até confirmação segundo protocolo; amostra é rastreável; lote expirado não pode ser dispensado; duas dispensas concorrentes não excedem stock; ajuste exige motivo e autoria; pagamento repetido com a mesma chave idempotente não duplica; estorno cria movimento compensatório; caixa fecha com diferenças explícitas; falha de caixa não suspende cuidado urgente.
 
-### P5 — Piloto controlado de uma unidade
+### P5 — Piloto controlado numa instituição voluntária
 
-**Objectivo:** verificar fluxo real, segurança, suporte e recuperação numa unidade e num âmbito limitado.
+**Objectivo:** depois de existir uma instituição participante, verificar configuração local, fluxo real, segurança, suporte e recuperação num âmbito limitado. O local ainda não está seleccionado; perfis sintéticos e entrevistas de P0/P1 não substituem este piloto antes da produção.
 
 **Actividades:** configurar catálogo/protocolos; migrar apenas dados autorizados e necessários; limpar duplicados com responsáveis; formar perfis por tarefa; correr simulação e operação paralela; abrir canal de suporte; medir erros, tempos e dúvidas; testar procedimentos de falha LAN/energia/servidor; fazer restauro com equipa local; recolher feedback semanal.
 
