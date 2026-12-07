@@ -52,9 +52,9 @@ As decisões abaixo são **propostas v0.1**, não compromissos imutáveis. Cada 
 
 ## ADR-008 — Urgência não depende de pagamento
 
-- **Estado:** Regra de produto proposta, requer validação institucional e jurídica.
+- **Estado:** Regra de produto proposta; foi indicada pelo proponente uma referência à Lei de Bases n.º 2/26, mas o texto oficial, vigência e aplicação ainda precisam de verificação jurídica.
 - **Decisão:** O estado financeiro nunca bloqueia triagem nem assistência de urgência. Facturação, isenção ou reconciliação podem ser executadas antes, durante ou depois do atendimento segundo política da unidade, sem remover as verificações clínicas.
-- **Consequências:** Estados clínico e financeiro são separados; um teste de aceitação impede qualquer regressão que coloque um bloqueio de caixa no fluxo urgente.
+- **Consequências:** Estados clínico e financeiro são separados; um teste de aceitação impede qualquer regressão que coloque um bloqueio de caixa no fluxo urgente. Direcção clínica/jurídica deve aprovar o procedimento local e a cobrança posterior.
 
 ## ADR-009 — Interoperabilidade por adaptadores e contratos versionados
 

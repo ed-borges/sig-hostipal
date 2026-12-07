@@ -1,6 +1,6 @@
 # Segurança, privacidade e governação dos dados
 
-**Aviso:** documento de arquitectura, não parecer jurídico nem certificação de conformidade. A proposta do projecto refere a Lei n.º 22/11, de 17 de Junho, o seu artigo 14.º, e documentação do PDN/OMS. A vigência, interpretação, requisitos de consentimento/autorização, excepções, notificações à APD, retenção e demais obrigações devem ser confirmados por assessoria jurídica angolana e pelas entidades competentes antes de tratar dados reais.
+**Aviso:** documento de arquitectura, não parecer jurídico nem certificação de conformidade. O proponente indicou a Lei n.º 22/11, de 17 de Junho, o artigo 14.º, o PDN/OMS, a Lei de Bases n.º 2/26, de 30-10-2026, e o Decreto Presidencial n.º 71/25/AGT. Estas referências ainda não foram verificadas nesta documentação; confirmar texto oficial, publicação, vigência, interpretação, requisitos de consentimento/autorização, excepções, notificações à APD, retenção, fiscalidade e demais obrigações com assessoria jurídica angolana e entidades competentes antes de tratar dados reais.
 
 ## 1. Objectivo de segurança
 
