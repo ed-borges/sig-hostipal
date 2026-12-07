@@ -33,7 +33,7 @@
 
 **Objectivo:** validar interfaces, linguagem, estados e regras antes de codificar fluxos críticos.
 
-**Actividades:** protótipos navegáveis de cadastro/duplicados, fila/triagem, consulta, resultados, dispensa, caixa e internamento; testar tarefas por função e por perfil de configuração, sem presumir uma instituição-piloto; especificar estados/transições; matriz de permissões; modelo lógico; contratos REST/OpenAPI iniciais; modelo de ameaça; estratégia de migração/contingência; protótipo de impressão e códigos de barras.
+**Actividades:** usar os [relatos anonimizados de sete profissionais](14-perfis-funcionais-e-fluxos-propostos.md) como evidência inicial para protótipos navegáveis de cadastro/duplicados, fila/triagem, consulta, resultados, dispensa e caixa; internamento pode ser prototipado em cenário separado. Triangular a divergência entre fila e cadastro, procurar representação adicional de cuidados primários rurais e unidades de referência/especialidade, e testar tarefas por função/perfil sem presumir uma instituição-piloto; especificar estados/transições; matriz de permissões; modelo lógico; contratos REST/OpenAPI iniciais; modelo de ameaça; estratégia de migração/contingência; protótipo de impressão e códigos de barras. Os relatos não equivalem a consenso, aprovação institucional ou validação nacional.
 
 **Entregáveis:** protótipo testado com representantes sempre que houver acesso; matriz de variação/configuração; requisitos de aceitação; arquitectura e ADRs revistos; plano de testes clínicos/operacionais; estratégia de implantação e custo por perfil.
 
