@@ -2,7 +2,7 @@
 
 Sistema Integrado de Gestão Hospitalar pensado para a realidade operacional de Angola: desde uma clínica pequena até uma instituição com várias unidades, especialidades e serviços.
 
-> **Estado:** descoberta e desenho (produto configurável para diferentes perfis institucionais; não há hospital-piloto seleccionado). Ainda não existe aplicação funcional. Os arquétipos documentados são hipóteses para validar, não uma classificação oficial nem afirmação de conformidade.
+> **Estado:** descoberta e desenho (produto configurável para diferentes perfis; não há hospital-piloto seleccionado). Ainda não existe aplicação funcional. A CubaMedi foi indicada como possível destino de uma demonstração futura, não como parceira ou piloto. Os arquétipos são hipóteses de desenho, não classificação oficial nem afirmação de conformidade.
 
 ## Direcção técnica proposta
 
@@ -29,6 +29,7 @@ As versões exactas das tecnologias, a topologia de produção e as opções leg
 11. [Respostas propostas à matriz P0](docs/10-respostas-propostas-p0.md)
 12. [Perfis institucionais e configuração para Angola](docs/11-perfis-e-configuracao-angola.md)
 13. [Matriz de capacidades por perfil institucional](docs/12-matriz-de-capacidades-por-perfil.md)
+14. [Plano de demonstração — CubaMedi](docs/13-plano-de-demonstracao-cubamedi.md)
 
 ## Princípio de produto
 

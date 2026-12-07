@@ -1,7 +1,7 @@
 # Registo do projecto
 
 **Produto:** SIG-Hospitalar
-**Versão documental:** 0.4 (matriz de capacidades por perfil preparada; validação pendente)
+**Versão documental:** 0.5 (CubaMedi indicada para demonstração futura; sem acordo/piloto confirmado)
 **Actualizado em:** 2026-12-07
 **Estado global:** Fase 0 — definição de perfis e validação sectorial em curso; não há instituição-piloto seleccionada.
 **Repositório:** `ed-borges/sig-hostipal`
@@ -12,7 +12,7 @@ Manter uma fonte única e auditável sobre a fase actual, decisões, entregávei
 
 ## 2. Estado actual
 
-O produto será concebido para se adaptar a diferentes realidades de unidades sanitárias em Angola, sem ficar preso a uma clínica/hospital específico. A documentação propõe perfis de referência, uma matriz de capacidades e configuração por instituição, instalação e serviço. Foram recebidas respostas propostas para 40 itens da matriz P0; não são entrevistas nem observações de campo. **Não foi iniciado código, não há uma instituição-piloto e nenhum protocolo ou fluxo local foi aprovado.** Referências legais/técnicas indicadas pelo proponente ainda precisam de confirmação independente.
+O produto será concebido para se adaptar a diferentes realidades de unidades sanitárias em Angola, sem ficar preso a uma clínica/hospital específico. A CubaMedi foi indicada pelo proponente como uma clínica a quem pretende apresentar o sistema quando houver uma versão demonstrável. É um possível destino de demonstração, não uma parceira, instituição-piloto ou fonte de requisitos confirmada. A documentação propõe perfis de referência, uma matriz de capacidades e configuração por instituição, instalação e serviço. Foram recebidas respostas propostas para 40 itens da matriz P0; não são entrevistas nem observações de campo. **Não foi iniciado código, não há uma instituição-piloto e nenhum protocolo ou fluxo local foi aprovado.** Referências legais/técnicas indicadas pelo proponente ainda precisam de confirmação independente.
 
 | Área | Estado | Observação |
 |---|---|---|
@@ -24,6 +24,7 @@ O produto será concebido para se adaptar a diferentes realidades de unidades sa
 | Revisão jurídica e privacidade | Por fazer | Confirmar legislação, APD, fiscalidade, contratos e transferências com assessoria local. |
 | Protótipo de UX | Por fazer | Testar tarefas com profissionais representativos dos diferentes perfis e condições de conectividade. |
 | Instituição-piloto | Não seleccionada | Escolher uma instituição voluntária mais tarde, para validar implantação/produção controlada; não é requisito para definir os arquétipos. |
+| Demonstração | CubaMedi indicada pelo proponente | Apresentação futura planeada; sem confirmação de contacto, autorização, parceria, acesso a profissionais ou validação. Usar dados sintéticos. |
 | Desenvolvimento | Não iniciado | Só começa após os gates de validação e aprovação do âmbito inicial. |
 
 ## 3. Registo das fases
@@ -53,6 +54,7 @@ Os perfis de referência apoiam protótipos e testes sintéticos; não substitue
 | 2026-12-07 | Incorporadas respostas propostas para 40 itens P0 e criada uma síntese por domínio. | Propostas não equivalem a evidência; referências legais/técnicas aguardam verificação e aprovação competente. |
 | 2026-12-07 | Confirmado que não há uma instituição específica para implementação; iniciada a abordagem de perfis configuráveis para Angola. | Definir arquétipos de referência sem os tratar como taxonomia oficial; manter a selecção do piloto real para P5. |
 | 2026-12-07 | Criada a primeira matriz de capacidades por perfil com núcleo comum, módulos opcionais e gates de activação. | Rascunho sintético; rever com profissionais de diferentes contextos antes de aprovar o escopo do MVP. |
+| 2026-12-07 | CubaMedi indicada pelo proponente como clínica a quem pretende apresentar o sistema quando houver versão demonstrável. | Preparar demonstração segura com perfil ambulatório e dados fictícios; não tratar como parceria, piloto ou validação. |
 
 ## 5. Pressupostos e referências por validar
 
@@ -64,14 +66,16 @@ Os perfis de referência apoiam protótipos e testes sintéticos; não substitue
 6. Integração com DHIS2, normas nacionais, seguradoras, pagamentos, fiscalidade e sistemas existentes depende de contratos, especificações e aprovação formal.
 7. As referências à Lei n.º 22/11, PDN 2023–2027, Lei de Bases n.º 2/26, Decreto Presidencial n.º 71/25, OMS/IITT e DHIS2 foram indicadas pelo proponente. Texto oficial, publicação, vigência, interpretação, aplicação e requisitos concretos precisam de confirmação independente antes de produção.
 8. O primeiro piloto em produção será uma instituição voluntária seleccionada mais tarde; sem essa instituição, só se fazem desenho, testes sintéticos e validação consultiva, não go-live.
+9. A CubaMedi é identificada pelo proponente como clínica e possível destino de demonstração. Não foram fornecidos detalhes dos seus serviços, operações, sistemas ou conectividade; nada disso deve ser presumido nem qualquer dado real utilizado sem autorização.
 
 ## 6. Próximas acções
 
-O [guia de descoberta e workshops](08-plano-de-descoberta-e-workshops.md), a [matriz P0](09-matriz-de-descoberta-e-validacao.md), as [respostas propostas](10-respostas-propostas-p0.md), o [plano de perfis/configuração](11-perfis-e-configuracao-angola.md) e a [matriz de capacidades por perfil](12-matriz-de-capacidades-por-perfil.md) orientam a descoberta e o desenho do produto configurável.
+O [guia de descoberta e workshops](08-plano-de-descoberta-e-workshops.md), a [matriz P0](09-matriz-de-descoberta-e-validacao.md), as [respostas propostas](10-respostas-propostas-p0.md), o [plano de perfis/configuração](11-perfis-e-configuracao-angola.md), a [matriz de capacidades](12-matriz-de-capacidades-por-perfil.md) e o [plano de demonstração para a CubaMedi](13-plano-de-demonstracao-cubamedi.md) orientam a descoberta, o desenho e uma futura apresentação segura.
 
 - Rever a [matriz de capacidades](12-matriz-de-capacidades-por-perfil.md) com representantes, marcando o que é núcleo, opcional, condicional ou integração; não escolher uma instituição inexistente como se fosse piloto.
 - Procurar participação consultiva de profissionais de cuidados primários, clínicas/ambulatório, hospitais gerais e unidades de referência/especialidade, quando houver acesso/autorização.
 - Obter/verificar fontes oficiais e parecer jurídico para requisitos de saúde, protecção de dados, APD, fiscalidade e interoperabilidade.
 - Validar protocolos, modelos, permissões, agendas, catálogos, equipamentos e condições de conectividade com profissionais competentes.
 - Criar testes sintéticos para cada perfil; deixar explícito que não substituem observação nem aceitação de uma unidade real.
+- Quando houver versão estável, preparar e agendar com a CubaMedi uma apresentação de demonstração conforme o plano; usar dados fictícios e pedir autorização separada para qualquer feedback estruturado.
 - Escolher uma instituição-piloto voluntária em P5 antes de migração de dados reais ou produção.

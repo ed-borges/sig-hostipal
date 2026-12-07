@@ -65,7 +65,7 @@
 
 ### P5 — Piloto controlado numa instituição voluntária
 
-**Objectivo:** depois de existir uma instituição participante, verificar configuração local, fluxo real, segurança, suporte e recuperação num âmbito limitado. O local ainda não está seleccionado; perfis sintéticos e entrevistas de P0/P1 não substituem este piloto antes da produção.
+**Objectivo:** depois de existir uma instituição participante, verificar configuração local, fluxo real, segurança, suporte e recuperação num âmbito limitado. O local ainda não está seleccionado; perfis sintéticos, entrevistas de P0/P1 e uma demonstração a uma clínica prospectiva (por exemplo, a CubaMedi, se a apresentação se concretizar) não substituem este piloto antes da produção.
 
 **Actividades:** configurar catálogo/protocolos; migrar apenas dados autorizados e necessários; limpar duplicados com responsáveis; formar perfis por tarefa; correr simulação e operação paralela; abrir canal de suporte; medir erros, tempos e dúvidas; testar procedimentos de falha LAN/energia/servidor; fazer restauro com equipa local; recolher feedback semanal.
 
