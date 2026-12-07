@@ -1,6 +1,6 @@
 # Domínios, fluxos e dados
 
-Este documento define os limites conceptuais iniciais, não o esquema físico definitivo. Os nomes e relações devem ser confrontados com formulários, rotinas e terminologia reais da unidade-piloto.
+Este documento define limites conceptuais iniciais, não o esquema físico definitivo. Os nomes e relações devem ser confrontados com formulários, rotinas e terminologia de diferentes perfis institucionais; não há uma unidade-piloto seleccionada e os arquétipos não são evidência de prática nacional.
 
 ## 1. Domínios funcionais e responsabilidade dos dados
 
@@ -45,6 +45,7 @@ Conforme tipo de registo e finalidade, modelar: `id`, `institution_id`, `facilit
 | Entidade | Principais atributos/conceitos | Regra de integridade importante |
 |---|---|---|
 | `Institution`, `Facility`, `Department` | Hierarquia e fuso, contactos e estado | Cada objecto operacional pertence a escopo institucional; transferência de propriedade é explícita. |
+| `ConfigurationProfile`, `ConfigurationVersion`, `ServiceModuleAssignment` | Perfil de referência, configuração aprovada por escopo, versão, vigência, módulo habilitado e responsável | Valores são dados tipados/versionados, não forks de código; não podem enfraquecer segurança, auditoria ou integridade; mudança de política não altera retroactivamente episódios. |
 | `UserAccountLink`, `StaffProfile`, `RoleAssignment` | Sujeito OIDC, trabalhador, função e âmbito com validade | Uma conta desactivada perde acesso; atribuições históricas preservadas. |
 | `Patient` | ID interno, número legível, estado, proveniência | Unicidade por instituição; não usar documento civil como único requisito. |
 | `PatientIdentifier` | Tipo, valor protegido, emissor/validade/estado | Índice de procura protegido; tipos e valores podem ter duplicados a investigar. |

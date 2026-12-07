@@ -1,13 +1,17 @@
 # Visão, âmbito e requisitos
 
 **Estado:** proposta para descoberta; requisitos não aprovados.
-**Contexto:** unidade sanitária angolana, com operação que pode incluir papel, Internet instável, equipas pequenas ou vários departamentos.
+**Contexto:** produto destinado a diferentes tipos de unidades sanitárias em Angola, desde operações pequenas com papel/Internet instável a hospitais com vários departamentos; nenhum hospital-piloto está seleccionado.
 
 ## 1. Visão do produto
 
-Gerir, de forma segura e rastreável, o ciclo de atendimento desde a chegada até à alta/seguimento, com módulos que partilham um registo coerente do paciente. A experiência de uma clínica pequena deve ser simples; a arquitectura deve permitir acrescentar departamentos, instalações e serviços sem misturar dados nem exigir que tudo seja activado de uma vez.
+Gerir, de forma segura e rastreável, o ciclo de atendimento desde a chegada até à alta/seguimento, com módulos que partilham um registo coerente do paciente. O produto deve ser simples numa unidade pequena e crescer para uma organização com várias instalações, especialidades e serviços, sem misturar dados nem obrigar todas as instituições a activar todos os módulos.
 
 O sistema é apoio operacional e documental. Não substitui avaliação clínica, protocolo aprovado, supervisão profissional nem decisão do paciente. A plataforma não deve impor um fluxo financeiro que atrase uma urgência.
+
+### 1.1 Produto configurável, sem instituição seleccionada
+
+Não existe neste momento uma clínica ou hospital específico para implementação. O produto deve ser concebido para um conjunto de **perfis de referência configuráveis** (por exemplo, pequena unidade/cuidados primários, clínica ambulatória, hospital geral e hospital de referência/especializado), sem afirmar que estes rótulos constituem uma taxonomia oficial ou que descrevem toda a realidade do país. Propriedade pública/privada, serviços, capacidade, maturidade digital e conectividade são dimensões independentes. A configuração concreta de cada instituição será aprovada localmente; os perfis servem para orientar protótipos e testes sintéticos. A primeira proposta está na [matriz de capacidades por perfil](12-matriz-de-capacidades-por-perfil.md). Uma unidade real voluntária continua necessária mais tarde para validar instalação e operação antes do go-live.
 
 ## 2. Problemas que a descoberta deve confirmar
 
@@ -34,7 +38,7 @@ A proposta identifica estas hipóteses de problema; são perguntas de pesquisa, 
 5. **Registar uma vez, reutilizar com permissão:** dados recolhidos só são reutilizados para finalidade autorizada e com proveniência.
 6. **Seguro por defeito:** mínimo privilégio, auditoria, confidencialidade e retenção controlada.
 7. **Funciona localmente:** operação dentro da LAN não depende de serviços públicos na Internet.
-8. **Modular e progressivo:** configurações e módulos activáveis por unidade; evitar complexidade que não traz benefício ao piloto.
+8. **Configurável sem forks:** perfis de referência e módulos activáveis por instituição/instalação/serviço; fluxos e políticas locais são versionados, aprovados e auditados, sem criar cópias de código por hospital.
 9. **Sem perda silenciosa:** falhas, conflitos, correções e reprocessamento são explícitos e rastreáveis.
 10. **Linguagem adequada ao contexto:** Português de Angola como idioma inicial; termos, formatos, moeda, impressão e conectividade validados com utilizadores.
 
@@ -148,7 +152,7 @@ Os IDs são estáveis para discussão; critérios detalhados e prioridades serã
 | NFR-OBS-01 | Operação | Saúde, erros e métricas sem PHI; alertas de falha de cópia, disco, filas de integração e latência. |
 | NFR-INT-01 | Evolução | API/formatos documentados e versionados; migrações reversíveis quando possível e plano de compatibilidade. |
 
-## 8. Fora do primeiro piloto, salvo aprovação expressa
+## 8. Fora do núcleo comum inicial, salvo aprovação expressa
 
 - Diagnóstico automático, recomendação terapêutica ou classificação autónoma de risco.
 - Portal/app do paciente com acesso externo, telemedicina ou pagamentos online.

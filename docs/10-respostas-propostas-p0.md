@@ -17,14 +17,14 @@ As referências à Lei n.º 2/26, de 30-10-2026, à Lei n.º 22/11, ao Decreto P
 
 ## 1. Governação, organização e acesso
 
-### GOV-01 — Âmbito do primeiro piloto — **PROPOSTA**
-Começar com um único estabelecimento e um percurso de atendimento suficientemente completo. A opção de menor risco é uma clínica/centro médico com recepção, consultas, enfermagem/triagem, caixa e farmácia; incluir laboratório se existir e for viável. Um hospital municipal/geral aumenta a cobertura e a complexidade de urgência, internamento, especialidades, turnos e governação. O produto deve continuar configurável para cuidados primários, secundários e terciários, com módulos activados por unidade e níveis explícitos de decisão. **Validar:** instituição-piloto, serviços, turnos, patrocinador e decisores clínicos, administrativos e técnicos.
+### GOV-01 — Produto configurável sem hospital seleccionado — **PROPOSTA**
+Não há um centro ou hospital específico para implementar. Em vez de optimizar o produto para um único estabelecimento, definir perfis de referência configuráveis para unidades pequenas/cuidados primários, clínicas ambulatórias, hospitais gerais e unidades de referência/especializadas. A propriedade pública/privada, serviços, volume, turnos, recursos, maturidade digital e conectividade são dimensões independentes; os arquétipos não são taxonomia oficial nem fluxos nacionais confirmados. Módulos activam-se por instituição/instalação/serviço. **Validar:** variação dos perfis com representantes de diferentes serviços/unidades; a escolha de uma instituição voluntária fica para o piloto real P5 e continua obrigatória antes de produção.
 
 ### GOV-02 — Hierarquia de regras e excepções — **PARCIAL**
 Separar obrigação legal/regulatória, política institucional e protocolo clínico; nenhuma política local pode contrariar a lei e a configuração técnica não pode substituir decisão clínica. Políticas e protocolos devem ter versão, aprovação, vigência, revisão e histórico por episódio; excepções precisam de motivo, actor, aprovador e auditoria. Foi indicada a Lei de Bases n.º 2/26 e o artigo 3.º quanto a não recusar emergência por nacionalidade, situação documental, condição económica ou falta de pagamento prévio. **Validar:** texto oficial, entrada em vigor, regulamentação complementar e aplicação; assessoria jurídica prepara matriz de diplomas, direcções aprovam políticas.
 
 ### ORG-01 — Modelo organizacional — **PROPOSTA**
-Modelar grupo/operador (quando exista), instituição, instalação, departamento/serviço, especialidade, recurso físico (consultório, cama, equipamento, posto de colheita) e centro de custo como conceitos relacionados, mas não como uma única árvore rígida. Profissionais podem trabalhar em várias instalações/especialidades; serviços podem ter vários recursos e centros de custo. Relações devem permitir vigência e estado activo/inactivo. **Validar:** organograma, instalações, serviços e regras de imputação do piloto.
+Modelar grupo/operador (quando exista), instituição, instalação, departamento/serviço, especialidade, recurso físico (consultório, cama, equipamento, posto de colheita) e centro de custo como conceitos relacionados, mas não como uma única árvore rígida. Profissionais podem trabalhar em várias instalações/especialidades; serviços podem ter vários recursos e centros de custo. Relações devem permitir vigência e estado activo/inactivo. **Validar:** comparar organogramas e regras de imputação de instituições representativas quando houver acesso; não assumir um organograma único.
 
 ### IAM-01 — Ciclo de vida de contas — **PROPOSTA**
 Formalizar pedido, aprovação, criação individual, atribuição de função/escopo, revisão, transferência, suspensão e revogação, preservando histórico. Proposta de RBAC com contexto de instituição/instalação/serviço/relação assistencial; MFA para perfis privilegiados/de risco; revisão trimestral; LDAP/AD/SSO opcional, sem dependência obrigatória. **Validar:** quem solicita/aprova/executa/revê, política de MFA, SSO e prazo de revogação.
@@ -151,7 +151,7 @@ Separar responsabilidades de fornecedor, TI local, donos funcionais, direcção 
 
 ## 8. Acções de validação prioritárias
 
-1. **Escolher a unidade-piloto e donos** (GOV-01/02, ORG-01, IAM-01/02).
+1. **Definir perfis de referência e donos de validação** (GOV-01/02, ORG-01, IAM-01/02); escolher uma unidade voluntária apenas mais tarde, antes de P5/go-live.
 2. **Confirmar o enquadramento legal oficial antes de incorporar regras**: obter cópias/publicações oficiais da Lei n.º 2/26, Lei n.º 22/11 e DP n.º 71/25; confirmar vigência, artigos, regulamentação, APD e aplicação ao tipo de prestador.
 3. **Aprovar protocolo clínico e fluxos urgentes** (TRI-01/02, URG-01, CLI-01/02/03) com direcção clínica e profissionais.
 4. **Observar fluxo real e equipamentos** (PAT/REC/AGE/LAB/IMG/RX/FAR/FIN/INT) e registar evidências `EV-*` sem dados identificáveis.

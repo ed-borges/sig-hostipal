@@ -88,7 +88,7 @@ com.sighospitalar
 ### 3.3 Base de dados
 
 - PostgreSQL como fonte de verdade transaccional inicial; esquema relacional, restrições de unicidade/foreign key, transacções ACID, índices deliberados e consultas parametrizadas.
-- Uma base por implantação no piloto. Módulos são donos de conjuntos de tabelas/migrações, eventualmente agrupados por schema PostgreSQL. A decisão entre schema único e schemas por domínio será confirmada na P1; não usar schema como substituto de autorização.
+- Uma base por implantação institucional na configuração inicial. O produto é reutilizável entre instituições; módulos são donos de conjuntos de tabelas/migrações, eventualmente agrupados por schema PostgreSQL. A decisão entre schema único e schemas por domínio será confirmada na P1; não usar schema como substituto de autorização.
 - Migrações versionadas com ferramenta integrada escolhida (por exemplo, Flyway ou Liquibase); não editar produção manualmente sem migração registada.
 - Operações críticas são transaccionais: reservar horário/cama; assinar nota; aprovar resultado; movimentar stock; dispensar; facturar, receber e estornar; registar auditoria.
 - Concorrência optimista (`version`/ETag) para edição de recursos; bloqueios/constraints para evitar oversell de lote, reserva dupla e dupla atribuição de cama.
@@ -112,6 +112,17 @@ Proposta de autenticação OIDC, com fornecedor local (Keycloak a avaliar) para 
 - Inbox do destino deduplica por `event_id`/chave idempotente; eventos fora de ordem são detectados por versão/seqüência do agregado.
 - Na primeira implantação, pode-se usar worker agendado e PostgreSQL; broker como RabbitMQ/Kafka só é introduzido com volume/latência/independência comprovados.
 - Todas as integrações têm timeout, limite de repetição, circuit breaker quando adequado, credenciais secretas, modo suspenso e estado de reconciliação visível.
+
+### 3.6 Configuração por perfil e instituição
+
+O produto deve suportar perfis-base de referência e configuração institucional como dados versionados, não como forks do código. Escopos candidatos: perfil de referência → instituição → instalação → departamento/serviço. A regra de precedência e os tipos de parâmetros serão especificados na P1.
+
+- Cada parâmetro indica tipo, escopo, valor, versão, vigência, responsável, aprovador e motivo.
+- Módulos podem ser activados por instituição/instalação/serviço; desactivá-los não apaga dados nem tarefas pendentes.
+- Protocolos clínicos, triagem, modelos de consulta, catálogos e preços são específicos da instituição/serviço, com aprovação e histórico; nenhum protocolo, preçário ou percurso é presumido como nacional.
+- Configuração local não pode enfraquecer invariantes de autorização, auditoria, isolamento, integridade ou não bloqueio de urgência.
+- Alterações passam por ambiente de teste, revisão, diff, promoção controlada, rollback e auditoria.
+- Os perfis de cuidados primários, clínica ambulatória, hospital geral e referência/especializado são arquétipos de teste, não categorias legais confirmadas.
 
 ## 4. Contrato HTTP
 
@@ -149,4 +160,4 @@ No arranque de P2, fixar uma matriz testada: versão LTS suportada de Java, vers
 - **Leitura pesada:** separar projecções de relatório ou executar exportações fora do pedido síncrono; não replicar tabelas sem dono e sem regra de consistência.
 - **Arquivos/imagens:** guardar blobs fora da base, com metadados, hash, antivírus, controlo de tamanho e acesso temporário autenticado; imagens DICOM exigem projecto PACS/armazenamento próprio.
 - **Microserviço futuro:** extrair apenas módulo com fronteira, dados, SLO, operação, autorização e plano de consistência claros; nunca quebrar fluxo de cuidado apenas para adoptar uma moda técnica.
-- **Multi-instituição:** para piloto, preferir implantação dedicada. Se passar a SaaS multi-inquilino, rever ADR-010 e fazer threat modelling, testes de isolamento, segregação de cópias e gestão de chaves antes de aceitar clientes.
+- **Produto multi-instituição:** usar perfis/configurações por instituição sem forks de código. A implantação inicial é isolada por instituição. Se for adoptado SaaS partilhado, rever ADR-010, fazer threat modelling e provar isolamento de dados, cópias, chaves e relatórios antes de o disponibilizar.

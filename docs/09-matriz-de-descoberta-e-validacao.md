@@ -26,7 +26,7 @@ As respostas iniciais foram registadas em [Respostas propostas à matriz P0](10-
 
 | ID | Tema e pergunta a responder | Evidência mínima desejada | Responsável por validar | Estado actual da resposta |
 |---|---|---|---|---|
-| GOV-01 | Que tipos de unidade, serviços, turnos e níveis de decisão o primeiro piloto deve representar? | Mapa da unidade e entrevistas com direcção/serviços | Patrocinador e direcção | PROPOSTA |
+| GOV-01 | Que perfis de unidade, serviços, turnos e níveis de decisão o produto deve poder configurar, sem presumir uma instituição-piloto? | Comparação de fluxos/configurações entre perfis e entrevistas autorizadas com representantes | Patrocinador e representantes dos perfis | PROPOSTA |
 | GOV-02 | Quais tarefas são obrigatórias por lei/política e quais são convenções locais? Quem pode aprovar excepções? | Política/protocolo vigente e responsável identificado | Direcção e assessoria jurídica | PARCIAL — referência legal indicada; verificar |
 | ORG-01 | Como se relacionam instituição, instalações, serviços, departamentos, especialidades, consultórios e centros de custo? | Organograma/configuração usada actualmente | Administração | PROPOSTA |
 | IAM-01 | Como se criam, autorizam, transferem, revogam e revêem contas e funções? | Procedimento actual + exemplos de mudanças de equipa | RH, TI e responsáveis de serviço | PROPOSTA |
@@ -109,14 +109,14 @@ Uma história de utilizador não deve prescrever solução (por exemplo, “adic
 
 ## 6. Gate para fechar P0
 
-P0 só pode ser marcada como concluída quando:
+A selecção de um hospital-piloto **não é requisito para começar o desenho genérico**. P0 pode estabelecer um baseline de produto configurável se:
 
-- Fluxos essenciais foram observados ou confirmados pelos responsáveis que os executam, e as lacunas estão identificadas.
-- Variações entre unidades/serviços e cenários de excepção estão documentados.
-- Responsáveis por protocolo clínico, acesso, privacidade, facturação, stock e operação foram nomeados.
-- Requisitos do piloto têm evidência, dono, prioridade, critério de aceitação e risco.
-- Itens legais, APD, retenção, fiscalidade e integração têm confirmação competente ou estão explicitamente bloqueados até decisão.
-- Métricas de linha de base e critérios de sucesso do piloto foram acordados.
-- Âmbito e exclusões do MVP/piloto foram aprovados por escrito.
+- Fluxos comuns e variações entre perfis/unidades e cenários de excepção estiverem identificados, com origem e confiança da evidência.
+- Houver participação representativa de funções/contextos ou, quando isso não for possível, as lacunas e hipóteses não verificadas estiverem explicitamente registadas.
+- Responsáveis por protocolo clínico, acesso, privacidade, facturação, stock e operação estiverem identificados como papéis a envolver na validação futura.
+- Requisitos candidatos tiverem utilizador, evidência/proveniência, prioridade, critério de aceitação e risco.
+- Itens legais, APD, retenção, fiscalidade e integração tiverem confirmação competente ou permanecerem bloqueados, sem serem codificados como regra.
+- Perfis de referência, núcleo comum e dimensões configuráveis estiverem documentados; a linha de base de métricas estiver definida para recolha futura quando existir uma unidade participante.
+- Âmbito do produto de referência e exclusões estiverem registados; a selecção do piloto real for adiada para P5.
 
-**Regra de saída:** se não existir acesso a uma unidade ou a um perfil, registar a lacuna e o risco. Não declarar “validado” por falta de evidência, nem avançar para construir regras clínicas/fiscais incertas.
+**Regra de saída:** a ausência de um local específico não invalida o desenho configurável, mas também não permite declarar validação nacional ou clínica. Se não houver acesso a profissionais/dados institucionais, P0 fica como baseline documental com descoberta de campo pendente. Nenhum protocolo, regra fiscal, migração de dados reais ou go-live pode ser aprovado por falta de evidência. Uma instituição voluntária deve ser escolhida e aprovar a sua configuração antes do piloto P5.

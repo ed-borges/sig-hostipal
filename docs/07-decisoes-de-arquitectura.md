@@ -64,9 +64,24 @@ As decisões abaixo são **propostas v0.1**, não compromissos imutáveis. Cada 
 
 ## ADR-010 — Isolamento de instituições
 
-- **Estado:** Proposto; decisão final depende do modelo de negócio e implantação.
-- **Decisão inicial:** Instalação dedicada por instituição para piloto, evitando partilha inadvertida de dados. Em futura oferta SaaS, escolher explicitamente entre base/instância por cliente ou esquema partilhado com `institution_id`, políticas PostgreSQL (RLS), testes contra fuga de dados, chaves e backups segregados.
-- **Consequências:** Não desenhar relatórios, identificadores ou permissões assumindo que um utilizador pode ver todas as instituições.
+- **Estado:** Proposto; nenhuma instituição-piloto foi seleccionada.
+- **Contexto:** O produto deve servir perfis institucionais variados. Adaptabilidade funcional não autoriza a partilha de dados clínicos entre instituições.
+- **Decisão inicial:** Reutilizar o produto através de configuração por instituição, mantendo implantação dedicada/isolada como modelo inicial. Não criar identificador nacional de paciente nem partilha entre instituições por defeito. Uma oferta SaaS partilhada só será considerada com `institution_id` invariável, autorização por recurso, políticas PostgreSQL (RLS) ou isolamento equivalente, testes contra fuga, segregação de cópias/chaves e aprovação jurídica.
+- **Consequências:** Não desenhar relatórios, identificadores ou permissões assumindo que um utilizador pode ver todas as instituições. A implantação multi-instituição é uma decisão técnica/operacional separada da existência de perfis configuráveis.
+
+## ADR-011 — Perfis configuráveis, não forks de código
+
+- **Estado:** Proposto; arquétipos a validar.
+- **Contexto:** Não há hospital ou clínica específico para implementação. O produto deve adaptar-se a unidades pequenas, clínicas ambulatórias e hospitais de diferentes dimensões sem assumir que os seus serviços, políticas ou protocolos são iguais.
+- **Decisão:** Criar perfis de referência para design/testes e configurar módulos, organização, formulários, catálogos, protocolos e integrações como dados versionados por escopo. Os perfis não são classificação oficial nem valores clínicos/fiscais por omissão. Limites de segurança, auditoria, integridade e isolamento não podem ser sobrescritos por configuração local.
+- **Consequências:** Evita cópias de código por instituição e permite módulos opcionais; aumenta a necessidade de governação de configuração, validação, versionamento, teste e rollback. Variações sem dono/aprovador não são habilitadas.
+
+## ADR-012 — Descoberta sem unidade-piloto seleccionada
+
+- **Estado:** Decisão de produto proposta, aceite como pressuposto de trabalho; validação sectorial pendente.
+- **Contexto:** O proponente informa que não existe instituição específica para implementar neste momento.
+- **Decisão:** A descoberta e o desenho inicial usam perfis de referência, participantes e dados sintéticos; não bloqueiam na escolha imediata de uma unidade. Entrevistas/observações representativas continuam necessárias para validar necessidades. Antes de migração de dados reais, operação clínica ou go-live, será escolhida uma instituição voluntária que aprove a sua configuração e participe no piloto controlado.
+- **Consequências:** O sistema não pode alegar validação nacional a partir de arquétipos. A ausência de piloto impede aceitação em produção, mas não impede protótipos e definição de uma arquitectura configurável.
 
 ## Modelo para novas decisões
 
