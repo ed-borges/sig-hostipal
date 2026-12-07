@@ -2,8 +2,10 @@ import { Component, computed, signal } from '@angular/core';
 
 type VisitStatus = 'waiting' | 'in-progress' | 'completed';
 type QueueFilter = 'all' | VisitStatus;
-
 type VisitSource = 'Marcação' | 'Espontâneo';
+type DemoDocumentState = 'not-presented' | 'synthetic-bi' | 'synthetic-passport';
+type DemoRegistrationStatus = 'provisional' | 'synthetic';
+type AppView = 'overview' | 'patients';
 
 interface DemoVisit {
   id: string;
@@ -12,6 +14,14 @@ interface DemoVisit {
   service: string;
   source: VisitSource;
   status: VisitStatus;
+}
+
+interface DemoPatient {
+  id: string;
+  code: string;
+  documentState: DemoDocumentState;
+  registrationStatus: DemoRegistrationStatus;
+  createdAt: string;
 }
 
 interface DemoActivity {
@@ -73,6 +83,30 @@ const INITIAL_VISITS: DemoVisit[] = [
   },
 ];
 
+const INITIAL_PATIENTS: DemoPatient[] = [
+  {
+    id: 'patient-demo-001',
+    code: 'DEMO-P-001',
+    documentState: 'not-presented',
+    registrationStatus: 'provisional',
+    createdAt: '08:26',
+  },
+  {
+    id: 'patient-demo-002',
+    code: 'DEMO-P-002',
+    documentState: 'synthetic-bi',
+    registrationStatus: 'synthetic',
+    createdAt: '08:31',
+  },
+  {
+    id: 'patient-demo-003',
+    code: 'DEMO-P-003',
+    documentState: 'synthetic-passport',
+    registrationStatus: 'synthetic',
+    createdAt: '08:42',
+  },
+];
+
 @Component({
   selector: 'app-root',
   templateUrl: './app.html',
@@ -80,16 +114,22 @@ const INITIAL_VISITS: DemoVisit[] = [
 })
 export class App {
   protected readonly activeNav = signal('Visão geral');
+  protected readonly activeView = signal<AppView>('overview');
   protected readonly mobileMenuOpen = signal(false);
   protected readonly activeFilter = signal<QueueFilter>('all');
   protected readonly searchTerm = signal('');
+  protected readonly patientSearchTerm = signal('');
   protected readonly visits = signal<DemoVisit[]>(INITIAL_VISITS);
+  protected readonly patients = signal<DemoPatient[]>(INITIAL_PATIENTS);
   protected readonly activity = signal<DemoActivity[]>([
     { id: 1, time: '08:46', message: 'Chegada registada', code: 'DEMO-006', kind: 'arrival' },
     { id: 2, time: '08:38', message: 'Atendimento iniciado', code: 'DEMO-005', kind: 'called' },
     { id: 3, time: '08:31', message: 'Atendimento concluído', code: 'DEMO-004', kind: 'completed' },
   ]);
   protected readonly isArrivalDialogOpen = signal(false);
+  protected readonly isPatientDialogOpen = signal(false);
+  protected readonly isDuplicateDialogOpen = signal(false);
+  protected readonly selectedDocumentState = signal<DemoDocumentState>('not-presented');
   protected readonly toastMessage = signal('');
   protected readonly todayLabel = new Intl.DateTimeFormat('pt-AO', {
     weekday: 'long',
@@ -98,13 +138,14 @@ export class App {
   }).format(new Date());
 
   private nextDemoNumber = 7;
+  private nextPatientNumber = 4;
   private toastTimer?: ReturnType<typeof setTimeout>;
 
   protected readonly navItems = [
     { label: 'Visão geral', icon: 'overview', enabled: true },
     { label: 'Recepção', icon: 'reception', enabled: true },
     { label: 'Agenda', icon: 'calendar', enabled: false },
-    { label: 'Pacientes', icon: 'patient', enabled: false },
+    { label: 'Pacientes', icon: 'patient', enabled: true },
     { label: 'Consultas', icon: 'consultation', enabled: false },
   ];
 
@@ -124,6 +165,16 @@ export class App {
   protected readonly completedCount = computed(
     () => this.visits().filter((visit) => visit.status === 'completed').length,
   );
+  protected readonly patientCount = computed(() => this.patients().length);
+  protected readonly provisionalPatientCount = computed(
+    () => this.patients().filter((patient) => patient.registrationStatus === 'provisional').length,
+  );
+  protected readonly documentedPatientCount = computed(
+    () => this.patients().filter((patient) => patient.documentState !== 'not-presented').length,
+  );
+  protected readonly duplicateCandidate = computed(
+    () => this.patients().find((patient) => patient.code === 'DEMO-P-002') ?? null,
+  );
 
   protected readonly filteredVisits = computed(() => {
     const filter = this.activeFilter();
@@ -135,6 +186,17 @@ export class App {
         'pt-AO',
       );
       return matchesFilter && (!search || searchable.includes(search));
+    });
+  });
+
+  protected readonly filteredPatients = computed(() => {
+    const search = this.patientSearchTerm().trim().toLocaleLowerCase('pt-AO');
+    return this.patients().filter((patient) => {
+      const searchable =
+        `${patient.code} ${this.documentStateLabel(patient.documentState)} ${this.registrationStatusLabel(patient.registrationStatus)}`.toLocaleLowerCase(
+          'pt-AO',
+        );
+      return !search || searchable.includes(search);
     });
   });
 
@@ -150,6 +212,12 @@ export class App {
     }
 
     this.activeNav.set(label);
+    if (label === 'Pacientes') {
+      this.activeView.set('patients');
+      return;
+    }
+
+    this.activeView.set('overview');
     if (label === 'Recepção') {
       document.getElementById('queue')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     } else {
@@ -165,6 +233,10 @@ export class App {
     this.searchTerm.set((event.target as HTMLInputElement).value);
   }
 
+  protected updatePatientSearch(event: Event): void {
+    this.patientSearchTerm.set((event.target as HTMLInputElement).value);
+  }
+
   protected openArrivalDialog(): void {
     this.isArrivalDialogOpen.set(true);
   }
@@ -173,14 +245,84 @@ export class App {
     this.isArrivalDialogOpen.set(false);
   }
 
+  protected openPatientDialog(): void {
+    this.selectedDocumentState.set('not-presented');
+    this.isPatientDialogOpen.set(true);
+  }
+
+  protected closePatientDialog(): void {
+    this.isPatientDialogOpen.set(false);
+  }
+
+  protected selectDocumentState(state: DemoDocumentState): void {
+    this.selectedDocumentState.set(state);
+  }
+
+  protected createDemoPatient(): void {
+    const number = this.nextPatientNumber++;
+    const code = `DEMO-P-${String(number).padStart(3, '0')}`;
+    const documentState = this.selectedDocumentState();
+    const createdAt = this.currentTime();
+
+    this.patients.update((current) => [
+      ...current,
+      {
+        id: `patient-demo-${String(number).padStart(3, '0')}`,
+        code,
+        documentState,
+        registrationStatus: documentState === 'not-presented' ? 'provisional' : 'synthetic',
+        createdAt,
+      },
+    ]);
+    this.isPatientDialogOpen.set(false);
+    this.patientSearchTerm.set('');
+    this.showToast(`${code} criado apenas nesta demonstração.`);
+  }
+
+  protected openDuplicateScenario(): void {
+    if (!this.duplicateCandidate()) {
+      this.showToast('O cenário de correspondência já não está disponível nesta sessão.');
+      return;
+    }
+    this.isDuplicateDialogOpen.set(true);
+  }
+
+  protected closeDuplicateScenario(): void {
+    this.isDuplicateDialogOpen.set(false);
+  }
+
+  protected viewDuplicateCandidate(): void {
+    const candidate = this.duplicateCandidate();
+    if (!candidate) return;
+
+    this.patientSearchTerm.set(candidate.code);
+    this.isDuplicateDialogOpen.set(false);
+    this.showToast(`${candidate.code} seleccionado; nenhum registo foi fundido ou criado.`);
+  }
+
+  protected documentStateLabel(state: DemoDocumentState): string {
+    switch (state) {
+      case 'not-presented':
+        return 'Documento não apresentado';
+      case 'synthetic-bi':
+        return 'BI fictício';
+      case 'synthetic-passport':
+        return 'Passaporte fictício';
+    }
+  }
+
+  protected registrationStatusLabel(status: DemoRegistrationStatus): string {
+    return status === 'provisional' ? 'Provisório' : 'Cadastro sintético';
+  }
+
+  protected trackPatient(_index: number, patient: DemoPatient): string {
+    return patient.id;
+  }
+
   protected simulateArrival(source: VisitSource): void {
     const number = this.nextDemoNumber++;
     const code = `DEMO-${String(number).padStart(3, '0')}`;
-    const arrivalTime = new Intl.DateTimeFormat('pt-AO', {
-      hour: '2-digit',
-      minute: '2-digit',
-      hour12: false,
-    }).format(new Date());
+    const arrivalTime = this.currentTime();
 
     this.visits.update((current) => [
       {
@@ -244,22 +386,25 @@ export class App {
     return visit.id;
   }
 
+  private currentTime(): string {
+    return new Intl.DateTimeFormat('pt-AO', {
+      hour: '2-digit',
+      minute: '2-digit',
+      hour12: false,
+    }).format(new Date());
+  }
+
   private addActivity(
     message: string,
     code: string,
     kind: DemoActivity['kind'],
     time?: string,
   ): void {
-    const activityTime =
-      time ??
-      new Intl.DateTimeFormat('pt-AO', {
-        hour: '2-digit',
-        minute: '2-digit',
-        hour12: false,
-      }).format(new Date());
-
     this.activity.update((current) =>
-      [{ id: Date.now(), time: activityTime, message, code, kind }, ...current].slice(0, 4),
+      [{ id: Date.now(), time: time ?? this.currentTime(), message, code, kind }, ...current].slice(
+        0,
+        4,
+      ),
     );
   }
 

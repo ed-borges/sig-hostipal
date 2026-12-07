@@ -199,7 +199,11 @@
         <span class="demo-banner-tag">SEM DADOS CLÍNICOS</span>
       </div>
 
-      <section class="page-heading" aria-labelledby="page-title">
+      <section
+        class="page-heading"
+        aria-labelledby="page-title"
+        [hidden]="activeView() === 'patients'"
+      >
         <div>
           <p class="eyebrow">{{ todayLabel }}</p>
           <h1 id="page-title">Olá, equipa <span class="wave" aria-hidden="true">✦</span></h1>
@@ -211,7 +215,11 @@
         </button>
       </section>
 
-      <section class="stats-grid" aria-label="Resumo da demonstração">
+      <section
+        class="stats-grid"
+        aria-label="Resumo da demonstração"
+        [hidden]="activeView() === 'patients'"
+      >
         <article class="stat-card">
           <div class="stat-topline">
             <span class="stat-icon stat-icon-blue" aria-hidden="true"
@@ -281,7 +289,11 @@
         </article>
       </section>
 
-      <section class="content-grid" aria-label="Operação de demonstração">
+      <section
+        class="content-grid"
+        aria-label="Operação de demonstração"
+        [hidden]="activeView() === 'patients'"
+      >
         <article class="panel queue-panel" id="queue" aria-labelledby="queue-title">
           <div class="panel-heading queue-heading">
             <div>
@@ -531,16 +543,371 @@
         </div>
       </section>
 
-      <footer class="page-footer">
+      <footer class="page-footer" [hidden]="activeView() === 'patients'">
         <span
           ><strong>SIG-Hospitalar</strong> · protótipo de produto · fase de descoberta e
           desenho</span
         >
         <span>Sem ligação a sistemas, armazenamento ou dados reais</span>
       </footer>
+
+      @if (activeView() === 'patients') {
+        <section class="page-heading patient-page-heading" aria-labelledby="patients-page-title">
+          <div>
+            <p class="eyebrow">CADASTRO · DADOS SINTÉTICOS</p>
+            <h1 id="patients-page-title">Registos de demonstração</h1>
+            <p class="page-subtitle">
+              Teste de pesquisa, identificador interno e cadastro provisório.
+            </p>
+          </div>
+          <button class="button-primary" type="button" (click)="openPatientDialog()">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+            Criar registo fictício
+          </button>
+        </section>
+
+        <section class="patient-rule-banner" aria-label="Princípios do protótipo de cadastro">
+          <span class="patient-rule-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <path d="m5 12 4 4L19 6" />
+              <circle cx="12" cy="12" r="9" />
+            </svg>
+          </span>
+          <div class="patient-rule-copy">
+            <strong>Documento civil não é obrigatório neste cenário sintético.</strong>
+            <span
+              >O fluxo de produção e as regras locais ainda dependem de validação competente.</span
+            >
+          </div>
+          <button class="patient-scenario-button" type="button" (click)="openDuplicateScenario()">
+            Testar alerta de duplicado <span aria-hidden="true">→</span>
+          </button>
+        </section>
+
+        <section class="stats-grid patient-stats-grid" aria-label="Resumo dos registos fictícios">
+          <article class="stat-card">
+            <div class="stat-topline">
+              <span class="stat-icon stat-icon-blue" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <circle cx="9" cy="8" r="3" />
+                  <path d="M3.5 19c.7-3 2.5-4.5 5.5-4.5s4.8 1.5 5.5 4.5M17 8h4M19 6v4" />
+                </svg>
+              </span>
+              <span class="stat-label">Registos fictícios</span>
+              <span class="stat-menu" aria-hidden="true">···</span>
+            </div>
+            <div class="stat-value">
+              {{ patientCount() }}<span class="stat-unit">nesta sessão</span>
+            </div>
+            <div class="stat-footnote">
+              <span class="trend-neutral">↗</span> Sem nomes ou contactos
+            </div>
+          </article>
+          <article class="stat-card">
+            <div class="stat-topline">
+              <span class="stat-icon stat-icon-amber" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <rect x="4" y="5" width="16" height="14" rx="2" />
+                  <path d="M8 9h8M8 12h5M8 15h3" />
+                </svg>
+              </span>
+              <span class="stat-label">Cadastros provisórios</span>
+              <span class="stat-menu" aria-hidden="true">···</span>
+            </div>
+            <div class="stat-value">
+              {{ provisionalPatientCount() }}<span class="stat-unit">sem documento</span>
+            </div>
+            <div class="stat-footnote">
+              <span class="footnote-dot amber-dot"></span> Apenas simulação
+            </div>
+          </article>
+          <article class="stat-card">
+            <div class="stat-topline">
+              <span class="stat-icon stat-icon-green" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path d="m5 12 4 4L19 6" />
+                  <circle cx="12" cy="12" r="9" />
+                </svg>
+              </span>
+              <span class="stat-label">Documentos fictícios</span>
+              <span class="stat-menu" aria-hidden="true">···</span>
+            </div>
+            <div class="stat-value">
+              {{ documentedPatientCount() }}<span class="stat-unit">sem número civil</span>
+            </div>
+            <div class="stat-footnote">
+              <span class="footnote-dot green-dot"></span> Não são documentos reais
+            </div>
+          </article>
+        </section>
+
+        <section class="patient-layout" aria-label="Lista de registos sintéticos e regras">
+          <article class="panel patient-list-panel" aria-labelledby="patient-list-title">
+            <div class="panel-heading patient-list-heading">
+              <div>
+                <p class="eyebrow">IDENTIDADES DE TESTE</p>
+                <h2 id="patient-list-title">Registos desta sessão</h2>
+              </div>
+              <label class="patient-search">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="10.8" cy="10.8" r="6.5" />
+                  <path d="m16 16 4.5 4.5" />
+                </svg>
+                <span class="visually-hidden">Pesquisar código de demonstração</span>
+                <input
+                  type="search"
+                  [value]="patientSearchTerm()"
+                  (input)="updatePatientSearch($event)"
+                  placeholder="Pesquisar código"
+                  autocomplete="off"
+                />
+              </label>
+            </div>
+            <div class="patient-list" role="list" aria-label="Lista de códigos fictícios">
+              <div class="patient-column-head" aria-hidden="true">
+                <span>CÓDIGO INTERNO DEMO</span><span>DOCUMENTO</span><span>ESTADO DO CADASTRO</span
+                ><span>CRIADO</span>
+              </div>
+              @for (patient of filteredPatients(); track trackPatient($index, patient)) {
+                <div class="patient-row" role="listitem">
+                  <div class="patient-code-cell">
+                    <span class="patient-code-icon" aria-hidden="true">P</span>
+                    <span
+                      ><strong>{{ patient.code }}</strong
+                      ><small>Identificador temporário da demonstração</small></span
+                    >
+                  </div>
+                  <span
+                    class="patient-document-pill"
+                    [class.document-missing]="patient.documentState === 'not-presented'"
+                  >
+                    <span class="status-dot"></span>{{ documentStateLabel(patient.documentState) }}
+                  </span>
+                  <span
+                    class="patient-registration-pill"
+                    [class.registration-provisional]="patient.registrationStatus === 'provisional'"
+                  >
+                    {{ registrationStatusLabel(patient.registrationStatus) }}
+                  </span>
+                  <time class="patient-created-time">{{ patient.createdAt }}</time>
+                </div>
+              } @empty {
+                <div class="empty-state patient-empty-state">
+                  <span class="empty-state-icon" aria-hidden="true"
+                    ><svg viewBox="0 0 24 24">
+                      <circle cx="10.8" cy="10.8" r="6.5" />
+                      <path d="m16 16 4.5 4.5" /></svg
+                  ></span>
+                  <strong>Nenhum código encontrado</strong>
+                  <span>Experimente outro código ou crie um registo fictício.</span>
+                </div>
+              }
+            </div>
+            <div class="queue-footer">
+              <span>Não contém nomes, contactos, datas de nascimento ou números civis.</span>
+              <span>{{ filteredPatients().length }} registo(s) visível(is)</span>
+            </div>
+          </article>
+
+          <aside class="patient-side-column" aria-label="Regras e cenários de cadastro">
+            <article class="panel patient-policy-card">
+              <span class="policy-kicker">INVARIANTES DE DESENHO</span>
+              <h2>Antes de avançar</h2>
+              <div class="policy-item">
+                <span class="policy-number">01</span>
+                <p>
+                  <strong>Documento é opcional no protótipo.</strong> A regra operacional real
+                  precisa de validação local.
+                </p>
+              </div>
+              <div class="policy-item">
+                <span class="policy-number">02</span>
+                <p>
+                  <strong>Duplicados não são fundidos.</strong> Um candidato exige revisão humana e
+                  decisão rastreável.
+                </p>
+              </div>
+              <div class="policy-item">
+                <span class="policy-number">03</span>
+                <p>
+                  <strong>Nada fica guardado.</strong> Actualizar a página repõe os dados sintéticos
+                  iniciais.
+                </p>
+              </div>
+            </article>
+            <article class="duplicate-scenario-card">
+              <span class="duplicate-scenario-icon" aria-hidden="true"
+                ><svg viewBox="0 0 24 24">
+                  <circle cx="10.8" cy="10.8" r="6.5" />
+                  <path d="m16 16 4.5 4.5M8.5 10.8h4.6" /></svg
+              ></span>
+              <span class="scenario-label">CENÁRIO DE TESTE</span>
+              <h2>Possível correspondência</h2>
+              <p>
+                Simula uma pesquisa que encontra um código já existente. Não cria nem funde
+                registos.
+              </p>
+              <button
+                class="button-secondary scenario-button"
+                type="button"
+                (click)="openDuplicateScenario()"
+              >
+                Executar cenário <span aria-hidden="true">→</span>
+              </button>
+            </article>
+          </aside>
+        </section>
+
+        <footer class="page-footer">
+          <span
+            ><strong>SIG-Hospitalar</strong> · protótipo de cadastro · códigos integralmente
+            fictícios</span
+          >
+          <span>Sem ligação a sistemas, armazenamento ou dados reais</span>
+        </footer>
+      }
     </div>
   </main>
 </div>
+
+@if (isPatientDialogOpen()) {
+  <div class="modal-backdrop" role="presentation" (click)="closePatientDialog()">
+    <section
+      class="arrival-dialog patient-dialog"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="patient-dialog-title"
+      (click)="$event.stopPropagation()"
+    >
+      <button
+        class="icon-button dialog-close"
+        type="button"
+        aria-label="Fechar"
+        (click)="closePatientDialog()"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg>
+      </button>
+      <span class="dialog-icon" aria-hidden="true"
+        ><svg viewBox="0 0 24 24">
+          <circle cx="9" cy="8" r="3" />
+          <path d="M3.5 19c.7-3 2.5-4.5 5.5-4.5s4.8 1.5 5.5 4.5M17 8h4M19 6v4" /></svg
+      ></span>
+      <p class="eyebrow">ACÇÃO DE DEMONSTRAÇÃO</p>
+      <h2 id="patient-dialog-title">Criar código fictício</h2>
+      <p class="dialog-description">
+        Não introduza nome, BI, passaporte, contacto ou qualquer dado real. O protótipo gera apenas
+        um código temporário.
+      </p>
+      <fieldset class="document-choice-group">
+        <legend>Estado do documento civil (simulado)</legend>
+        <button
+          class="document-choice"
+          [class.choice-selected]="selectedDocumentState() === 'not-presented'"
+          [attr.aria-pressed]="selectedDocumentState() === 'not-presented'"
+          type="button"
+          (click)="selectDocumentState('not-presented')"
+        >
+          <span class="choice-radio" aria-hidden="true"></span
+          ><span><strong>Não apresentado</strong><small>Gerar cadastro provisório</small></span>
+        </button>
+        <button
+          class="document-choice"
+          [class.choice-selected]="selectedDocumentState() === 'synthetic-bi'"
+          [attr.aria-pressed]="selectedDocumentState() === 'synthetic-bi'"
+          type="button"
+          (click)="selectDocumentState('synthetic-bi')"
+        >
+          <span class="choice-radio" aria-hidden="true"></span
+          ><span><strong>BI fictício</strong><small>Sem número ou imagem do documento</small></span>
+        </button>
+        <button
+          class="document-choice"
+          [class.choice-selected]="selectedDocumentState() === 'synthetic-passport'"
+          [attr.aria-pressed]="selectedDocumentState() === 'synthetic-passport'"
+          type="button"
+          (click)="selectDocumentState('synthetic-passport')"
+        >
+          <span class="choice-radio" aria-hidden="true"></span
+          ><span
+            ><strong>Passaporte fictício</strong
+            ><small>Sem número ou imagem do documento</small></span
+          >
+        </button>
+      </fieldset>
+      <div class="dialog-safety">
+        <span aria-hidden="true">i</span>
+        <p>
+          O código é local à demonstração e não identifica uma pessoa. O fluxo real depende de
+          validação institucional e legal.
+        </p>
+      </div>
+      <div class="dialog-actions">
+        <button class="button-secondary" type="button" (click)="closePatientDialog()">
+          Cancelar
+        </button>
+        <button class="button-primary" type="button" (click)="createDemoPatient()">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>Gerar
+          código demo
+        </button>
+      </div>
+    </section>
+  </div>
+}
+
+@if (isDuplicateDialogOpen()) {
+  <div class="modal-backdrop" role="presentation" (click)="closeDuplicateScenario()">
+    <section
+      class="arrival-dialog duplicate-dialog"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="duplicate-dialog-title"
+      (click)="$event.stopPropagation()"
+    >
+      <button
+        class="icon-button dialog-close"
+        type="button"
+        aria-label="Fechar"
+        (click)="closeDuplicateScenario()"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg>
+      </button>
+      <span class="duplicate-modal-icon" aria-hidden="true"
+        ><svg viewBox="0 0 24 24">
+          <circle cx="10.8" cy="10.8" r="6.5" />
+          <path d="m16 16 4.5 4.5M8.5 10.8h4.6" /></svg
+      ></span>
+      <p class="eyebrow">ALERTA DE TESTE · NÃO É UM RESULTADO REAL</p>
+      <h2 id="duplicate-dialog-title">Possível registo existente</h2>
+      <p class="dialog-description">
+        A demonstração encontrou uma referência igual no cenário sintético. A aplicação não cria nem
+        funde um segundo registo automaticamente.
+      </p>
+      <div class="duplicate-candidate-row">
+        <span class="patient-code-icon" aria-hidden="true">P</span>
+        <span
+          ><strong>{{ duplicateCandidate()?.code }}</strong
+          ><small>Correspondência fictícia para revisão humana</small></span
+        >
+        <span class="candidate-match">Candidato</span>
+      </div>
+      <div class="dialog-safety">
+        <span aria-hidden="true">i</span>
+        <p>
+          Num sistema real, só uma pessoa autorizada decidiria como resolver um possível duplicado;
+          essa regra ainda não está implementada.
+        </p>
+      </div>
+      <div class="dialog-actions">
+        <button class="button-secondary" type="button" (click)="closeDuplicateScenario()">
+          Fechar sem fundir
+        </button>
+        <button class="button-primary" type="button" (click)="viewDuplicateCandidate()">
+          Ver registo existente
+        </button>
+      </div>
+    </section>
+  </div>
+}
 
 @if (isArrivalDialogOpen()) {
   <div class="modal-backdrop" role="presentation" (click)="closeArrivalDialog()">

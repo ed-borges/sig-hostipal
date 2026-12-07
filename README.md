@@ -2,7 +2,7 @@
 
 Sistema Integrado de Gestão Hospitalar pensado para a realidade operacional de Angola: desde uma clínica pequena até uma instituição com várias unidades, especialidades e serviços.
 
-> **Estado:** descoberta, desenho e primeira fatia de desenvolvimento. Há um protótipo Angular de recepção/fila com dados sintéticos e uma API Spring Boot limitada a saúde técnica; não há aplicação clínica funcional, dados reais nem hospital-piloto. Foram registadas sete entrevistas presenciais semiestruturadas, uma por função, com consentimento verbal para uso anónimo no desenho e sem dados de pacientes; a confiança é baixa por função e continuam lacunas de cobertura. A CubaMedi foi indicada como possível destino de uma demonstração futura, não como parceira ou piloto. Os arquétipos são hipóteses de desenho, não classificação oficial nem afirmação de conformidade.
+> **Estado:** descoberta, desenho e primeira fatia de desenvolvimento. Há um protótipo Angular de recepção/fila e uma vista de cadastro sintético com códigos fictícios; ambos mantêm o estado apenas em memória. A API Spring Boot limita-se a saúde técnica. Não há cadastro clínico funcional, persistência, dados reais nem hospital-piloto. Foram registadas sete entrevistas presenciais semiestruturadas, uma por função, com consentimento verbal para uso anónimo no desenho e sem dados de pacientes; a confiança é baixa por função e continuam lacunas de cobertura. A CubaMedi foi indicada como possível destino de uma demonstração futura, não como parceira ou piloto. Os arquétipos são hipóteses de desenho, não classificação oficial nem afirmação de conformidade.
 
 ## Direcção técnica proposta
 
@@ -12,7 +12,7 @@ Sistema Integrado de Gestão Hospitalar pensado para a realidade operacional de 
 - **Identidade:** OpenID Connect (proposta inicial: Keycloak instalado junto da instituição; validar na fase de arquitectura).
 - **Operação:** aplicação disponível na rede local da unidade, sem depender da Internet pública para o atendimento diário. Sincronização entre locais desconectados é uma fase posterior e não é presumida como simples replicação de base de dados.
 
-Baseline provisório de desenvolvimento (não aprovado para produção): Java 21/Spring Boot 4.2.0 e Angular 22.3.2/Node 22.22.3, com dependências fixadas nos manifestos. A compilação backend e compatibilidade operacional ainda precisam de confirmação em CI; topologia de produção e opções legais/de interoperabilidade continuam por validar.
+Baseline provisório de desenvolvimento (não aprovado para produção): Java 21/Spring Boot 4.2.0 e Angular 22.3.2/Node 22.22.3, com dependências fixadas nos manifestos. A build/verificação do esqueleto backend passou em CI na PR #18; compatibilidade operacional, revisão de suporte e topologia de produção continuam por validar.
 
 ## Documentação
 
@@ -34,7 +34,7 @@ Baseline provisório de desenvolvimento (não aprovado para produção): Java 21
 
 ## Código — primeira fatia
 
-- `frontend/`: protótipo Angular de painel/fila, com códigos fictícios e estado apenas em memória. Veja [instruções de execução](frontend/README.md).
+- `frontend/`: protótipo Angular de painel/fila e vista de cadastro sintético, com códigos fictícios, revisão demonstrativa de possível duplicado sem fusão e estado apenas em memória. Veja [instruções de execução](frontend/README.md).
 - `backend/`: esqueleto Spring Boot; só permite endpoints de saúde técnica e nega as restantes rotas. Veja [instruções do backend](backend/README.md).
 - Não existe ainda autenticação OIDC, persistência, migração de dados, fluxo clínico, módulo financeiro ou integração externa. Não usar em atendimento real.
 
