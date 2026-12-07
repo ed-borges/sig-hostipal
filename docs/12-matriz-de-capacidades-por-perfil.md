@@ -1,12 +1,12 @@
 # Matriz de capacidades por perfil institucional
 
-**Versão:** 0.1 — rascunho de produto
+**Versão:** 0.4 — rascunho de produto
 **Fase:** P1 em preparação; P0 e validação de campo continuam abertas
-**Estado:** matriz de referência para discutir e testar; não é catálogo oficial de serviços angolanos nem perfil aprovado por instituição. A CubaMedi foi indicada pelo proponente como possível destino de uma demonstração futura; a matriz não descreve nem presume os seus serviços ou processos.
+**Estado:** matriz de referência para discutir e testar; não é catálogo oficial de serviços angolanos nem perfil aprovado por instituição. Foram documentadas sete entrevistas anonimizadas, uma por função, em sete unidades e três contextos gerais; a amostra é limitada e não valida todos os arquétipos. A CubaMedi foi indicada pelo proponente como possível destino de uma demonstração futura; a matriz não descreve nem presume os seus serviços ou processos.
 
 ## 1. Como ler esta matriz
 
-Não há hospital seleccionado nem dados institucionais. Os quatro perfis abaixo são **cenários sintéticos de desenho**. Servem para verificar que o produto não depende de um único tamanho de unidade e para decidir o que pode ser activado por configuração.
+Não há instituição-piloto seleccionada nem configuração aprovada de uma unidade específica. Existem relatos de campo anonimizados registados em `EV-RF-01`; os quatro perfis abaixo continuam a ser **arquétipos de desenho** (não configurações institucionais observadas) para verificar que o produto não depende de um único tamanho de unidade.
 
 | Símbolo | Significado |
 |---|---|
@@ -29,6 +29,17 @@ Não há hospital seleccionado nem dados institucionais. Os quatro perfis abaixo
 | **P-D — Referência/especializado** | Cenário sintético de alto volume e serviços especializados, encaminhamentos e várias integrações. | Maior escala, múltiplos recursos, serviços de alta complexidade, formatos/anexos e dependências externas. |
 
 A designação “hospital geral”, “provincial”, “central”, “de referência” ou “especializado” deve ser alinhada com a classificação e organização oficialmente aplicáveis quando houver fonte. Os nomes acima são atalhos de teste, não taxonomia legal.
+
+**Cobertura de campo registada (`EV-RF-01`):** sete entrevistas, uma por função, em sete unidades e três contextos gerais (ambulatório privado, hospital público e laboratório clínico privado). A amostra é de n=1 por função, logo a confiança é baixa e não representa o sector. Não há relatos de cuidados primários rurais nem de unidades de referência/especialidade; P-A e P-D permanecem propostas a validar.
+
+| Síntese inicial dos relatos | Classificação candidata | Estado |
+|---|---|---|
+| Cadastro, fila, consulta, pedidos/seguimento e auditoria | Comum | Proposta derivada dos relatos; validar variações e excepções. |
+| Laboratório, farmácia e caixa/pagamentos | Opcional por serviço/instituição | Activar somente se o serviço existir e tiver dono, catálogo e processo aprovados. |
+| Triagem e facturação fiscal/AGT | Condicional | Triagem depende de protocolo aprovado; emissão fiscal depende de parecer e mecanismo aplicável verificado. |
+| Integrações externas | Bloqueadas até contrato | Cada integração exige proprietário, contrato, especificação, aprovação e teste de falha. |
+
+Esta síntese reflecte os relatos disponíveis e não é uma decisão nacional ou institucional; a matriz detalhada abaixo continua sujeita a revisão.
 
 ## 3. Capacidades comuns e matriz de presença
 
@@ -72,6 +83,8 @@ O núcleo comum é um conjunto de capacidades e invariantes, não um processo de
 7. **Operação local:** ausência de Internet pública não deve, por si só, impedir uso da instalação local quando LAN/servidor/identidade local estiverem disponíveis.
 
 O conteúdo de notas, escalas de triagem, formulários, serviços, pagamentos, documentos, unidades e relatórios não é universal. Deve ser configurado e aprovado localmente.
+
+As sete entrevistas e a sua proveniência estão documentadas em [Perfis funcionais e fluxos propostos](14-perfis-funcionais-e-fluxos-propostos.md). São evidência inicial para requisitos candidatos, não confirmação de que toda unidade tenha todos os serviços ou funções; revisão institucional, triangulação e cobertura dos perfis em falta continuam pendentes.
 
 ## 5. Campos de configuração por capacidade
 
@@ -142,11 +155,12 @@ Cada módulo tem definição de dependências, dono, dados, permissões, critér
 5. Que módulo deve formar a primeira fatia demonstrável, com cenários sintéticos e testes de acessibilidade/baixa conectividade?
 6. Que critérios legais e de segurança são bloqueadores para qualquer código que trate dados reais?
 
-**Próximo gate:** rever esta matriz como produto de referência; obter feedback de profissionais de diferentes contextos quando houver acesso; fechar os limites do núcleo comum e seleccionar os primeiros fluxos de protótipo. A instituição-piloto real continua a ser seleccionada só antes de P5.
+**Próximo gate:** rever esta matriz com mais profissionais, em especial cuidados primários rurais e unidades de referência/especialidade; observar a divergência de fila/cadastro; fechar limites do núcleo comum e seleccionar os primeiros fluxos de protótipo. A instituição-piloto real continua a ser seleccionada só antes de P5.
 
 ## 9. Documentos relacionados
 
 - [Perfis institucionais e configuração para Angola](11-perfis-e-configuracao-angola.md)
 - [Respostas propostas à descoberta P0](10-respostas-propostas-p0.md)
 - [Matriz de descoberta e validação](09-matriz-de-descoberta-e-validacao.md)
+- [Perfis funcionais e fluxos propostos](14-perfis-funcionais-e-fluxos-propostos.md)
 - [Plano de fases e critérios de aceitação](06-plano-de-fases-e-aceitacao.md)

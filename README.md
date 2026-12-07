@@ -2,7 +2,7 @@
 
 Sistema Integrado de Gestão Hospitalar pensado para a realidade operacional de Angola: desde uma clínica pequena até uma instituição com várias unidades, especialidades e serviços.
 
-> **Estado:** descoberta e desenho (produto configurável para diferentes perfis; não há hospital-piloto seleccionado). Ainda não existe aplicação funcional. A CubaMedi foi indicada como possível destino de uma demonstração futura, não como parceira ou piloto. Os arquétipos são hipóteses de desenho, não classificação oficial nem afirmação de conformidade.
+> **Estado:** descoberta e desenho (produto configurável para diferentes perfis; não há hospital-piloto seleccionado). Ainda não existe aplicação funcional. Foram registadas sete entrevistas presenciais semiestruturadas, uma por função, com consentimento verbal para uso anónimo no desenho e sem dados de pacientes; a confiança é baixa por função e continuam lacunas de cobertura. A CubaMedi foi indicada como possível destino de uma demonstração futura, não como parceira ou piloto. Os arquétipos são hipóteses de desenho, não classificação oficial nem afirmação de conformidade.
 
 ## Direcção técnica proposta
 
@@ -30,6 +30,7 @@ As versões exactas das tecnologias, a topologia de produção e as opções leg
 12. [Perfis institucionais e configuração para Angola](docs/11-perfis-e-configuracao-angola.md)
 13. [Matriz de capacidades por perfil institucional](docs/12-matriz-de-capacidades-por-perfil.md)
 14. [Plano de demonstração — CubaMedi](docs/13-plano-de-demonstracao-cubamedi.md)
+15. [Perfis funcionais e fluxos propostos](docs/14-perfis-funcionais-e-fluxos-propostos.md)
 
 ## Princípio de produto
 
@@ -37,4 +38,4 @@ O sistema deve apoiar o trabalho dos profissionais — não substituir o julgame
 
 ## Próximo passo
 
-Concluir a **Fase 0 — descoberta e validação** com profissionais de unidades e serviços variados, validando perfis de configuração sem presumir uma instituição-piloto. A documentação actual é uma proposta, não uma classificação oficial, especificação aprovada ou declaração de conformidade; uma instituição voluntária será necessária mais tarde para o piloto real.
+Usar os [sete relatos anonimizados de profissionais](docs/14-perfis-funcionais-e-fluxos-propostos.md) para priorizar o MVP e testar protótipos com dados fictícios. A proveniência comunicada foi registada, mas a amostra é pequena e não cobre cuidados primários rurais nem unidades de referência/especialidade; manter hipóteses e lacunas explícitas e a **Fase 0 — descoberta e validação** aberta. Uma instituição voluntária continua necessária mais tarde para o piloto real.
