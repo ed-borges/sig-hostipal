@@ -1,6 +1,6 @@
 # Backend — SIG-Hospitalar
 
-Fundação técnica inicial em Java 21 e Spring Boot 4.2.0. As versões são um baseline de desenvolvimento a confirmar em CI e ADR; não representam aprovação de produção.
+Fundação técnica inicial em Java 21 e Spring Boot 4.2.0. A build/verificação do esqueleto passou em CI na PR #18; as versões continuam como baseline de desenvolvimento provisório, sujeito a ADR, revisão de suporte e aprovação antes de produção.
 
 ## Estado desta fatia
 

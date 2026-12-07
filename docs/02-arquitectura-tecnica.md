@@ -2,7 +2,7 @@
 
 **Estado:** desenho v0.1 para revisão na Fase 0/1; primeira fatia experimental de código iniciada.
 **Stack:** Java + Spring Boot (backend), Angular (frontend) e PostgreSQL (proposta de persistência).
-**Baseline provisório de desenvolvimento (2026-12-07):** Java 21/Spring Boot 4.2.0 e Angular 22.3.2/Node 22.22.3/TypeScript 6.0.3. Spring Boot 4.2.0 declara Java 17–27 e Maven 3.6.3+; Angular 22.3.2 publica os intervalos de Node `^22.22.3 || ^24.15.0 || >=26.0.0`, e o compilador Angular 22.3.2 exige TypeScript `>=6.0 <6.1`. A compilação/testes Angular passaram localmente; backend ainda aguarda validação em CI/JDK. Baseline não aprovado para produção nem substitui revisão de licenças, segurança, operação e versões suportadas na instalação. Fontes de compatibilidade consultadas: [requisitos do Spring Boot 4.2.0](https://github.com/spring-projects/spring-boot/blob/v4.2.0/documentation/spring-boot-docs/src/docs/antora/modules/ROOT/pages/system-requirements.adoc), [metadados Angular Core 22.3.2](https://registry.npmjs.org/@angular/core/22.3.2) e [metadados Angular Compiler CLI 22.3.2](https://registry.npmjs.org/@angular/compiler-cli/22.3.2).
+**Baseline provisório de desenvolvimento (2026-12-07):** Java 21/Spring Boot 4.2.0 e Angular 22.3.2/Node 22.22.3/TypeScript 6.0.3. Spring Boot 4.2.0 declara Java 17–27 e Maven 3.6.3+; Angular 22.3.2 publica os intervalos de Node `^22.22.3 || ^24.15.0 || >=26.0.0`, e o compilador Angular 22.3.2 exige TypeScript `>=6.0 <6.1`. A compilação/testes Angular passaram localmente e a verificação do esqueleto Spring Boot passou em CI na PR #18; o backend não foi executado localmente por falta de JDK/Maven neste ambiente. Baseline não aprovado para produção nem substitui revisão de licenças, segurança, operação e versões suportadas na instalação. Fontes de compatibilidade consultadas: [requisitos do Spring Boot 4.2.0](https://github.com/spring-projects/spring-boot/blob/v4.2.0/documentation/spring-boot-docs/src/docs/antora/modules/ROOT/pages/system-requirements.adoc), [metadados Angular Core 22.3.2](https://registry.npmjs.org/@angular/core/22.3.2) e [metadados Angular Compiler CLI 22.3.2](https://registry.npmjs.org/@angular/compiler-cli/22.3.2).
 
 ## 1. Decisão arquitectural central
 
@@ -53,6 +53,12 @@ flowchart LR
 - Não guardar dados clínicos em `localStorage`, caches de Service Worker ou telemetria. O primeiro lançamento não é uma aplicação offline do posto de trabalho. PWA/cache de activos estáticos poderá ser avaliado separadamente, sem cache de respostas com PHI.
 - Gestão de sessão same-origin via cookie seguro/BFF é a opção preferida; proteger acções contra CSRF e evitar tokens persistentes no armazenamento do navegador.
 - Acessibilidade: foco visível, navegação por teclado, rótulos, contraste, estados não indicados apenas por cor, impressão clara e mensagens compatíveis com leitor de ecrã.
+
+#### Fronteira da demonstração actual de pacientes (P1; 2026-12-07)
+
+A vista Angular de pacientes é uma **demonstração de interface**, não a implementação do domínio `patient` descrito neste documento. O estado é mantido em sinais locais do componente e desaparece ao actualizar a página. A lista inicia com três registos sintéticos; a pesquisa limita-se ao código/rótulos sintéticos e a acção de criação gera outro código local `DEMO-P-*`. Os estados “não apresentado”, “BI fictício” e “passaporte fictício” são apenas rótulos: não se recolhem números, imagens, nomes, contactos nem outros identificadores reais. Não há chamadas HTTP, `localStorage`, IndexedDB, serviço de sincronização, auditoria persistente ou ligação ao backend.
+
+O cenário de possível duplicado aponta sempre para um candidato sintético pré-existente (`DEMO-P-002`). A interface permite fechar o aviso ou filtrar a lista pelo candidato; não executa comparação probabilística, criação de duplicado, fusão ou desfusão. A indicação de revisão humana não define quem está autorizado, como se documenta a decisão ou qual procedimento deve ser usado. Estes limites são propositais e não validam um processo cadastral local. Um fluxo de produção exige requisitos, acesso por função, audit trail, persistência, política de documentos opcionais e critérios de duplicados aprovados separadamente, além de testes de segurança e aceitação institucional.
 
 ### 3.2 Backend Java/Spring Boot
 
@@ -153,7 +159,7 @@ Separar desenvolvimento local de configuração de produção. Não guardar no G
 
 ## 6. Escolha de versões e dependências
 
-Para a primeira fatia não-clínica foram fixados Java 21/Spring Boot 4.2.0, Angular 22.3.2/Node 22.22.3/TypeScript 6.0.3; as restrições publicadas são compatíveis. A compilação do frontend e os seus testes passam localmente; o backend ainda precisa de build/teste em CI. Antes de considerar P2 concluída ou escolher produção, validar o baseline em CI, rever licenças e ciclo de suporte, e seleccionar versões PostgreSQL/OIDC compatíveis com os ambientes das unidades. Manter lockfiles/versões exactas, SBOM, análise de vulnerabilidades e processo de actualização.
+Para a primeira fatia não-clínica foram fixados Java 21/Spring Boot 4.2.0, Angular 22.3.2/Node 22.22.3/TypeScript 6.0.3; as restrições publicadas são compatíveis. A compilação do frontend e os seus testes passam localmente; a build/verificação do esqueleto backend passou em CI na PR #18, embora o backend não tenha sido executado neste ambiente por falta de JDK/Maven. Antes de considerar P2 concluída ou escolher produção, repetir os checks na CI actual, rever licenças e ciclo de suporte, e seleccionar versões PostgreSQL/OIDC compatíveis com os ambientes das unidades. Manter lockfiles/versões exactas, SBOM, análise de vulnerabilidades e processo de actualização.
 
 ## 7. Crescimento e limites da proposta
 

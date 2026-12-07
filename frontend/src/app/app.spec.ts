@@ -69,4 +69,114 @@ describe('App prototype', () => {
     expect(page.textContent).toContain('DEMO-007');
     expect(page.textContent).toContain('adicionado apenas a esta demonstração');
   });
+
+  it('filters synthetic patient records by demo code', async () => {
+    const fixture = TestBed.createComponent(App);
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    const page = fixture.nativeElement as HTMLElement;
+    page.querySelector<HTMLButtonElement>('button[aria-label="Pacientes"]')!.click();
+    fixture.detectChanges();
+
+    const search = page.querySelector<HTMLInputElement>('.patient-search input');
+    expect(search).not.toBeNull();
+    search!.value = 'DEMO-P-003';
+    search!.dispatchEvent(new Event('input'));
+    fixture.detectChanges();
+
+    expect(page.querySelectorAll('.patient-row')).toHaveLength(1);
+    expect(page.querySelector('.patient-row')?.textContent).toContain('DEMO-P-003');
+  });
+
+  it('creates a provisional synthetic record in memory without requiring a civil document', async () => {
+    const fixture = TestBed.createComponent(App);
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    const page = fixture.nativeElement as HTMLElement;
+    page.querySelector<HTMLButtonElement>('button[aria-label="Pacientes"]')!.click();
+    fixture.detectChanges();
+    expect(page.querySelector('#page-title')?.closest('section')?.hasAttribute('hidden')).toBe(
+      true,
+    );
+    page.querySelector<HTMLButtonElement>('.patient-page-heading .button-primary')!.click();
+    fixture.detectChanges();
+    page.querySelector<HTMLButtonElement>('.dialog-actions .button-primary')!.click();
+    fixture.detectChanges();
+
+    expect(page.querySelectorAll('.patient-row')).toHaveLength(4);
+    expect(page.textContent).toContain('DEMO-P-004');
+    expect(page.textContent).toContain('Documento não apresentado');
+    expect(page.textContent).toContain('Provisório');
+
+    const reloadedFixture = TestBed.createComponent(App);
+    await reloadedFixture.whenStable();
+    reloadedFixture.detectChanges();
+    const reloadedPage = reloadedFixture.nativeElement as HTMLElement;
+    reloadedPage.querySelector<HTMLButtonElement>('button[aria-label="Pacientes"]')!.click();
+    reloadedFixture.detectChanges();
+    expect(reloadedPage.querySelectorAll('.patient-row')).toHaveLength(3);
+  });
+
+  it('offers synthetic document states without collecting civil identifiers', async () => {
+    const fixture = TestBed.createComponent(App);
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    const page = fixture.nativeElement as HTMLElement;
+    page.querySelector<HTMLButtonElement>('button[aria-label="Pacientes"]')!.click();
+    fixture.detectChanges();
+    page.querySelector<HTMLButtonElement>('.patient-page-heading .button-primary')!.click();
+    fixture.detectChanges();
+
+    const dialog = page.querySelector<HTMLElement>('.patient-dialog');
+    expect(dialog?.textContent).toContain('BI fictício');
+    expect(dialog?.textContent).toContain('Passaporte fictício');
+    expect(dialog?.querySelectorAll('input, textarea, select')).toHaveLength(0);
+
+    const passportOption = dialog?.querySelector<HTMLButtonElement>(
+      '.document-choice:nth-child(4)',
+    );
+    passportOption?.click();
+    fixture.detectChanges();
+    expect(passportOption?.getAttribute('aria-pressed')).toBe('true');
+
+    dialog?.querySelector<HTMLButtonElement>('.dialog-actions .button-primary')?.click();
+    fixture.detectChanges();
+    expect(page.querySelector('.patient-row:last-child')?.textContent).toContain(
+      'Passaporte fictício',
+    );
+    expect(page.querySelector('.patient-row:last-child')?.textContent).toContain(
+      'Cadastro sintético',
+    );
+  });
+
+  it('shows possible duplicate candidates without merging or creating records', async () => {
+    const fixture = TestBed.createComponent(App);
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    const page = fixture.nativeElement as HTMLElement;
+    page.querySelector<HTMLButtonElement>('button[aria-label="Pacientes"]')!.click();
+    fixture.detectChanges();
+    page.querySelector<HTMLButtonElement>('.patient-scenario-button')!.click();
+    fixture.detectChanges();
+
+    expect(page.querySelector('.duplicate-dialog')?.textContent).toContain('DEMO-P-002');
+    expect(page.querySelector('.duplicate-dialog')?.textContent).toContain('não cria nem funde');
+    page.querySelector<HTMLButtonElement>('.duplicate-dialog .button-primary')!.click();
+    fixture.detectChanges();
+
+    expect(page.querySelectorAll('.patient-row')).toHaveLength(1);
+    expect(page.querySelector('.patient-row')?.textContent).toContain('DEMO-P-002');
+    expect(page.querySelector('.patient-stats-grid .stat-value')?.textContent).toContain('3');
+    expect(page.textContent).toContain('nenhum registo foi fundido ou criado');
+
+    const search = page.querySelector<HTMLInputElement>('.patient-search input');
+    search!.value = '';
+    search!.dispatchEvent(new Event('input'));
+    fixture.detectChanges();
+    expect(page.querySelectorAll('.patient-row')).toHaveLength(3);
+  });
 });

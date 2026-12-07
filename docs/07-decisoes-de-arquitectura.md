@@ -29,7 +29,7 @@ As decisões abaixo são **propostas v0.1**, não compromissos imutáveis. Cada 
 - **Estado:** Baseline provisório para fundação experimental; revisão de CI, segurança, licenças, implantação e aprovação de produção pendentes.
 - **Decisão:** Backend Java com Spring Boot, frontend Angular e PostgreSQL proposto. Para a primeira fatia não-clínica, fixar Java 21/Spring Boot 4.2.0 e Angular 22.3.2/Node 22.22.3/TypeScript 6.0.3 nos manifestos. Spring Boot 4.2.0 publica suporte a Java 17–27 e Maven 3.6.3+; Angular 22.3.2 publica os intervalos de Node `^22.22.3 || ^24.15.0 || >=26.0.0` e o compilador requer TypeScript `>=6.0 <6.1`.
 - **Fora desta decisão inicial:** versão PostgreSQL, fornecedor OIDC, topologia de produção e ambiente de implantação; escolher após verificar suporte, licenças, contratos e capacidade local.
-- **Consequência:** A compatibilidade e licenças de todas as bibliotecas, extensões e componentes ainda devem ser verificadas. O backend não foi compilado neste ambiente; CI deve validar o baseline antes de o considerar estabelecido. Esta decisão não aprova fluxos clínicos nem uso de dados reais.
+- **Consequência:** A build/verificação do esqueleto backend passou em CI na PR #18, mas o backend não foi compilado localmente neste ambiente e a compatibilidade/licenças de todas as bibliotecas, extensões e componentes ainda precisam de revisão. CI não estabelece aprovação para produção, fluxos clínicos nem uso de dados reais.
 
 ## ADR-005 — PostgreSQL transaccional e propriedade de dados por módulo
 
@@ -82,6 +82,15 @@ As decisões abaixo são **propostas v0.1**, não compromissos imutáveis. Cada 
 - **Contexto:** O proponente informa que não existe instituição específica para implementar neste momento.
 - **Decisão:** A descoberta e o desenho inicial usam perfis de referência, participantes e dados sintéticos; não bloqueiam na escolha imediata de uma unidade. Entrevistas/observações representativas continuam necessárias para validar necessidades. Antes de migração de dados reais, operação clínica ou go-live, será escolhida uma instituição voluntária que aprove a sua configuração e participe no piloto controlado.
 - **Consequências:** O sistema não pode alegar validação nacional a partir de arquétipos. A ausência de piloto impede aceitação em produção, mas não impede protótipos e definição de uma arquitectura configurável.
+
+## ADR-013 — Limitar a demonstração de pacientes a dados sintéticos em memória
+
+- **Data:** 2026-12-07.
+- **Estado:** Aceite apenas como limite da demonstração; arquitectura de produção pendente.
+- **Contexto:** Ainda não há unidade-piloto, regras locais aprovadas, validação institucional ou autorização para utilizar dados reais. Uma experiência visual de cadastro/duplicados pode apoiar desenho, mas não deve criar a impressão de estar pronta para atendimento.
+- **Decisão:** A vista Angular usa apenas registos e códigos sintéticos `DEMO-P-*`, estado volátil em memória, pesquisa por código/rótulos e estados documentais sem números/imagens. O cenário de possível duplicado aponta a um candidato sintético fixo e permite apenas fechar ou filtrar/consultar o código; não cria registos duplicados nem funde/desfunde. Não ligar a persistência, API, serviços externos ou dados reais nesta fatia.
+- **Consequências:** A demonstração é reiniciada ao actualizar a página e não oferece trilho de auditoria, autorização real, detecção de duplicados ou fluxo de resolução. Não é cadastro clínico nem valida política sobre BI/passaporte ou revisão humana. O domínio de produção exige decisão própria sobre minimização, unicidade, pesquisa, permissões, auditoria, revisão/curadoria, reversibilidade, retenção e aceitação local.
+- **Critério de mudança:** Qualquer pedido para aceitar dados reais, persistir identidades, automatizar comparação/fusão ou usar esta interface num atendimento requer revisão de segurança/privacidade, requisitos aprovados e um novo gate P1/P2 antes da alteração.
 
 ## Modelo para novas decisões
 

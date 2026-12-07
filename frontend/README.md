@@ -1,6 +1,6 @@
 # SIG-Hospitalar — protótipo Angular
 
-Interface demonstrativa de recepção/fila, com códigos e estados totalmente fictícios. O protótipo não recolhe nomes, documentos, contactos ou dados clínicos; as alterações só existem em memória e desaparecem ao actualizar a página. Não há ligação ao backend.
+Interface demonstrativa de recepção/fila e cadastro, com códigos e estados totalmente fictícios. O protótipo não recolhe nomes, números/imagens de documentos, contactos ou dados clínicos; as alterações só existem em memória e desaparecem ao actualizar a página. Não há ligação ao backend.
 
 ## Requisitos
 
@@ -27,7 +27,8 @@ As dependências exactas ficam registadas no `package-lock.json`; execute `npm c
 
 ## Limites de produto
 
-- Apenas o painel e as interacções sintéticas de chegada/fila estão implementados.
-- Agenda, cadastro real, consulta, triagem, laboratório, farmácia, caixa, OIDC, auditoria persistente, PostgreSQL e integrações externas não estão implementados.
+- O painel/fila e uma vista de cadastro sintético estão implementados apenas como demonstração: o ecrã de pacientes lista códigos `DEMO-P-*`, permite pesquisar e gerar códigos locais, sem campos para dados de identidade real.
+- O estado de documento civil é somente um rótulo sintético (não apresentado, BI fictício ou passaporte fictício); não se recolhem números nem imagens. Um cenário fixo mostra um candidato fictício a duplicado e permite ver o código existente ou fechar; não há criação duplicada nem fusão automática.
+- Actualizar a página repõe os dados de exemplo. Agenda, cadastro real, consulta, triagem, laboratório, farmácia, caixa, OIDC, auditoria persistente, PostgreSQL e integrações externas não estão implementados.
 - O aviso de urgência representa um princípio de desenho; não é fluxo clínico nem protocolo de triagem.
 - Não utilizar a demonstração para atendimento, diagnóstico, cobrança ou decisões institucionais.
