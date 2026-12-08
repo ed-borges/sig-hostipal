@@ -1,19 +1,16 @@
 import { Component, ElementRef, HostListener, computed, inject, signal } from '@angular/core';
+import type { DemoTriageAssessment, NewDemoTriageAssessment, TriageVisit } from './triage.models';
+import { TriageView } from './triage-view';
 
-type VisitStatus = 'waiting' | 'in-progress' | 'completed';
+type VisitStatus = TriageVisit['status'];
 type QueueFilter = 'all' | VisitStatus;
 type VisitSource = 'Marcação' | 'Espontâneo';
 type DemoDocumentState = 'not-presented' | 'synthetic-bi' | 'synthetic-passport';
 type DemoRegistrationStatus = 'provisional' | 'synthetic';
-type AppView = 'overview' | 'patients';
+type AppView = 'overview' | 'patients' | 'triage';
 
-interface DemoVisit {
-  id: string;
-  code: string;
-  arrivalTime: string;
-  service: string;
+interface DemoVisit extends TriageVisit {
   source: VisitSource;
-  status: VisitStatus;
 }
 
 interface DemoPatient {
@@ -111,6 +108,7 @@ const INITIAL_PATIENTS: DemoPatient[] = [
   selector: 'app-root',
   templateUrl: './app.html',
   styleUrl: './app.scss',
+  imports: [TriageView],
 })
 export class App {
   private readonly hostElement = inject<ElementRef<HTMLElement>>(ElementRef);
@@ -123,6 +121,7 @@ export class App {
   protected readonly patientSearchTerm = signal('');
   protected readonly visits = signal<DemoVisit[]>(INITIAL_VISITS);
   protected readonly patients = signal<DemoPatient[]>(INITIAL_PATIENTS);
+  protected readonly triageAssessments = signal<DemoTriageAssessment[]>([]);
   protected readonly activity = signal<DemoActivity[]>([
     { id: 1, time: '08:46', message: 'Chegada registada', code: 'DEMO-006', kind: 'arrival' },
     { id: 2, time: '08:38', message: 'Atendimento iniciado', code: 'DEMO-005', kind: 'called' },
@@ -141,6 +140,7 @@ export class App {
 
   private nextDemoNumber = 7;
   private nextPatientNumber = 4;
+  private nextTriageNumber = 1;
   private toastTimer?: ReturnType<typeof setTimeout>;
   private dialogFocusTimer?: ReturnType<typeof setTimeout>;
   private dialogTrigger: HTMLElement | null = null;
@@ -150,6 +150,7 @@ export class App {
   protected readonly navItems = [
     { label: 'Visão geral', icon: 'overview', enabled: true },
     { label: 'Recepção', icon: 'reception', enabled: true },
+    { label: 'Triagem', icon: 'triage', enabled: true },
     { label: 'Agenda', icon: 'calendar', enabled: false },
     { label: 'Pacientes', icon: 'patient', enabled: true },
     { label: 'Consultas', icon: 'consultation', enabled: false },
@@ -181,6 +182,20 @@ export class App {
   protected readonly duplicateCandidate = computed(
     () => this.patients().find((patient) => patient.code === 'DEMO-P-002') ?? null,
   );
+  protected readonly triageVisits = computed(() =>
+    this.visits().filter((visit) => visit.status !== 'completed'),
+  );
+
+  protected addTriageAssessment(assessment: NewDemoTriageAssessment): void {
+    const number = this.nextTriageNumber++;
+    this.triageAssessments.update((current) => [
+      { id: `triage-demo-${number}`, ...assessment },
+      ...current,
+    ]);
+    this.showToast(
+      'Observações fictícias guardadas nesta sessão; nenhuma prioridade ou recomendação foi gerada.',
+    );
+  }
 
   protected readonly filteredVisits = computed(() => {
     const filter = this.activeFilter();
@@ -220,6 +235,10 @@ export class App {
     this.activeNav.set(label);
     if (label === 'Pacientes') {
       this.activeView.set('patients');
+      return;
+    }
+    if (label === 'Triagem') {
+      this.activeView.set('triage');
       return;
     }
 
@@ -306,6 +325,8 @@ export class App {
 
   @HostListener('document:keydown', ['$event'])
   protected handleDialogKeydown(event: KeyboardEvent): void {
+    if (this.activeView() === 'triage') return;
+
     const dialog = this.hostElement.nativeElement.querySelector<HTMLElement>(
       '.modal-backdrop [role="dialog"]',
     );

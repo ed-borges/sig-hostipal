@@ -1,0 +1,259 @@
+<div class="triage-view">
+  <section class="page-heading triage-page-heading" aria-labelledby="triage-page-title">
+    <div>
+      <p class="eyebrow">AVALIAÇÃO INICIAL · DEMONSTRAÇÃO</p>
+      <h1 id="triage-page-title">Registo de observações</h1>
+      <p class="page-subtitle">
+        Protótipo de captura manual. Não classifica prioridade nem recomenda condutas.
+      </p>
+    </div>
+  </section>
+
+  <section class="triage-warning" role="note" aria-labelledby="triage-warning-title">
+    <span class="triage-warning-icon" aria-hidden="true">!</span>
+    <div>
+      <strong id="triage-warning-title"
+        >Sandbox com dados fictícios — não usar com pacientes.</strong
+      >
+      <p>
+        Não introduza nomes, identificadores, contactos ou informação real de saúde. Os campos
+        livres não impedem tecnicamente essa inserção. Os dados ficam na memória e desaparecem ao
+        actualizar.
+      </p>
+    </div>
+  </section>
+
+  <section class="triage-protocol-card" aria-labelledby="triage-protocol-title">
+    <div>
+      <span class="policy-kicker">CONFIGURAÇÃO CLÍNICA</span>
+      <h2 id="triage-protocol-title">Referência do protocolo não carregada</h2>
+      <p>
+        Foi indicada a existência de um protocolo aprovado pelo serviço, mas a sua referência,
+        versão e critérios ainda não foram incorporados nesta implementação.
+      </p>
+    </div>
+    <span class="triage-unclassified">Sem classificação</span>
+  </section>
+
+  <section class="triage-layout" aria-label="Cenários sintéticos de avaliação">
+    <article class="panel triage-queue-panel" aria-labelledby="triage-queue-title">
+      <div class="panel-heading triage-panel-heading">
+        <div>
+          <p class="eyebrow">CHEGADAS FICTÍCIAS</p>
+          <h2 id="triage-queue-title">Cenários disponíveis</h2>
+        </div>
+        <span class="triage-count">{{ visits.length }} registos demo</span>
+      </div>
+      <div class="triage-visit-list" role="list" aria-label="Chegadas de demonstração">
+        @for (visit of visits; track visit.id) {
+          <div class="triage-visit-row" role="listitem">
+            <div class="triage-visit-identity">
+              <strong>{{ visit.code }}</strong>
+              <span>{{ visit.service }} · chegada {{ visit.arrivalTime }}</span>
+            </div>
+            <span
+              class="status-pill"
+              [class.status-waiting]="visit.status === 'waiting'"
+              [class.status-progress]="visit.status === 'in-progress'"
+              ><span class="status-dot"></span>{{ statusLabel(visit.status) }}</span
+            >
+            <span class="triage-visit-history"
+              >{{ assessmentCount(visit.code) }} observação(ões) demo</span
+            >
+            <button
+              class="button-secondary triage-add-button"
+              type="button"
+              [attr.aria-label]="'Adicionar observação fictícia para ' + visit.code"
+              (click)="openDialog(visit.code)"
+            >
+              Adicionar observação
+            </button>
+          </div>
+        } @empty {
+          <div class="empty-state triage-empty-state" role="listitem">
+            <strong>Sem chegadas sintéticas disponíveis</strong>
+            <span>Crie uma chegada na vista Recepção para testar o fluxo.</span>
+          </div>
+        }
+      </div>
+    </article>
+
+    <aside class="triage-info-card" aria-labelledby="triage-info-title">
+      <span class="policy-kicker">LIMITES DESTA DEMONSTRAÇÃO</span>
+      <h2 id="triage-info-title">Captura sem decisão clínica</h2>
+      <ul>
+        <li>Permite anotar um motivo e observações inventadas.</li>
+        <li>Cada reavaliação cria uma entrada nova; não substitui a anterior.</li>
+        <li>Não aplica escala, limiar, prioridade, alerta ou recomendação.</li>
+        <li>Não persiste, não envia e não está ligado à API.</li>
+      </ul>
+    </aside>
+  </section>
+
+  <section class="panel triage-history-panel" aria-labelledby="triage-history-title">
+    <div class="panel-heading triage-panel-heading">
+      <div>
+        <p class="eyebrow">ESTADO LOCAL DA SESSÃO</p>
+        <h2 id="triage-history-title">Observações guardadas na demonstração</h2>
+      </div>
+      <span class="triage-count">{{ assessments.length }} entrada(s)</span>
+    </div>
+    <div class="triage-record-list" role="list" aria-label="Observações fictícias registadas">
+      @for (assessment of assessments; track assessment.id) {
+        <article class="triage-record" role="listitem">
+          <div class="triage-record-heading">
+            <div>
+              <strong>{{ assessment.visitCode }}</strong>
+              <span>{{ assessmentKindLabel(assessment.kind) }} · {{ assessment.recordedAt }}</span>
+            </div>
+            <span class="triage-unclassified">Sem prioridade atribuída</span>
+          </div>
+          <p class="triage-record-reason">
+            <strong>Motivo fictício:</strong> {{ assessment.reason }}
+          </p>
+          <ul class="triage-observation-list" aria-label="Medições fictícias">
+            @for (observation of assessment.observations; track $index) {
+              <li>
+                <strong>{{ observation.label }}</strong>
+                <span>{{ observation.value }} {{ observation.unit }}</span>
+              </li>
+            }
+          </ul>
+          <small>Não é registo clínico · valores inventados para teste</small>
+        </article>
+      } @empty {
+        <div class="empty-state triage-empty-state" role="listitem">
+          <strong>Nenhuma observação nesta sessão</strong>
+          <span>Escolha uma chegada fictícia para testar a captura manual.</span>
+        </div>
+      }
+    </div>
+  </section>
+
+  <footer class="page-footer triage-page-footer">
+    <span><strong>SIG-Hospitalar</strong> · protótipo de captura · não clínico</span>
+    <span>Sem protocolo configurado, persistência ou dados reais</span>
+  </footer>
+</div>
+
+@if (isDialogOpen()) {
+  <div class="modal-backdrop" role="presentation" (click)="closeDialog()">
+    <section
+      class="arrival-dialog triage-dialog"
+      role="dialog"
+      aria-modal="true"
+      tabindex="-1"
+      aria-labelledby="triage-dialog-title"
+      (click)="$event.stopPropagation()"
+    >
+      <button
+        class="icon-button dialog-close"
+        type="button"
+        aria-label="Fechar captura de demonstração"
+        (click)="closeDialog()"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg>
+      </button>
+      <span class="dialog-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="8.5" />
+          <path d="M12 7v10M7 12h10" />
+        </svg>
+      </span>
+      <p class="eyebrow">CAPTURA SINTÉTICA · SEM CLASSIFICAÇÃO</p>
+      <h2 id="triage-dialog-title" tabindex="-1">{{ selectedVisitCode() }}</h2>
+      <p class="dialog-description">
+        Use apenas texto e valores inventados. Não registe dados pessoais ou clínicos reais.
+      </p>
+      <div class="triage-dialog-protocol" role="note">
+        Protocolo não carregado nesta versão. A aplicação não define prioridade nem sugere conduta.
+      </div>
+      <form class="triage-form" (submit)="saveAssessment($event)">
+        <label class="triage-form-field triage-reason-field">
+          <span>Motivo fictício</span>
+          <textarea
+            rows="3"
+            required
+            maxlength="240"
+            [value]="reason()"
+            (input)="updateReason($event)"
+            placeholder="Escreva um exemplo inventado, sem dados identificáveis"
+          ></textarea>
+        </label>
+        <fieldset class="triage-observation-group">
+          <legend>Observações inventadas</legend>
+          <p>
+            Rótulo, valor e unidade servem apenas para testar o formulário; não há interpretação
+            clínica.
+          </p>
+          @for (row of observationDrafts(); track row.id; let index = $index) {
+            <div class="triage-observation-draft">
+              <label class="triage-form-field">
+                <span>Parâmetro fictício</span>
+                <input
+                  type="text"
+                  required
+                  maxlength="60"
+                  autocomplete="off"
+                  [value]="row.label"
+                  (input)="updateObservation(row.id, 'label', $event)"
+                  placeholder="Rótulo de teste"
+                />
+              </label>
+              <label class="triage-form-field">
+                <span>Valor fictício</span>
+                <input
+                  type="text"
+                  required
+                  maxlength="40"
+                  autocomplete="off"
+                  [value]="row.value"
+                  (input)="updateObservation(row.id, 'value', $event)"
+                  placeholder="Valor de teste"
+                />
+              </label>
+              <label class="triage-form-field">
+                <span>Unidade fictícia</span>
+                <input
+                  type="text"
+                  required
+                  maxlength="24"
+                  autocomplete="off"
+                  [value]="row.unit"
+                  (input)="updateObservation(row.id, 'unit', $event)"
+                  placeholder="Unidade de teste"
+                />
+              </label>
+              <button
+                class="icon-button triage-remove-observation"
+                type="button"
+                [attr.aria-label]="'Remover observação fictícia ' + (index + 1)"
+                (click)="removeObservation(row.id)"
+              >
+                <span aria-hidden="true">×</span>
+              </button>
+            </div>
+          }
+          <button
+            class="text-action triage-add-observation"
+            type="button"
+            (click)="addObservation()"
+          >
+            + Adicionar observação fictícia
+          </button>
+        </fieldset>
+        @if (formError()) {
+          <p class="triage-form-error" role="alert">{{ formError() }}</p>
+        }
+        <div class="dialog-safety">
+          <span aria-hidden="true">i</span>
+          <p>Guardar mantém o exemplo apenas na memória desta página; actualizar apaga tudo.</p>
+        </div>
+        <div class="dialog-actions">
+          <button class="button-secondary" type="button" (click)="closeDialog()">Cancelar</button>
+          <button class="button-primary" type="submit">Guardar exemplo fictício</button>
+        </div>
+      </form>
+    </section>
+  </div>
+}

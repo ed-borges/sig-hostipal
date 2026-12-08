@@ -62,6 +62,8 @@ O cenário de possível duplicado aponta sempre para um candidato sintético pr�
 
 Os três diálogos da demonstração transferem o foco ao título ao abrir, mantêm Tab/Shift+Tab dentro do diálogo, fecham com Escape e devolvem o foco ao accionador. Testes de componente cobrem esses comportamentos e o axe-core verifica sem violações detectadas os estados de recepção, pacientes e os três diálogos segundo regras WCAG seleccionadas. A verificação em jsdom desactiva contraste de cor; não substitui teste em browser real, auditoria WCAG, leitor de ecrã ou validação com utilizadores.
 
+A funcionalidade isolada `TriageView` acrescenta apenas um protótipo de captura manual de motivo e observações livres (rótulo, valor e unidade); está rotulada para cenários fictícios e as reavaliações são anexadas como novas entradas. Os campos livres não bloqueiam tecnicamente a inserção de dados reais; o estado permanece em memória e desaparece ao actualizar. Embora o proponente tenha informado que existe protocolo aprovado no serviço, a referência, versão e critérios não foram fornecidos nem configurados nesta build; por isso não há classificação, prioridade, pontuação, alerta ou recomendação clínica. Não usar para registos ou decisões reais.
+
 ### 3.2 Backend Java/Spring Boot
 
 Cada módulo possui, por princípio, quatro áreas internas. O desenho final deve ser confirmado com a versão do Spring Boot e dependências escolhidas.
