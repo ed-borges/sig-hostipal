@@ -1895,6 +1895,11 @@ h2 {
   max-height: calc(100vh - 36px);
   overflow-y: auto;
 }
+.arrival-dialog h2[tabindex='-1']:focus {
+  border-radius: 2px;
+  outline: 3px solid #4aa99a80;
+  outline-offset: 4px;
+}
 .document-choice-group {
   display: grid;
   gap: 8px;

@@ -60,6 +60,8 @@ A vista Angular de pacientes é uma **demonstração de interface**, não a impl
 
 O cenário de possível duplicado aponta sempre para um candidato sintético pré-existente (`DEMO-P-002`). A interface permite fechar o aviso ou filtrar a lista pelo candidato; não executa comparação probabilística, criação de duplicado, fusão ou desfusão. A indicação de revisão humana não define quem está autorizado, como se documenta a decisão ou qual procedimento deve ser usado. Estes limites são propositais e não validam um processo cadastral local. Um fluxo de produção exige requisitos, acesso por função, audit trail, persistência, política de documentos opcionais e critérios de duplicados aprovados separadamente, além de testes de segurança e aceitação institucional.
 
+Os três diálogos da demonstração transferem o foco ao título ao abrir, mantêm Tab/Shift+Tab dentro do diálogo, fecham com Escape e devolvem o foco ao accionador. Há testes de componente para esses comportamentos; isto não equivale a uma auditoria de acessibilidade nem a testes com leitores de ecrã/utilizadores.
+
 ### 3.2 Backend Java/Spring Boot
 
 Cada módulo possui, por princípio, quatro áreas internas. O desenho final deve ser confirmado com a versão do Spring Boot e dependências escolhidas.

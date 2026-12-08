@@ -1,4 +1,4 @@
-import { Component, computed, signal } from '@angular/core';
+import { Component, ElementRef, HostListener, computed, inject, signal } from '@angular/core';
 
 type VisitStatus = 'waiting' | 'in-progress' | 'completed';
 type QueueFilter = 'all' | VisitStatus;
@@ -113,6 +113,8 @@ const INITIAL_PATIENTS: DemoPatient[] = [
   styleUrl: './app.scss',
 })
 export class App {
+  private readonly hostElement = inject<ElementRef<HTMLElement>>(ElementRef);
+
   protected readonly activeNav = signal('Visão geral');
   protected readonly activeView = signal<AppView>('overview');
   protected readonly mobileMenuOpen = signal(false);
@@ -140,6 +142,10 @@ export class App {
   private nextDemoNumber = 7;
   private nextPatientNumber = 4;
   private toastTimer?: ReturnType<typeof setTimeout>;
+  private dialogFocusTimer?: ReturnType<typeof setTimeout>;
+  private dialogTrigger: HTMLElement | null = null;
+  private readonly dialogFocusableSelector =
+    'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
   protected readonly navItems = [
     { label: 'Visão geral', icon: 'overview', enabled: true },
@@ -239,19 +245,23 @@ export class App {
 
   protected openArrivalDialog(): void {
     this.isArrivalDialogOpen.set(true);
+    this.moveFocusIntoDialog();
   }
 
   protected closeArrivalDialog(): void {
     this.isArrivalDialogOpen.set(false);
+    this.restoreDialogFocus();
   }
 
   protected openPatientDialog(): void {
     this.selectedDocumentState.set('not-presented');
     this.isPatientDialogOpen.set(true);
+    this.moveFocusIntoDialog();
   }
 
   protected closePatientDialog(): void {
     this.isPatientDialogOpen.set(false);
+    this.restoreDialogFocus();
   }
 
   protected selectDocumentState(state: DemoDocumentState): void {
@@ -275,6 +285,7 @@ export class App {
       },
     ]);
     this.isPatientDialogOpen.set(false);
+    this.restoreDialogFocus();
     this.patientSearchTerm.set('');
     this.showToast(`${code} criado apenas nesta demonstração.`);
   }
@@ -285,10 +296,63 @@ export class App {
       return;
     }
     this.isDuplicateDialogOpen.set(true);
+    this.moveFocusIntoDialog();
   }
 
   protected closeDuplicateScenario(): void {
     this.isDuplicateDialogOpen.set(false);
+    this.restoreDialogFocus();
+  }
+
+  @HostListener('document:keydown', ['$event'])
+  protected handleDialogKeydown(event: KeyboardEvent): void {
+    const dialog = this.hostElement.nativeElement.querySelector<HTMLElement>(
+      '.modal-backdrop [role="dialog"]',
+    );
+    if (!dialog) return;
+
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      event.stopPropagation();
+      if (this.isPatientDialogOpen()) {
+        this.closePatientDialog();
+      } else if (this.isDuplicateDialogOpen()) {
+        this.closeDuplicateScenario();
+      } else if (this.isArrivalDialogOpen()) {
+        this.closeArrivalDialog();
+      }
+      return;
+    }
+
+    if (event.key !== 'Tab') return;
+
+    const focusableElements = Array.from(
+      dialog.querySelectorAll<HTMLElement>(this.dialogFocusableSelector),
+    ).filter(
+      (element) =>
+        !element.closest('[hidden], [inert]') && element.getAttribute('aria-hidden') !== 'true',
+    );
+
+    if (focusableElements.length === 0) {
+      event.preventDefault();
+      dialog.focus();
+      return;
+    }
+
+    const first = focusableElements[0];
+    const last = focusableElements[focusableElements.length - 1];
+    const activeIndex = focusableElements.indexOf(document.activeElement as HTMLElement);
+
+    if (activeIndex === -1) {
+      event.preventDefault();
+      (event.shiftKey ? last : first).focus();
+    } else if (event.shiftKey && activeIndex === 0) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && activeIndex === focusableElements.length - 1) {
+      event.preventDefault();
+      first.focus();
+    }
   }
 
   protected viewDuplicateCandidate(): void {
@@ -297,6 +361,7 @@ export class App {
 
     this.patientSearchTerm.set(candidate.code);
     this.isDuplicateDialogOpen.set(false);
+    this.restoreDialogFocus();
     this.showToast(`${candidate.code} seleccionado; nenhum registo foi fundido ou criado.`);
   }
 
@@ -337,6 +402,7 @@ export class App {
     ]);
     this.addActivity('Chegada fictícia registada', code, 'arrival', arrivalTime);
     this.isArrivalDialogOpen.set(false);
+    this.restoreDialogFocus();
     this.activeFilter.set('all');
     this.searchTerm.set('');
     this.showToast(`${code} adicionado apenas a esta demonstração.`);
@@ -384,6 +450,27 @@ export class App {
 
   protected trackVisit(_index: number, visit: DemoVisit): string {
     return visit.id;
+  }
+
+  private moveFocusIntoDialog(): void {
+    this.dialogTrigger =
+      document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    if (this.dialogFocusTimer) clearTimeout(this.dialogFocusTimer);
+    this.dialogFocusTimer = setTimeout(() => {
+      this.hostElement.nativeElement
+        .querySelector<HTMLElement>('.modal-backdrop [role="dialog"] h2[tabindex="-1"]')
+        ?.focus();
+      this.dialogFocusTimer = undefined;
+    }, 0);
+  }
+
+  private restoreDialogFocus(): void {
+    if (this.dialogFocusTimer) clearTimeout(this.dialogFocusTimer);
+    this.dialogFocusTimer = setTimeout(() => {
+      if (this.dialogTrigger?.isConnected) this.dialogTrigger.focus();
+      this.dialogTrigger = null;
+      this.dialogFocusTimer = undefined;
+    }, 0);
   }
 
   private currentTime(): string {
