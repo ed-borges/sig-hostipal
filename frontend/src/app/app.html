@@ -780,6 +780,13 @@
           (assessmentSaved)="addTriageAssessment($event)"
         />
       }
+      @if (activeView() === 'encounters') {
+        <app-encounter-view
+          [visits]="encounterVisits()"
+          [notes]="encounterNotes()"
+          (noteSaved)="addEncounterNote($event)"
+        />
+      }
     </div>
   </main>
 </div>
