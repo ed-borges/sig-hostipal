@@ -1,10 +1,14 @@
 import { TestBed } from '@angular/core/testing';
+import axe from 'axe-core';
 import { App } from './app';
+import { vi } from 'vitest';
 
 describe('App prototype', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({ imports: [App] }).compileComponents();
   });
+
+  afterEach(() => vi.restoreAllMocks());
 
   it('renders the synthetic-data disclaimer and a demo queue', async () => {
     const fixture = TestBed.createComponent(App);
@@ -89,6 +93,39 @@ describe('App prototype', () => {
     expect(page.querySelector('.patient-row')?.textContent).toContain('DEMO-P-003');
   });
 
+  it('shows empty-search feedback and clears stale search after synthetic creation', async () => {
+    const fixture = TestBed.createComponent(App);
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    const page = fixture.nativeElement as HTMLElement;
+    page.querySelector<HTMLButtonElement>('button[aria-label="Pacientes"]')!.click();
+    fixture.detectChanges();
+
+    const search = page.querySelector<HTMLInputElement>('.patient-search input')!;
+    search.value = 'NO-SUCH-DEMO-CODE';
+    search.dispatchEvent(new Event('input'));
+    fixture.detectChanges();
+    expect(page.querySelectorAll('.patient-row')).toHaveLength(0);
+    expect(page.querySelector('.patient-empty-state')?.textContent).toContain(
+      'Nenhum código encontrado',
+    );
+
+    search.value = 'DEMO-P-001';
+    search.dispatchEvent(new Event('input'));
+    fixture.detectChanges();
+    expect(page.querySelectorAll('.patient-row')).toHaveLength(1);
+
+    page.querySelector<HTMLButtonElement>('.patient-page-heading .button-primary')!.click();
+    fixture.detectChanges();
+    page.querySelector<HTMLButtonElement>('.dialog-actions .button-primary')!.click();
+    fixture.detectChanges();
+
+    expect(page.querySelector<HTMLInputElement>('.patient-search input')?.value).toBe('');
+    expect(page.querySelectorAll('.patient-row')).toHaveLength(4);
+    expect(page.querySelector('.patient-row:last-child')?.textContent).toContain('DEMO-P-004');
+  });
+
   it('creates a provisional synthetic record in memory without requiring a civil document', async () => {
     const fixture = TestBed.createComponent(App);
     await fixture.whenStable();
@@ -150,6 +187,57 @@ describe('App prototype', () => {
     expect(page.querySelector('.patient-row:last-child')?.textContent).toContain(
       'Cadastro sintético',
     );
+  });
+
+  it('has no axe accessibility violations on demo views and dialogs', async () => {
+    const fixture = TestBed.createComponent(App);
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    const page = fixture.nativeElement as HTMLElement;
+    const canvasContextSpy = vi.spyOn(HTMLCanvasElement.prototype, 'getContext');
+    canvasContextSpy.mockImplementation(() => null);
+    const violations: string[] = [];
+    const checkAccessibility = async (state: string) => {
+      const result = await axe.run(page, {
+        runOnly: {
+          type: 'tag',
+          values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'],
+        },
+        rules: {
+          // jsdom has no browser layout/canvas; contrast needs a real-browser audit.
+          'color-contrast': { enabled: false },
+        },
+      });
+      violations.push(
+        ...result.violations.map(
+          (violation) =>
+            `${state}: ${violation.id} (${violation.nodes.map((node) => node.target.join(' ')).join(', ')})`,
+        ),
+      );
+    };
+
+    await checkAccessibility('overview');
+    page.querySelector<HTMLButtonElement>('.page-heading .button-primary')!.click();
+    fixture.detectChanges();
+    await checkAccessibility('arrival dialog');
+    page.querySelector<HTMLButtonElement>('.arrival-dialog .dialog-close')!.click();
+    fixture.detectChanges();
+
+    page.querySelector<HTMLButtonElement>('button[aria-label="Pacientes"]')!.click();
+    fixture.detectChanges();
+    await checkAccessibility('patients');
+    page.querySelector<HTMLButtonElement>('.patient-page-heading .button-primary')!.click();
+    fixture.detectChanges();
+    await checkAccessibility('patient creation dialog');
+    page.querySelector<HTMLButtonElement>('.patient-dialog .dialog-close')!.click();
+    fixture.detectChanges();
+
+    page.querySelector<HTMLButtonElement>('.patient-scenario-button')!.click();
+    fixture.detectChanges();
+    await checkAccessibility('possible duplicate dialog');
+
+    expect(violations).toEqual([]);
   });
 
   it('moves dialog focus, traps Tab navigation, and restores focus after Escape', async () => {
