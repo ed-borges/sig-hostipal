@@ -36,6 +36,7 @@ Baseline provisório de desenvolvimento (não aprovado para produção): Java 21
 
 - `frontend/`: protótipo Angular de painel/fila e vista de cadastro sintético, com códigos fictícios, revisão demonstrativa de possível duplicado sem fusão e estado apenas em memória. Veja [instruções de execução](frontend/README.md).
 - `backend/`: esqueleto Spring Boot; só permite endpoints de saúde técnica e nega as restantes rotas. Veja [instruções do backend](backend/README.md).
+- CI executa build/testes Angular, auditoria npm de vulnerabilidades moderadas ou superiores e verificação Spring Boot.
 - Não existe ainda autenticação OIDC, persistência, migração de dados, fluxo clínico, módulo financeiro ou integração externa. Não usar em atendimento real.
 
 ## Princípio de produto

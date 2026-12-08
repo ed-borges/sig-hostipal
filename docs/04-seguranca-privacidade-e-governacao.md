@@ -114,6 +114,7 @@ Evento de auditoria pode conter: `event_id`, instante UTC, actor/sujeito, funç�
 - Segregar rede de usuários, servidores, DB, gestão/backup e convidados quando possível; DB/IdP não expostos publicamente; portas mínimas.
 - Acesso administrativo remoto por canal aprovado, MFA, janela/justificativa e auditoria. Não usar contas pessoais compartilhadas nem túnel improvisado.
 - Registo de activos, versão de SO/runtime, janela de actualização, inventário de dependências e plano de resposta a vulnerabilidade.
+- No esqueleto actual, só `GET /api/v1/platform/health` e `GET /actuator/health` são públicos; rotas não implementadas e endpoints Actuator não expostos são negados por omissão. Testes de integração de CI cobrem verbos/caminhos não permitidos. Isto é apenas uma baseline fechada: ainda não implementa identidade, autorização por função/objecto ou auditoria de negócio.
 - Continuidade inclui quadro, rádio/telefone ou papel de contingência definido pela instituição e posterior reconciliação assinada.
 
 ## 10. Incidentes e governança
