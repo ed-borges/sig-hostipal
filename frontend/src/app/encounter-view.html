@@ -1,0 +1,135 @@
+<div class="encounter-view">
+  <section class="page-heading" aria-labelledby="encounter-page-title">
+    <div>
+      <p class="eyebrow">CONSULTAS · DEMONSTRAÇÃO</p>
+      <h1 id="encounter-page-title">Rascunhos de consulta</h1>
+      <p class="page-subtitle">
+        Área experimental para registar texto fictício sem fechar um encontro clínico.
+      </p>
+    </div>
+  </section>
+
+  <section class="encounter-warning" role="note" aria-labelledby="encounter-warning-title">
+    <span class="warning-mark" aria-hidden="true">!</span>
+    <div>
+      <strong id="encounter-warning-title"
+        >Sandbox — não usar com pacientes nem dados reais.</strong
+      >
+      <p>
+        O texto livre não bloqueia tecnicamente informação real. As notas ficam só na memória desta
+        página e desaparecem ao actualizar.
+      </p>
+    </div>
+  </section>
+
+  <section class="encounter-limit-card" aria-labelledby="encounter-limit-title">
+    <span class="eyebrow">LIMITES DO PROTÓTIPO</span>
+    <h2 id="encounter-limit-title">Rascunho local, sem decisão clínica</h2>
+    <p>
+      Não há modelo de nota aprovado/configurado, diagnóstico, plano terapêutico, prescrição,
+      assinatura ou finalização. Nada é enviado para a API.
+    </p>
+  </section>
+
+  <section class="panel encounter-visits-panel" aria-labelledby="encounter-visits-title">
+    <div class="panel-heading">
+      <div>
+        <p class="eyebrow">CÓDIGOS FICTÍCIOS</p>
+        <h2 id="encounter-visits-title">Cenários em atendimento</h2>
+      </div>
+      <span class="count-label">{{ visits.length }} cenário(s)</span>
+    </div>
+    <div class="encounter-visit-list" role="list" aria-label="Encontros de demonstração">
+      @for (visit of visits; track visit.id) {
+        <div class="encounter-visit-row" role="listitem">
+          <div class="encounter-visit-copy">
+            <strong>{{ visit.code }}</strong>
+            <span>{{ visit.service }} · chegada {{ visit.arrivalTime }}</span>
+          </div>
+          <span class="visit-status">Em atendimento · demonstração</span>
+          <span class="note-count">{{ noteCountForVisit(visit.code) }} rascunho(s)</span>
+          <button
+            class="button-secondary"
+            type="button"
+            [attr.aria-label]="'Abrir rascunho para ' + visit.code"
+            (click)="openEditor(visit.code)"
+          >
+            Novo rascunho
+          </button>
+        </div>
+      } @empty {
+        <div class="encounter-empty-state" role="listitem">
+          <strong>Sem cenários sintéticos disponíveis</strong>
+          <span>Use uma chegada de demonstração em atendimento para testar a área.</span>
+        </div>
+      }
+    </div>
+  </section>
+
+  @if (selectedVisitCode()) {
+    <section class="panel encounter-editor" aria-labelledby="encounter-editor-title">
+      <div class="panel-heading">
+        <div>
+          <p class="eyebrow">NOVO RASCUNHO · NÃO ASSINADO</p>
+          <h2 id="encounter-editor-title">{{ selectedVisitCode() }}</h2>
+        </div>
+        <span class="draft-badge">Rascunho local</span>
+      </div>
+      <form class="encounter-form" (submit)="saveDraft($event)">
+        <label class="note-field">
+          <span>Texto fictício da nota</span>
+          <textarea
+            required
+            maxlength="2000"
+            rows="7"
+            [value]="draftText()"
+            (input)="updateDraft($event)"
+            placeholder="Escreva apenas um exemplo inventado. Não inclua nomes, contactos ou informação clínica real."
+          ></textarea>
+        </label>
+        @if (formError()) {
+          <p class="form-error" role="alert">{{ formError() }}</p>
+        }
+        <div class="editor-actions">
+          <button class="button-secondary" type="button" (click)="closeEditor()">Cancelar</button>
+          <button class="button-primary" type="submit">Guardar rascunho fictício</button>
+        </div>
+      </form>
+    </section>
+  }
+
+  <section class="panel encounter-history-panel" aria-labelledby="encounter-history-title">
+    <div class="panel-heading">
+      <div>
+        <p class="eyebrow">ESTADO DESTA SESSÃO</p>
+        <h2 id="encounter-history-title">Notas de demonstração</h2>
+      </div>
+      <span class="count-label">{{ notes.length }} entrada(s)</span>
+    </div>
+    <div class="encounter-note-list" role="list" aria-label="Rascunhos de nota sintéticos">
+      @for (note of notes; track trackNote($index, note)) {
+        <article class="encounter-note" role="listitem">
+          <div class="note-heading">
+            <div>
+              <strong>{{ note.visitCode }}</strong>
+              <span>{{ note.createdAt }} · rascunho de demonstração</span>
+            </div>
+            <span class="draft-badge">Não assinado</span>
+          </div>
+          <p class="note-content">{{ note.text }}</p>
+          <small>Texto fictício · sem validade clínica · não persistido</small>
+        </article>
+      } @empty {
+        <div class="encounter-empty-state" role="listitem">
+          <strong>Nenhum rascunho nesta sessão</strong>
+          <span>Abra um cenário para testar a captura local.</span>
+        </div>
+      }
+    </div>
+  </section>
+
+  <footer class="encounter-footer">
+    <span><strong>SIG-Hospitalar</strong> · protótipo de notas · não clínico</span>
+    <span>Sem autenticação, persistência ou uso real</span>
+  </footer>
+</div>

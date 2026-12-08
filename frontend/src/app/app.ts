@@ -1,4 +1,6 @@
 import { Component, ElementRef, HostListener, computed, inject, signal } from '@angular/core';
+import type { DemoEncounterNote, NewDemoEncounterNote } from './encounter.models';
+import { EncounterView } from './encounter-view';
 import type { DemoTriageAssessment, NewDemoTriageAssessment, TriageVisit } from './triage.models';
 import { TriageView } from './triage-view';
 
@@ -7,7 +9,7 @@ type QueueFilter = 'all' | VisitStatus;
 type VisitSource = 'Marcação' | 'Espontâneo';
 type DemoDocumentState = 'not-presented' | 'synthetic-bi' | 'synthetic-passport';
 type DemoRegistrationStatus = 'provisional' | 'synthetic';
-type AppView = 'overview' | 'patients' | 'triage';
+type AppView = 'overview' | 'patients' | 'triage' | 'encounters';
 
 interface DemoVisit extends TriageVisit {
   source: VisitSource;
@@ -108,7 +110,7 @@ const INITIAL_PATIENTS: DemoPatient[] = [
   selector: 'app-root',
   templateUrl: './app.html',
   styleUrl: './app.scss',
-  imports: [TriageView],
+  imports: [EncounterView, TriageView],
 })
 export class App {
   private readonly hostElement = inject<ElementRef<HTMLElement>>(ElementRef);
@@ -122,6 +124,7 @@ export class App {
   protected readonly visits = signal<DemoVisit[]>(INITIAL_VISITS);
   protected readonly patients = signal<DemoPatient[]>(INITIAL_PATIENTS);
   protected readonly triageAssessments = signal<DemoTriageAssessment[]>([]);
+  protected readonly encounterNotes = signal<DemoEncounterNote[]>([]);
   protected readonly activity = signal<DemoActivity[]>([
     { id: 1, time: '08:46', message: 'Chegada registada', code: 'DEMO-006', kind: 'arrival' },
     { id: 2, time: '08:38', message: 'Atendimento iniciado', code: 'DEMO-005', kind: 'called' },
@@ -141,6 +144,7 @@ export class App {
   private nextDemoNumber = 7;
   private nextPatientNumber = 4;
   private nextTriageNumber = 1;
+  private nextEncounterNoteNumber = 1;
   private toastTimer?: ReturnType<typeof setTimeout>;
   private dialogFocusTimer?: ReturnType<typeof setTimeout>;
   private dialogTrigger: HTMLElement | null = null;
@@ -153,7 +157,7 @@ export class App {
     { label: 'Triagem', icon: 'triage', enabled: true },
     { label: 'Agenda', icon: 'calendar', enabled: false },
     { label: 'Pacientes', icon: 'patient', enabled: true },
-    { label: 'Consultas', icon: 'consultation', enabled: false },
+    { label: 'Consultas', icon: 'consultation', enabled: true },
   ];
 
   protected readonly moduleItems = [
@@ -185,6 +189,18 @@ export class App {
   protected readonly triageVisits = computed(() =>
     this.visits().filter((visit) => visit.status !== 'completed'),
   );
+  protected readonly encounterVisits = computed(() =>
+    this.visits().filter((visit) => visit.status === 'in-progress'),
+  );
+
+  protected addEncounterNote(note: NewDemoEncounterNote): void {
+    const number = this.nextEncounterNoteNumber++;
+    this.encounterNotes.update((current) => [
+      { id: `encounter-note-demo-${number}`, ...note },
+      ...current,
+    ]);
+    this.showToast('Rascunho fictício guardado apenas nesta sessão; não foi assinado.');
+  }
 
   protected addTriageAssessment(assessment: NewDemoTriageAssessment): void {
     const number = this.nextTriageNumber++;
@@ -239,6 +255,10 @@ export class App {
     }
     if (label === 'Triagem') {
       this.activeView.set('triage');
+      return;
+    }
+    if (label === 'Consultas') {
+      this.activeView.set('encounters');
       return;
     }
 

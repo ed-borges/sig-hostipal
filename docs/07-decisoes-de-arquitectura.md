@@ -92,6 +92,15 @@ As decisões abaixo são **propostas v0.1**, não compromissos imutáveis. Cada 
 - **Consequências:** A demonstração é reiniciada ao actualizar a página e não oferece trilho de auditoria, autorização real, detecção de duplicados ou fluxo de resolução. Não é cadastro clínico nem valida política sobre BI/passaporte ou revisão humana. O domínio de produção exige decisão própria sobre minimização, unicidade, pesquisa, permissões, auditoria, revisão/curadoria, reversibilidade, retenção e aceitação local.
 - **Critério de mudança:** Qualquer pedido para aceitar dados reais, persistir identidades, automatizar comparação/fusão ou usar esta interface num atendimento requer revisão de segurança/privacidade, requisitos aprovados e um novo gate P1/P2 antes da alteração.
 
+## ADR-014 — Limitar Consultas a rascunhos de demonstração não clínicos
+
+- **Data:** 2026-12-07.
+- **Estado:** Aceite apenas como limite da demonstração; modelo e arquitectura de notas clínicas pendentes.
+- **Contexto:** O módulo Consultas é o próximo fluxo de interface, mas não foi fornecido um modelo de nota aprovado nem informação suficiente para implementar autoria, assinatura, finalização, auditoria ou persistência. Os campos de texto livre não conseguem garantir que só recebam conteúdo fictício.
+- **Decisão:** Expor apenas encontros com códigos sintéticos cujo estado de demonstração é `in-progress`. Permitir acrescentar texto livre como rascunho local não assinado, ligado ao código, guardado em memória e perdido ao actualizar. Não inventar campos/modelos clínicos ou activar diagnóstico, plano terapêutico, prescrição, assinatura ou finalização. Não ligar a API, persistência ou dados reais; avisar que o campo livre não bloqueia informação real.
+- **Consequências:** A vista serve apenas para experimentar navegação e captura de texto fictício; não satisfaz FR-ENC-01 nem FR-CLI-01/02, não é registo clínico e não deve ser usada com pacientes. A implementação de produção exige requisitos e modelo aprovados, permissões, autoria, versionamento, assinatura/finalização, adendas, auditoria, retenção, segurança, integração e aceitação institucional definidos por responsáveis competentes.
+- **Critério de mudança:** Qualquer pedido para aceitar dados reais, persistir notas, enviar dados à API, finalizar/assinar conteúdo ou usar esta interface em atendimento requer decisão/revisão clínica, institucional, legal e de segurança e gate P1/P2 antes da alteração.
+
 ## Modelo para novas decisões
 
 Para cada decisão futura, registar: ID/título, data, responsável, estado, contexto, opções consideradas, decisão, consequências positivas/negativas, requisitos de segurança/privacidade, plano de migração, testes de aceitação e ligações a decisões relacionadas.

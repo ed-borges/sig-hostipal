@@ -278,6 +278,112 @@ describe('App prototype', () => {
     expect(newPage.querySelectorAll('.triage-record')).toHaveLength(0);
   });
 
+  it('opens the consultation sandbox with only active synthetic encounters', async () => {
+    const fixture = TestBed.createComponent(App);
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    const page = fixture.nativeElement as HTMLElement;
+    page.querySelector<HTMLButtonElement>('button[aria-label="Consultas"]')!.click();
+    fixture.detectChanges();
+
+    expect(page.textContent).toContain('Rascunhos de consulta');
+    expect(page.textContent).toContain('não usar com pacientes');
+    expect(page.textContent).toContain('Não há modelo de nota aprovado/configurado');
+    expect(page.querySelectorAll('.encounter-visit-row')).toHaveLength(2);
+    expect(page.textContent).toContain('DEMO-002');
+    expect(page.textContent).toContain('DEMO-005');
+    expect(page.querySelector('.encounter-visits-panel')?.textContent).not.toContain('DEMO-001');
+  });
+
+  it('stores consultation notes only as unsigned local drafts and appends new drafts', async () => {
+    const fixture = TestBed.createComponent(App);
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    const page = fixture.nativeElement as HTMLElement;
+    page.querySelector<HTMLButtonElement>('button[aria-label="Consultas"]')!.click();
+    fixture.detectChanges();
+
+    const openEditor = () =>
+      page
+        .querySelector<HTMLButtonElement>('button[aria-label="Abrir rascunho para DEMO-002"]')!
+        .click();
+    const submitDraft = (text: string) => {
+      const editor = page.querySelector<HTMLElement>('.encounter-editor')!;
+      const textarea = editor.querySelector<HTMLTextAreaElement>('textarea')!;
+      textarea.value = text;
+      textarea.dispatchEvent(new Event('input', { bubbles: true }));
+      editor
+        .querySelector<HTMLFormElement>('form')!
+        .dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
+      fixture.detectChanges();
+    };
+
+    openEditor();
+    fixture.detectChanges();
+    const editor = page.querySelector<HTMLElement>('.encounter-editor')!;
+    editor
+      .querySelector<HTMLFormElement>('form')!
+      .dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
+    fixture.detectChanges();
+    expect(page.querySelector('.encounter-editor .form-error')?.textContent).toContain(
+      'escreva uma nota fictícia',
+    );
+    expect(page.querySelectorAll('.encounter-note')).toHaveLength(0);
+
+    submitDraft('Nota inicial totalmente fictícia.');
+    expect(page.querySelectorAll('.encounter-note')).toHaveLength(1);
+    expect(page.querySelector('.encounter-note')?.textContent).toContain('Não assinado');
+    expect(page.querySelector('.encounter-note')?.textContent).toContain(
+      'Nota inicial totalmente fictícia.',
+    );
+
+    openEditor();
+    fixture.detectChanges();
+    submitDraft('Segundo rascunho inventado; o anterior permanece.');
+    expect(page.querySelectorAll('.encounter-note')).toHaveLength(2);
+    expect(page.textContent).toContain('Nota inicial totalmente fictícia.');
+    expect(page.textContent).toContain('Segundo rascunho inventado');
+    expect(page.textContent).not.toContain('Assinar nota');
+
+    const newFixture = TestBed.createComponent(App);
+    await newFixture.whenStable();
+    newFixture.detectChanges();
+    const newPage = newFixture.nativeElement as HTMLElement;
+    newPage.querySelector<HTMLButtonElement>('button[aria-label="Consultas"]')!.click();
+    newFixture.detectChanges();
+    expect(newPage.querySelectorAll('.encounter-note')).toHaveLength(0);
+  });
+
+  it('moves focus into the consultation editor and restores it after cancellation', async () => {
+    const fixture = TestBed.createComponent(App);
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    const page = fixture.nativeElement as HTMLElement;
+    page.querySelector<HTMLButtonElement>('button[aria-label="Consultas"]')!.click();
+    fixture.detectChanges();
+    const trigger = page.querySelector<HTMLButtonElement>(
+      'button[aria-label="Abrir rascunho para DEMO-002"]',
+    )!;
+    trigger.focus();
+    trigger.click();
+    fixture.detectChanges();
+    await new Promise((resolve) => setTimeout(resolve, 0));
+
+    const textarea = page.querySelector<HTMLTextAreaElement>('.encounter-editor textarea');
+    expect(textarea).not.toBeNull();
+    expect(document.activeElement).toBe(textarea);
+
+    page.querySelector<HTMLButtonElement>('.encounter-editor button[type="button"]')!.click();
+    fixture.detectChanges();
+    await new Promise((resolve) => setTimeout(resolve, 0));
+
+    expect(page.querySelector('.encounter-editor')).toBeNull();
+    expect(document.activeElement).toBe(trigger);
+  });
+
   it('has no axe accessibility violations on demo views and dialogs', async () => {
     const fixture = TestBed.createComponent(App);
     await fixture.whenStable();
@@ -338,6 +444,21 @@ describe('App prototype', () => {
       .click();
     fixture.detectChanges();
     await checkAccessibility('triage capture dialog');
+    page
+      .querySelector<HTMLButtonElement>(
+        '.triage-dialog [aria-label="Fechar captura de demonstração"]',
+      )!
+      .click();
+    fixture.detectChanges();
+
+    page.querySelector<HTMLButtonElement>('button[aria-label="Consultas"]')!.click();
+    fixture.detectChanges();
+    await checkAccessibility('consultation view');
+    page
+      .querySelector<HTMLButtonElement>('button[aria-label="Abrir rascunho para DEMO-002"]')!
+      .click();
+    fixture.detectChanges();
+    await checkAccessibility('consultation draft editor');
 
     expect(violations).toEqual([]);
   });
