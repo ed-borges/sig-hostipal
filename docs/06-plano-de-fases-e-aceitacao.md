@@ -113,6 +113,7 @@ Replicar por unidade de forma controlada, com configuração, formação, conect
 | Integração | Spring + PostgreSQL + migrações | Concorrência de stock/camas/agendas; atomicidade; filtros de instituição. |
 | Contrato API | OpenAPI e permissões | DTOs, erros, versões, idempotência, acesso negado e paginação. |
 | UI ponta a ponta | Tarefa real por perfil | Recepção até consulta; pedido até resultado; prescrição até dispensa; caixa/fecho. |
+| Acessibilidade automatizada (componente) | Regras axe-core seleccionadas na árvore DOM/ARIA | Scan jsdom dos ecrãs e diálogos da demonstração; contraste não é verificável neste ambiente. Completar com browser real, teclado, leitores de ecrã e utilizadores representativos antes de alegar conformidade. |
 | Segurança | Abuso e isolamento | IDOR, enumeração de paciente, escalada de privilégios, CSRF, sessão, exportações e anexos. |
 | Desempenho | Volume medido | Pesquisas comuns, concorrência em pico, relatórios e fila de integrações. |
 | Operação | Ambiente e recuperação | WAN desligada, reinício, falha de disco, backup, restauro e contingência em papel. |

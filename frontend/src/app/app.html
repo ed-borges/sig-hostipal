@@ -54,6 +54,12 @@
                   />
                 </svg>
               }
+              @case ('triage') {
+                <svg viewBox="0 0 24 24">
+                  <circle cx="12" cy="12" r="8.5" />
+                  <path d="M12 7v10M7 12h10" />
+                </svg>
+              }
               @case ('calendar') {
                 <svg viewBox="0 0 24 24">
                   <rect x="3.5" y="5" width="17" height="15.5" rx="2" />
@@ -202,7 +208,7 @@
       <section
         class="page-heading"
         aria-labelledby="page-title"
-        [hidden]="activeView() === 'patients'"
+        [hidden]="activeView() !== 'overview'"
       >
         <div>
           <p class="eyebrow">{{ todayLabel }}</p>
@@ -218,7 +224,7 @@
       <section
         class="stats-grid"
         aria-label="Resumo da demonstração"
-        [hidden]="activeView() === 'patients'"
+        [hidden]="activeView() !== 'overview'"
       >
         <article class="stat-card">
           <div class="stat-topline">
@@ -292,7 +298,7 @@
       <section
         class="content-grid"
         aria-label="Operação de demonstração"
-        [hidden]="activeView() === 'patients'"
+        [hidden]="activeView() !== 'overview'"
       >
         <article class="panel queue-panel" id="queue" aria-labelledby="queue-title">
           <div class="panel-heading queue-heading">
@@ -543,7 +549,7 @@
         </div>
       </section>
 
-      <footer class="page-footer" [hidden]="activeView() === 'patients'">
+      <footer class="page-footer" [hidden]="activeView() !== 'overview'">
         <span
           ><strong>SIG-Hospitalar</strong> · protótipo de produto · fase de descoberta e
           desenho</span
@@ -765,6 +771,14 @@
           >
           <span>Sem ligação a sistemas, armazenamento ou dados reais</span>
         </footer>
+      }
+
+      @if (activeView() === 'triage') {
+        <app-triage-view
+          [visits]="triageVisits()"
+          [assessments]="triageAssessments()"
+          (assessmentSaved)="addTriageAssessment($event)"
+        />
       }
     </div>
   </main>

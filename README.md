@@ -2,7 +2,7 @@
 
 Sistema Integrado de Gestão Hospitalar pensado para a realidade operacional de Angola: desde uma clínica pequena até uma instituição com várias unidades, especialidades e serviços.
 
-> **Estado:** descoberta, desenho e primeira fatia de desenvolvimento. Há um protótipo Angular de recepção/fila e uma vista de cadastro sintético com códigos fictícios; ambos mantêm o estado apenas em memória. A API Spring Boot limita-se a saúde técnica. Não há cadastro clínico funcional, persistência, dados reais nem hospital-piloto. Foram registadas sete entrevistas presenciais semiestruturadas, uma por função, com consentimento verbal para uso anónimo no desenho e sem dados de pacientes; a confiança é baixa por função e continuam lacunas de cobertura. A CubaMedi foi indicada como possível destino de uma demonstração futura, não como parceira ou piloto. Os arquétipos são hipóteses de desenho, não classificação oficial nem afirmação de conformidade.
+> **Estado:** descoberta, desenho e primeira fatia de desenvolvimento. O protótipo Angular inclui recepção/fila, cadastro sintético e uma área de captura manual de observações para demonstração, rotulada para cenários fictícios e mantida em memória. Os campos livres não bloqueiam tecnicamente valores reais. A área de triagem não carrega protocolo, não classifica prioridade, não recomenda conduta e não deve ser usada com pacientes. A API Spring Boot limita-se a saúde técnica. Não há fluxo clínico operacional, persistência clínica, dados reais nem hospital-piloto. Foram registadas sete entrevistas presenciais semiestruturadas, uma por função, com consentimento verbal para uso anónimo no desenho e sem dados de pacientes; a confiança é baixa por função e continuam lacunas de cobertura. A CubaMedi foi indicada como possível destino de uma demonstração futura, não como parceira ou piloto. Os arquétipos são hipóteses de desenho, não classificação oficial nem afirmação de conformidade.
 
 ## Direcção técnica proposta
 
@@ -34,10 +34,10 @@ Baseline provisório de desenvolvimento (não aprovado para produção): Java 21
 
 ## Código — primeira fatia
 
-- `frontend/`: protótipo Angular de painel/fila e vista de cadastro sintético, com códigos fictícios, revisão demonstrativa de possível duplicado sem fusão e estado apenas em memória. Veja [instruções de execução](frontend/README.md).
+- `frontend/`: protótipo Angular de painel/fila, cadastro sintético e captura manual de observações de triagem para cenários fictícios; sem protocolo carregado ou classificação clínica, com estado apenas em memória. Veja [instruções de execução](frontend/README.md).
 - `backend/`: esqueleto Spring Boot; só permite endpoints de saúde técnica e nega as restantes rotas. Veja [instruções do backend](backend/README.md).
 - CI executa build/testes Angular, auditoria npm de vulnerabilidades moderadas ou superiores e verificação Spring Boot.
-- Não existe ainda autenticação OIDC, persistência, migração de dados, fluxo clínico, módulo financeiro ou integração externa. Não usar em atendimento real.
+- Não existe ainda autenticação OIDC, persistência, migração de dados, fluxo clínico operacional, módulo financeiro ou integração externa. Não usar em atendimento real.
 
 ## Princípio de produto
 

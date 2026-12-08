@@ -1,10 +1,14 @@
 import { TestBed } from '@angular/core/testing';
+import axe from 'axe-core';
 import { App } from './app';
+import { vi } from 'vitest';
 
 describe('App prototype', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({ imports: [App] }).compileComponents();
   });
+
+  afterEach(() => vi.restoreAllMocks());
 
   it('renders the synthetic-data disclaimer and a demo queue', async () => {
     const fixture = TestBed.createComponent(App);
@@ -89,6 +93,39 @@ describe('App prototype', () => {
     expect(page.querySelector('.patient-row')?.textContent).toContain('DEMO-P-003');
   });
 
+  it('shows empty-search feedback and clears stale search after synthetic creation', async () => {
+    const fixture = TestBed.createComponent(App);
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    const page = fixture.nativeElement as HTMLElement;
+    page.querySelector<HTMLButtonElement>('button[aria-label="Pacientes"]')!.click();
+    fixture.detectChanges();
+
+    const search = page.querySelector<HTMLInputElement>('.patient-search input')!;
+    search.value = 'NO-SUCH-DEMO-CODE';
+    search.dispatchEvent(new Event('input'));
+    fixture.detectChanges();
+    expect(page.querySelectorAll('.patient-row')).toHaveLength(0);
+    expect(page.querySelector('.patient-empty-state')?.textContent).toContain(
+      'Nenhum código encontrado',
+    );
+
+    search.value = 'DEMO-P-001';
+    search.dispatchEvent(new Event('input'));
+    fixture.detectChanges();
+    expect(page.querySelectorAll('.patient-row')).toHaveLength(1);
+
+    page.querySelector<HTMLButtonElement>('.patient-page-heading .button-primary')!.click();
+    fixture.detectChanges();
+    page.querySelector<HTMLButtonElement>('.dialog-actions .button-primary')!.click();
+    fixture.detectChanges();
+
+    expect(page.querySelector<HTMLInputElement>('.patient-search input')?.value).toBe('');
+    expect(page.querySelectorAll('.patient-row')).toHaveLength(4);
+    expect(page.querySelector('.patient-row:last-child')?.textContent).toContain('DEMO-P-004');
+  });
+
   it('creates a provisional synthetic record in memory without requiring a civil document', async () => {
     const fixture = TestBed.createComponent(App);
     await fixture.whenStable();
@@ -150,6 +187,159 @@ describe('App prototype', () => {
     expect(page.querySelector('.patient-row:last-child')?.textContent).toContain(
       'Cadastro sintético',
     );
+  });
+
+  it('opens the synthetic triage capture without protocol classification', async () => {
+    const fixture = TestBed.createComponent(App);
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    const page = fixture.nativeElement as HTMLElement;
+    page.querySelector<HTMLButtonElement>('button[aria-label="Triagem"]')!.click();
+    fixture.detectChanges();
+
+    expect(page.textContent).toContain('Sandbox com dados fictícios');
+    expect(page.textContent).toContain('Referência do protocolo não carregada');
+    expect(page.textContent).toContain('Não classifica prioridade nem recomenda condutas');
+    expect(page.querySelectorAll('.triage-visit-row')).toHaveLength(5);
+    expect(page.textContent).not.toContain('Prioridade crítica');
+  });
+
+  it('stores synthetic observations in memory and appends reassessments', async () => {
+    const fixture = TestBed.createComponent(App);
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    const page = fixture.nativeElement as HTMLElement;
+    page.querySelector<HTMLButtonElement>('button[aria-label="Triagem"]')!.click();
+    fixture.detectChanges();
+
+    const openCapture = () =>
+      page
+        .querySelector<HTMLButtonElement>(
+          'button[aria-label="Adicionar observação fictícia para DEMO-001"]',
+        )!
+        .click();
+    const fillCapture = (reasonText: string, prefix: string) => {
+      const dialog = page.querySelector<HTMLElement>('.triage-dialog')!;
+      const reason = dialog.querySelector<HTMLTextAreaElement>('textarea')!;
+      reason.value = reasonText;
+      reason.dispatchEvent(new Event('input', { bubbles: true }));
+      const [label, value, unit] = Array.from(
+        dialog.querySelectorAll<HTMLInputElement>('input[type="text"]'),
+      );
+      for (const [input, text] of [
+        [label, `${prefix} fictício`],
+        [value, '123'],
+        [unit, 'unidade-demo'],
+      ] as const) {
+        input.value = text;
+        input.dispatchEvent(new Event('input', { bubbles: true }));
+      }
+      dialog
+        .querySelector<HTMLFormElement>('form')!
+        .dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
+      fixture.detectChanges();
+    };
+
+    openCapture();
+    fixture.detectChanges();
+    const dialog = page.querySelector<HTMLElement>('.triage-dialog')!;
+    dialog.querySelector<HTMLTextAreaElement>('textarea')!.value = 'Motivo de teste fictício';
+    dialog
+      .querySelector<HTMLTextAreaElement>('textarea')!
+      .dispatchEvent(new Event('input', { bubbles: true }));
+    dialog
+      .querySelector<HTMLFormElement>('form')!
+      .dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
+    fixture.detectChanges();
+    expect(page.querySelector('.triage-form-error')?.textContent).toContain('Preencha o motivo');
+    expect(page.querySelectorAll('.triage-record')).toHaveLength(0);
+
+    fillCapture('Motivo inicial inventado', 'Parâmetro A');
+    expect(page.querySelectorAll('.triage-record')).toHaveLength(1);
+    expect(page.querySelector('.triage-record')?.textContent).toContain('Avaliação inicial demo');
+    expect(page.querySelector('.triage-record')?.textContent).toContain('Sem prioridade atribuída');
+
+    openCapture();
+    fixture.detectChanges();
+    fillCapture('Motivo de reavaliação inventado', 'Parâmetro B');
+    expect(page.querySelectorAll('.triage-record')).toHaveLength(2);
+    expect(page.textContent).toContain('Reavaliação demo');
+    expect(page.textContent).toContain('Motivo inicial inventado');
+    expect(page.textContent).toContain('Motivo de reavaliação inventado');
+
+    const newFixture = TestBed.createComponent(App);
+    await newFixture.whenStable();
+    newFixture.detectChanges();
+    const newPage = newFixture.nativeElement as HTMLElement;
+    newPage.querySelector<HTMLButtonElement>('button[aria-label="Triagem"]')!.click();
+    newFixture.detectChanges();
+    expect(newPage.querySelectorAll('.triage-record')).toHaveLength(0);
+  });
+
+  it('has no axe accessibility violations on demo views and dialogs', async () => {
+    const fixture = TestBed.createComponent(App);
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    const page = fixture.nativeElement as HTMLElement;
+    const canvasContextSpy = vi.spyOn(HTMLCanvasElement.prototype, 'getContext');
+    canvasContextSpy.mockImplementation(() => null);
+    const violations: string[] = [];
+    const checkAccessibility = async (state: string) => {
+      const result = await axe.run(page, {
+        runOnly: {
+          type: 'tag',
+          values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'],
+        },
+        rules: {
+          // jsdom has no browser layout/canvas; contrast needs a real-browser audit.
+          'color-contrast': { enabled: false },
+        },
+      });
+      violations.push(
+        ...result.violations.map(
+          (violation) =>
+            `${state}: ${violation.id} (${violation.nodes.map((node) => node.target.join(' ')).join(', ')})`,
+        ),
+      );
+    };
+
+    await checkAccessibility('overview');
+    page.querySelector<HTMLButtonElement>('.page-heading .button-primary')!.click();
+    fixture.detectChanges();
+    await checkAccessibility('arrival dialog');
+    page.querySelector<HTMLButtonElement>('.arrival-dialog .dialog-close')!.click();
+    fixture.detectChanges();
+
+    page.querySelector<HTMLButtonElement>('button[aria-label="Pacientes"]')!.click();
+    fixture.detectChanges();
+    await checkAccessibility('patients');
+    page.querySelector<HTMLButtonElement>('.patient-page-heading .button-primary')!.click();
+    fixture.detectChanges();
+    await checkAccessibility('patient creation dialog');
+    page.querySelector<HTMLButtonElement>('.patient-dialog .dialog-close')!.click();
+    fixture.detectChanges();
+
+    page.querySelector<HTMLButtonElement>('.patient-scenario-button')!.click();
+    fixture.detectChanges();
+    await checkAccessibility('possible duplicate dialog');
+    page.querySelector<HTMLButtonElement>('.duplicate-dialog .dialog-close')!.click();
+    fixture.detectChanges();
+
+    page.querySelector<HTMLButtonElement>('button[aria-label="Triagem"]')!.click();
+    fixture.detectChanges();
+    await checkAccessibility('triage capture view');
+    page
+      .querySelector<HTMLButtonElement>(
+        'button[aria-label="Adicionar observação fictícia para DEMO-001"]',
+      )!
+      .click();
+    fixture.detectChanges();
+    await checkAccessibility('triage capture dialog');
+
+    expect(violations).toEqual([]);
   });
 
   it('moves dialog focus, traps Tab navigation, and restores focus after Escape', async () => {
@@ -234,6 +424,49 @@ describe('App prototype', () => {
     await new Promise((resolve) => setTimeout(resolve, 0));
     expect(page.querySelector('.duplicate-dialog')).toBeNull();
     expect(document.activeElement).toBe(duplicateTrigger);
+  });
+
+  it('traps focus in the triage demo dialog and restores the opener after Escape', async () => {
+    const fixture = TestBed.createComponent(App);
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    const page = fixture.nativeElement as HTMLElement;
+    page.querySelector<HTMLButtonElement>('button[aria-label="Triagem"]')!.click();
+    fixture.detectChanges();
+    const trigger = page.querySelector<HTMLButtonElement>(
+      'button[aria-label="Adicionar observação fictícia para DEMO-001"]',
+    )!;
+    trigger.focus();
+    trigger.click();
+    fixture.detectChanges();
+    await new Promise((resolve) => setTimeout(resolve, 0));
+
+    const dialog = page.querySelector<HTMLElement>('.triage-dialog');
+    const heading = dialog?.querySelector<HTMLElement>('#triage-dialog-title');
+    expect(document.activeElement).toBe(heading);
+    const focusable = Array.from(
+      dialog!.querySelectorAll<HTMLElement>(
+        'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
+      ),
+    );
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+
+    last.focus();
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Tab', bubbles: true }));
+    expect(document.activeElement).toBe(first);
+    first.focus();
+    document.dispatchEvent(
+      new KeyboardEvent('keydown', { key: 'Tab', shiftKey: true, bubbles: true }),
+    );
+    expect(document.activeElement).toBe(last);
+
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+    fixture.detectChanges();
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    expect(page.querySelector('.triage-dialog')).toBeNull();
+    expect(document.activeElement).toBe(trigger);
   });
 
   it('shows possible duplicate candidates without merging or creating records', async () => {
