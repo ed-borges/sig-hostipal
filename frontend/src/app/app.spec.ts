@@ -152,6 +152,90 @@ describe('App prototype', () => {
     );
   });
 
+  it('moves dialog focus, traps Tab navigation, and restores focus after Escape', async () => {
+    const fixture = TestBed.createComponent(App);
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    const page = fixture.nativeElement as HTMLElement;
+    page.querySelector<HTMLButtonElement>('button[aria-label="Pacientes"]')!.click();
+    fixture.detectChanges();
+    const trigger = page.querySelector<HTMLButtonElement>('.patient-page-heading .button-primary')!;
+    trigger.focus();
+    trigger.click();
+    fixture.detectChanges();
+    await new Promise((resolve) => setTimeout(resolve, 0));
+
+    const dialog = page.querySelector<HTMLElement>('.patient-dialog');
+    const heading = dialog?.querySelector<HTMLElement>('h2[tabindex="-1"]');
+    expect(heading).not.toBeNull();
+    expect(document.activeElement).toBe(heading);
+
+    const focusable = Array.from(
+      dialog!.querySelectorAll<HTMLElement>(
+        'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
+      ),
+    );
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+
+    last.focus();
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Tab', bubbles: true }));
+    expect(document.activeElement).toBe(first);
+
+    first.focus();
+    document.dispatchEvent(
+      new KeyboardEvent('keydown', { key: 'Tab', shiftKey: true, bubbles: true }),
+    );
+    expect(document.activeElement).toBe(last);
+
+    heading!.focus();
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Tab', bubbles: true }));
+    expect(document.activeElement).toBe(first);
+
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+    fixture.detectChanges();
+    await new Promise((resolve) => setTimeout(resolve, 0));
+
+    expect(page.querySelector('.patient-dialog')).toBeNull();
+    expect(document.activeElement).toBe(trigger);
+  });
+
+  it('closes arrival and duplicate dialogs with Escape and restores the opener', async () => {
+    const fixture = TestBed.createComponent(App);
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    const page = fixture.nativeElement as HTMLElement;
+    const arrivalTrigger = page.querySelector<HTMLButtonElement>('.page-heading .button-primary')!;
+    arrivalTrigger.focus();
+    arrivalTrigger.click();
+    fixture.detectChanges();
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    expect(document.activeElement?.textContent).toContain('Simular uma chegada');
+
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+    fixture.detectChanges();
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    expect(page.querySelector('[aria-labelledby="arrival-title"]')).toBeNull();
+    expect(document.activeElement).toBe(arrivalTrigger);
+
+    page.querySelector<HTMLButtonElement>('button[aria-label="Pacientes"]')!.click();
+    fixture.detectChanges();
+    const duplicateTrigger = page.querySelector<HTMLButtonElement>('.patient-scenario-button')!;
+    duplicateTrigger.focus();
+    duplicateTrigger.click();
+    fixture.detectChanges();
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    expect(document.activeElement?.textContent).toContain('Possível registo existente');
+
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+    fixture.detectChanges();
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    expect(page.querySelector('.duplicate-dialog')).toBeNull();
+    expect(document.activeElement).toBe(duplicateTrigger);
+  });
+
   it('shows possible duplicate candidates without merging or creating records', async () => {
     const fixture = TestBed.createComponent(App);
     await fixture.whenStable();

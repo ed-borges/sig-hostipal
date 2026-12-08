@@ -29,6 +29,7 @@ As dependências exactas ficam registadas no `package-lock.json`; execute `npm c
 
 - O painel/fila e uma vista de cadastro sintético estão implementados apenas como demonstração: o ecrã de pacientes lista códigos `DEMO-P-*`, permite pesquisar e gerar códigos locais, sem campos para dados de identidade real.
 - O estado de documento civil é somente um rótulo sintético (não apresentado, BI fictício ou passaporte fictício); não se recolhem números nem imagens. Um cenário fixo mostra um candidato fictício a duplicado e permite ver o código existente ou fechar; não há criação duplicada nem fusão automática.
+- Os diálogos movem o foco para o título, mantêm a navegação por Tab dentro do diálogo, fecham com Escape e devolvem o foco ao accionador. Isto é uma salvaguarda básica da interface, não uma auditoria formal de acessibilidade.
 - Actualizar a página repõe os dados de exemplo. Agenda, cadastro real, consulta, triagem, laboratório, farmácia, caixa, OIDC, auditoria persistente, PostgreSQL e integrações externas não estão implementados.
 - O aviso de urgência representa um princípio de desenho; não é fluxo clínico nem protocolo de triagem.
 - Não utilizar a demonstração para atendimento, diagnóstico, cobrança ou decisões institucionais.

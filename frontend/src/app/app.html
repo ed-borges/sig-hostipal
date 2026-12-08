@@ -776,6 +776,7 @@
       class="arrival-dialog patient-dialog"
       role="dialog"
       aria-modal="true"
+      tabindex="-1"
       aria-labelledby="patient-dialog-title"
       (click)="$event.stopPropagation()"
     >
@@ -793,7 +794,7 @@
           <path d="M3.5 19c.7-3 2.5-4.5 5.5-4.5s4.8 1.5 5.5 4.5M17 8h4M19 6v4" /></svg
       ></span>
       <p class="eyebrow">ACÇÃO DE DEMONSTRAÇÃO</p>
-      <h2 id="patient-dialog-title">Criar código fictício</h2>
+      <h2 id="patient-dialog-title" tabindex="-1">Criar código fictício</h2>
       <p class="dialog-description">
         Não introduza nome, BI, passaporte, contacto ou qualquer dado real. O protótipo gera apenas
         um código temporário.
@@ -860,6 +861,7 @@
       class="arrival-dialog duplicate-dialog"
       role="dialog"
       aria-modal="true"
+      tabindex="-1"
       aria-labelledby="duplicate-dialog-title"
       (click)="$event.stopPropagation()"
     >
@@ -877,7 +879,7 @@
           <path d="m16 16 4.5 4.5M8.5 10.8h4.6" /></svg
       ></span>
       <p class="eyebrow">ALERTA DE TESTE · NÃO É UM RESULTADO REAL</p>
-      <h2 id="duplicate-dialog-title">Possível registo existente</h2>
+      <h2 id="duplicate-dialog-title" tabindex="-1">Possível registo existente</h2>
       <p class="dialog-description">
         A demonstração encontrou uma referência igual no cenário sintético. A aplicação não cria nem
         funde um segundo registo automaticamente.
@@ -915,6 +917,7 @@
       class="arrival-dialog"
       role="dialog"
       aria-modal="true"
+      tabindex="-1"
       aria-labelledby="arrival-title"
       (click)="$event.stopPropagation()"
     >
@@ -930,7 +933,7 @@
         ><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" /></svg
       ></span>
       <p class="eyebrow">ACÇÃO DE DEMONSTRAÇÃO</p>
-      <h2 id="arrival-title">Simular uma chegada</h2>
+      <h2 id="arrival-title" tabindex="-1">Simular uma chegada</h2>
       <p class="dialog-description">
         Será criado um código fictício apenas na memória desta página. Não introduza nomes,
         contactos ou dados de pacientes.
